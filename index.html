@@ -51,7 +51,7 @@
       <div class="wrap hero-content">
         <div class="hero-copy">
           <div class="hero-title">
-            <h1 id="name">Goral<br>Chawla</h1>
+            <h1 id="name"><span>Goral</span> <em>Chawla</em></h1>
             <div class="intro-track" aria-hidden="true">
               <svg class="intro-car" viewBox="0 0 80 36" focusable="false"><use href="#expedition-car"/></svg>
             </div>
@@ -69,7 +69,7 @@
       </button>
     </section>
     <section class="expedition-map" id="route" aria-labelledby="map-title">
-      <div class="wrap">
+      <div class="wrap drive-pin" data-drive-pin>
         <div class="map-header">
           <h2 id="map-title">Drive the expedition</h2>
           <button type="button" data-ride hidden><span aria-hidden="true">▶</span> <span data-ride-label>Ride the route</span></button>
@@ -110,12 +110,12 @@
                 <use href="#expedition-car" x="-17" y="-16" width="34" height="15.3"/>
               </g>
             </svg>
-            <p class="drive-caption" data-drive-caption hidden><span data-drive-location>Base camp</span><span>Drag to drive</span></p>
+            <p class="drive-caption" data-drive-caption hidden><span data-drive-location>Base camp</span><span>Scroll or drag to drive</span></p>
           </div>
           <div class="drive-notes">
-            <p class="drive-kicker">Route briefing</p>
+            <p class="drive-kicker">Route briefing <span data-drive-meter hidden>0%</span></p>
             <h3 data-drive-title>Base camp</h3>
-            <p data-drive-detail>Two project peaks, followed by my skills and a way to get in touch. Pick a stop or drag the route to explore.</p>
+            <p data-drive-detail>Take the road to my two featured projects, or jump straight to a summit.</p>
             <label class="map-scrub" data-scrub-wrap hidden>
               <span class="sr-only">Route progress</span>
               <input type="range" min="0" max="100" value="0" data-route-slider>
@@ -132,42 +132,56 @@
       <div class="wrap work-header">
         <h2 id="work-title">Selected work</h2>
       </div>
-      <article class="peak peak-glacier" id="pseudo-connect" data-peak>
-        <img class="peak-landscape" src="./assets/img/peak-glacier.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
-        <div class="wrap peak-layout">
-          <div class="peak-copy">
-            <p class="peak-label"><span>01</span> Glacier Peak <span class="peak-type">Web portal</span></p>
-            <h3>Pseudo<br>Connect</h3>
-            <p class="peak-description">A college Q&amp;A portal where students choose a subject and ask questions under an alias.</p>
-            <ul class="peak-detail">
-              <li>Queues questions by subject</li>
-              <li>Uses aliases for students and preserves admin oversight</li>
-            </ul>
-            <a class="peak-link" href="./projects/pseudo-connect/" aria-label="Read Pseudo Connect case study">Read case study <span aria-hidden="true">↗</span></a>
+      <div class="summit-sequence" data-summits>
+        <div class="summit-screen" aria-hidden="true">
+          <div class="summit-plate summit-cold">
+            <img src="./assets/img/peak-glacier.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
           </div>
-          <figure class="peak-poster">
-            <img src="./projects/pseudo-connect/cover.svg" alt="Illustrated preview of the student alias and moderation flow" width="640" height="400" loading="lazy" decoding="async">
-          </figure>
-        </div>
-      </article>
-      <article class="peak peak-ember" id="processlens" data-peak>
-        <img class="peak-landscape" src="./assets/img/peak-ember.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
-        <div class="wrap peak-layout">
-          <div class="peak-copy">
-            <p class="peak-label"><span>02</span> Ember Peak <span class="peak-type">Contributor</span></p>
-            <h3>ProcessLens</h3>
-            <p class="peak-description">I helped redesign the workspace and analytics views, built a procurement preview, and connected the frontend to live dataset APIs.</p>
-            <ul class="peak-detail">
-              <li>Designed the overview and analytics workspace</li>
-              <li>Connected dataset selection to real case data</li>
-            </ul>
-            <a class="peak-link" href="./projects/processlens/" aria-label="Read ProcessLens case study">Read case study <span aria-hidden="true">↗</span></a>
+          <div class="summit-plate summit-warm">
+            <img src="./assets/img/peak-ember.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
           </div>
-          <figure class="peak-poster">
-            <img src="./projects/processlens/cover.svg" alt="Illustrated preview of the dataset selector, overview, and case views" width="640" height="400" loading="lazy" decoding="async">
-          </figure>
         </div>
-      </article>
+        <div class="summit-chapters">
+          <article class="peak peak-glacier" id="pseudo-connect" data-peak>
+            <img class="peak-landscape" src="./assets/img/peak-glacier.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+            <div class="wrap peak-layout">
+              <div class="peak-copy">
+                <p class="peak-label"><span>01</span> Glacier Peak <span class="peak-type">Web portal</span></p>
+                <h3>Pseudo<br>Connect</h3>
+                <p class="peak-description">A college Q&amp;A portal where students choose a subject and ask questions under an alias.</p>
+                <ul class="peak-detail">
+                  <li>Queues questions by subject</li>
+                  <li>Uses aliases for students and preserves admin oversight</li>
+                </ul>
+                <a class="peak-link" href="./projects/pseudo-connect/" aria-label="Read Pseudo Connect case study">Read case study <span aria-hidden="true">↗</span></a>
+              </div>
+              <figure class="peak-poster">
+                <figcaption><span>Pseudo Connect</span><span>Question flow</span></figcaption>
+                <img src="./projects/pseudo-connect/cover.svg" alt="Illustrated preview of the student alias and moderation flow" width="640" height="400" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </article>
+          <article class="peak peak-ember" id="processlens" data-peak>
+            <img class="peak-landscape" src="./assets/img/peak-ember.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+            <div class="wrap peak-layout">
+              <div class="peak-copy">
+                <p class="peak-label"><span>02</span> Ember Peak <span class="peak-type">Contributor</span></p>
+                <h3>ProcessLens</h3>
+                <p class="peak-description">I helped redesign the workspace and analytics views, built a procurement preview, and connected the frontend to live dataset APIs.</p>
+                <ul class="peak-detail">
+                  <li>Designed the overview and analytics workspace</li>
+                  <li>Connected dataset selection to real case data</li>
+                </ul>
+                <a class="peak-link" href="./projects/processlens/" aria-label="Read ProcessLens case study">Read case study <span aria-hidden="true">↗</span></a>
+              </div>
+              <figure class="peak-poster">
+                <figcaption><span>ProcessLens</span><span>Workspace flow</span></figcaption>
+                <img src="./projects/processlens/cover.svg" alt="Illustrated preview of the dataset selector, overview, and case views" width="640" height="400" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
     <section class="chapter-about" id="about" aria-labelledby="about-title">
       <div class="wrap section section-about">

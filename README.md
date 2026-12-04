@@ -1,6 +1,6 @@
 # Goral Chawla · Portfolio
 
-A travel-themed portfolio with a drive-in title, an interactive expedition map, and a separate mountain landscape for each featured project. This starter uses HTML, CSS, and JavaScript. It opens as a static site and requires no build or npm install.
+A travel-themed portfolio with a drive-in title, an interactive expedition map, and a scroll-driven summit sequence connecting the two featured projects. This starter uses HTML, CSS, and JavaScript. It opens as a static site and requires no build or npm install.
 
 ## Architecture
 
@@ -26,7 +26,7 @@ portfolio/
 - **Scroll effects** live in `assets/js/motion.js`. The script updates the scroll checkpoints, atmosphere, and route controls. The 3D road and camera live in `assets/js/drive.js`. All text and links are already in the HTML, so the site remains usable without JavaScript.
 - **Links** use relative paths so the same files work locally and beneath the GitHub Pages repository path.
 
-The homepage has Work, About, and Contact sections. The full-width expedition links to the two project peaks and has a scroll-tracking checkpoint strip that continues through About and Contact. Each case study has a direct URL. Browse the full portfolio without JavaScript using the same links. The hero also has a pause control and respects the system reduced-motion preference. The driving scene uses a locally bundled Three.js 0.183.2 release and falls back to the interactive route map when WebGL is unavailable.
+The homepage has Work, About, and Contact sections. The full-width expedition links to the two project peaks and has a scroll-tracking checkpoint strip that continues through About and Contact. Each case study has a direct URL. Browse the full portfolio without JavaScript using the same links. The hero also has a pause control and respects the system reduced-motion preference. The driving scene uses a locally bundled Three.js 0.183.2 release and falls back to the interactive route map when WebGL is unavailable. When motion is enabled, native scroll pins the drive until it reaches 100%. The two project peaks then share a scroll-controlled landscape shot. Reduced motion keeps the same content and direct navigation without the pinned sequence.
 
 ## Landscape artwork
 
