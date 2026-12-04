@@ -6,7 +6,7 @@
   <meta name="description" content="Goral Chawla’s portfolio, featuring Pseudo Connect and contributions to ProcessLens.">
   <title>Goral Chawla | Portfolio</title>
   <link rel="stylesheet" href="./assets/css/site.css">
-  <script src="./assets/js/motion.js" defer></script>
+  <script src="./assets/js/motion.js" type="module"></script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,28 +21,46 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="name">
+    <section class="hero" id="top" aria-labelledby="name">
+      <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <symbol id="expedition-car" viewBox="0 0 80 36">
+          <path d="M4 25v-6l5-5 6-1 8-10h24l10 10 13 2 6 6v6H4Z"
+            fill="#fac176" stroke="#0c1820" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M20 13l6-7h9v7Zm19 0V6h7l7 7Z" fill="#22394a"/>
+          <path d="M2 25h76v4H2z" fill="#d18a48"/>
+          <path d="M71 18h5v4h-5z" fill="#fff2cc"/>
+          <path d="M5 17h3v4H5z" fill="#fb764c"/>
+          <circle cx="18" cy="28" r="7" fill="#0c1820" stroke="#e4ad69" stroke-width="1.5"/>
+          <circle cx="61" cy="28" r="7" fill="#0c1820" stroke="#e4ad69" stroke-width="1.5"/>
+          <circle cx="18" cy="28" r="2.1" fill="#f9d7a2"/>
+          <circle cx="61" cy="28" r="2.1" fill="#f9d7a2"/>
+        </symbol>
+      </svg>
       <div class="hero-scene" aria-hidden="true">
-        <img
-          class="hero-backdrop"
-          src="./assets/img/hero-pass.jpg"
-          alt=""
-          width="1200"
-          height="896"
-          decoding="async"
-          fetchpriority="high"
-        >
+        <picture class="hero-frame">
+          <source media="(max-width: 640px)" srcset="./assets/img/alpine-expedition-mobile.jpg">
+          <img class="hero-backdrop" src="./assets/img/alpine-expedition.jpg" alt=""
+            width="1800" height="1013" decoding="async" fetchpriority="high">
+        </picture>
       </div>
       <div class="hero-weather" aria-hidden="true">
         <span class="mist mist-high"></span>
         <span class="mist mist-low"></span>
+        <canvas class="weather-particles" data-weather></canvas>
       </div>
       <div class="wrap hero-content">
         <div class="hero-copy">
-          <h1 id="name"><span class="hero-word"><span>Goral</span></span>
-            <span class="hero-word"><span>Chawla</span></span></h1>
+          <div class="hero-title">
+            <h1 id="name">Goral<br>Chawla</h1>
+            <div class="intro-track" aria-hidden="true">
+              <svg class="intro-car" viewBox="0 0 80 36" focusable="false"><use href="#expedition-car"/></svg>
+            </div>
+          </div>
           <p class="hero-lead">I build web projects and contribute to collaborative software.</p>
-          <a class="button" href="#work">View projects</a>
+          <div class="hero-actions">
+            <a class="button" href="#route">Start the route <span aria-hidden="true">↘</span></a>
+            <a class="hero-work" href="#work">View projects</a>
+          </div>
         </div>
       </div>
       <button class="motion-switch" type="button" data-motion-switch hidden>
@@ -50,57 +68,115 @@
         <span data-motion-label>Pause motion</span>
       </button>
     </section>
-    <div class="waypoint-scene" data-tyre-corridor aria-hidden="true">
-      <img class="valley-backdrop" src="./assets/img/valley-pine.jpg" alt=""
-        width="1376" height="768" loading="lazy" decoding="async">
-      <div class="wrap waypoint-frame">
-        <div class="waypoint-route">
-          <svg class="tyre-route-svg" viewBox="0 0 900 260" preserveAspectRatio="none" focusable="false">
-            <defs><path id="trail" data-tyre-path
-              d="M 839 145 C 707 133 733 221 571 198 C 384 171 385 227 256 212 C 166 200 131 238 55 230"
-              pathLength="1"/></defs>
-            <use class="tyre-road" href="#trail"/>
-            <use class="tyre-track" href="#trail"/>
-            <use class="tyre-trail" href="#trail"/>
-          </svg>
-          <div class="tyre-wheel" data-tyre>
-            <img src="./assets/img/tyre.svg" alt="" width="44" height="44" decoding="async">
+    <section class="expedition-map" id="route" aria-labelledby="map-title">
+      <div class="wrap">
+        <div class="map-header">
+          <h2 id="map-title">Drive the expedition</h2>
+          <button type="button" data-ride hidden><span aria-hidden="true">▶</span> <span data-ride-label>Ride the route</span></button>
+        </div>
+        <div class="drive-layout">
+          <div class="drive-stage" data-drive-stage>
+            <div class="drive-preview" data-drive-preview aria-hidden="true"></div>
+            <div class="drive-stills" aria-hidden="true">
+              <img class="drive-glacier" src="./assets/img/peak-glacier.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+              <img class="drive-ember" src="./assets/img/peak-ember.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+            </div>
+            <svg class="map-chart" viewBox="0 0 380 170" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="map-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M24 0H0V24" fill="none" stroke="#d3e3ec" stroke-opacity=".12"/>
+                </pattern>
+              </defs>
+              <rect width="380" height="170" fill="url(#map-grid)"/>
+              <g class="map-contours">
+                <path d="M-24 133C16 77 26 93 64 57S131 8 169-16"/>
+                <path d="M-15 150C42 87 41 104 83 65S146 19 192-14"/>
+                <path d="M-8 165C51 117 67 116 109 76S171 20 205-5"/>
+                <path d="M11 183C60 142 115 124 158 73S194 22 232-12"/>
+                <path d="M59 187C117 152 161 144 203 97S237 30 280-8"/>
+                <path d="M111 185C158 160 208 148 231 100S266 34 315-4"/>
+                <path d="M154 185C217 160 257 137 271 96S307 39 350-4"/>
+                <path d="M210 180C257 156 294 143 309 111S355 57 390 42"/>
+                <path d="M262 184C306 153 333 155 352 116S375 88 394 77"/>
+              </g>
+              <path class="map-road" data-map-path pathLength="1"
+                d="M30 139C66 149 97 104 120 122S156 130 183 87S215 84 229 96S270 80 285 55S325 65 347 31"/>
+              <path class="map-progress" pathLength="1"
+                d="M30 139C66 149 97 104 120 122S156 130 183 87S215 84 229 96S270 80 285 55S325 65 347 31"/>
+              <circle class="map-dot" cx="30" cy="139" r="3"/>
+              <circle class="map-pin" cx="183" cy="87" r="6"/>
+              <circle class="map-pin" cx="347" cy="31" r="6"/>
+              <g data-map-car transform="translate(347 31)">
+                <use href="#expedition-car" x="-17" y="-16" width="34" height="15.3"/>
+              </g>
+            </svg>
+            <p class="drive-caption" data-drive-caption hidden><span data-drive-location>Base camp</span><span>Drag to drive</span></p>
+          </div>
+          <div class="drive-notes">
+            <p class="drive-kicker">Route briefing</p>
+            <h3 data-drive-title>Base camp</h3>
+            <p data-drive-detail>Two project peaks, followed by my skills and a way to get in touch. Pick a stop or drag the route to explore.</p>
+            <label class="map-scrub" data-scrub-wrap hidden>
+              <span class="sr-only">Route progress</span>
+              <input type="range" min="0" max="100" value="0" data-route-slider>
+            </label>
+            <nav class="map-destinations" aria-label="Project destinations">
+              <a href="#pseudo-connect"><span>01</span> Pseudo Connect</a>
+              <a href="#processlens"><span>02</span> ProcessLens</a>
+            </nav>
           </div>
         </div>
       </div>
-    </div>
-    <section class="wrap section section-work" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Selected work</h2>
-      <ol class="project-route">
-        <li class="project-stop" id="pseudo-connect" data-stop>
-          <div class="project-stop-body">
-            <span class="stop-meta">01 / Web portal</span>
-            <h3><a class="project-link" href="./projects/pseudo-connect/">Pseudo Connect</a></h3>
-            <p>A college Q&amp;A portal where students sign in with a college email, pick a subject, and ask questions under an alias.</p>
-            <span class="project-cta" aria-hidden="true">Read case study <span>↗</span></span>
+    </section>
+    <section class="section-work" id="work" aria-labelledby="work-title">
+      <div class="wrap work-header">
+        <h2 id="work-title">Selected work</h2>
+      </div>
+      <article class="peak peak-glacier" id="pseudo-connect" data-peak>
+        <img class="peak-landscape" src="./assets/img/peak-glacier.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+        <div class="wrap peak-layout">
+          <div class="peak-copy">
+            <p class="peak-label"><span>01</span> Glacier Peak <span class="peak-type">Web portal</span></p>
+            <h3>Pseudo<br>Connect</h3>
+            <p class="peak-description">A college Q&amp;A portal where students choose a subject and ask questions under an alias.</p>
+            <ul class="peak-detail">
+              <li>Queues questions by subject</li>
+              <li>Uses aliases for students and preserves admin oversight</li>
+            </ul>
+            <a class="peak-link" href="./projects/pseudo-connect/" aria-label="Read Pseudo Connect case study">Read case study <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="project-thumb">
-            <img src="./projects/pseudo-connect/cover.svg" alt="Pseudo Connect student alias and moderation flow preview" width="640" height="400" loading="lazy" decoding="async">
+          <figure class="peak-poster">
+            <img src="./projects/pseudo-connect/cover.svg" alt="Illustrated preview of the student alias and moderation flow" width="640" height="400" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </article>
+      <article class="peak peak-ember" id="processlens" data-peak>
+        <img class="peak-landscape" src="./assets/img/peak-ember.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+        <div class="wrap peak-layout">
+          <div class="peak-copy">
+            <p class="peak-label"><span>02</span> Ember Peak <span class="peak-type">Contributor</span></p>
+            <h3>ProcessLens</h3>
+            <p class="peak-description">I helped redesign the workspace and analytics views, built a procurement preview, and connected the frontend to live dataset APIs.</p>
+            <ul class="peak-detail">
+              <li>Designed the overview and analytics workspace</li>
+              <li>Connected dataset selection to real case data</li>
+            </ul>
+            <a class="peak-link" href="./projects/processlens/" aria-label="Read ProcessLens case study">Read case study <span aria-hidden="true">↗</span></a>
           </div>
-        </li>
-        <li class="project-stop" id="processlens" data-stop>
-          <div class="project-stop-body">
-            <span class="stop-meta">02 / Contributor</span>
-            <h3><a class="project-link" href="./projects/processlens/">ProcessLens</a></h3>
-            <p>Contributor to the workspace redesign, analytics views, local procurement preview, and live dataset API integration.</p>
-            <span class="project-cta" aria-hidden="true">Read case study <span>↗</span></span>
-          </div>
-          <div class="project-thumb">
-            <img src="./projects/processlens/cover.svg" alt="ProcessLens workspace shell, dataset selector, and overview preview" width="640" height="400" loading="lazy" decoding="async">
-          </div>
-        </li>
-      </ol>
+          <figure class="peak-poster">
+            <img src="./projects/processlens/cover.svg" alt="Illustrated preview of the dataset selector, overview, and case views" width="640" height="400" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </article>
     </section>
     <section class="chapter-about" id="about" aria-labelledby="about-title">
       <div class="wrap section section-about">
         <h2 id="about-title">About</h2>
         <div class="about-layout">
-          <p class="about-bio">I’m Goral Chawla. I build web projects and contribute to collaborative software. My recent work includes Pseudo Connect and contributions to the ProcessLens workspace and analytics views.</p>
+          <div class="about-story">
+            <p class="about-bio">I’m Goral Chawla. I build web projects and contribute to collaborative software.</p>
+            <p>My work here ranges from a campus Q&amp;A portal to the frontend of a process analytics workspace. In ProcessLens, I worked across UI design and live data integration.</p>
+          </div>
           <div class="skills-block">
             <h3 class="skills-heading">Tools &amp; languages</h3>
             <ul class="skills-list" aria-label="Core technologies">
@@ -137,6 +213,14 @@
       </div>
     </section>
   </main>
+  <nav class="journey-rail" aria-label="Expedition checkpoints">
+    <a href="#top">Start</a>
+    <a href="#route">Route</a>
+    <a href="#pseudo-connect">Glacier</a>
+    <a href="#processlens">Ember</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>Goral Chawla</span>

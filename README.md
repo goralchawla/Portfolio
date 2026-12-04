@@ -1,6 +1,6 @@
 # Goral Chawla · Portfolio
 
-A travel-themed portfolio with a scroll route connecting selected projects. This starter uses HTML, CSS, and JavaScript. It opens as a static site and requires no build or npm install.
+A travel-themed portfolio with a drive-in title, an interactive expedition map, and a separate mountain landscape for each featured project. This starter uses HTML, CSS, and JavaScript. It opens as a static site and requires no build or npm install.
 
 ## Architecture
 
@@ -11,8 +11,11 @@ portfolio/
 │   ├── pseudo-connect/index.html       Pseudo Connect case study
 │   └── processlens/index.html          ProcessLens case study and PR links
 ├── assets/
+│   ├── img/                            Hero and project landscape assets
 │   ├── css/site.css                    Shared colors, spacing, responsive layout
-│   └── js/motion.js                    Homepage scenery and route progress
+│   ├── js/motion.js                    Hero animation and route controller
+│   ├── js/drive.js                     3D road, car, and camera
+│   └── vendor/                         Pinned Three.js files and MIT license
 ├── PRD.md                             Product requirements
 └── README.md                          Architecture and setup
 ```
@@ -20,10 +23,18 @@ portfolio/
 - **Homepage content** lives in `index.html`. Edit the headline, positioning line, project cards, skills, and public contact link there.
 - **Case study content** lives in its own HTML file under `projects/`. Put project screenshots in an `images/` folder inside that project when adding them.
 - **Site design** lives in `assets/css/site.css`. The shared tokens are at the top. Hero scenery, mobile layout, and reduced-motion styling live here.
-- **Scroll effects** live in `assets/js/motion.js`. The script updates CSS properties for the route and landscape. All text and links are already in the HTML, so the site remains usable without JavaScript.
+- **Scroll effects** live in `assets/js/motion.js`. The script updates the scroll checkpoints, atmosphere, and route controls. The 3D road and camera live in `assets/js/drive.js`. All text and links are already in the HTML, so the site remains usable without JavaScript.
 - **Links** use relative paths so the same files work locally and beneath the GitHub Pages repository path.
 
-The project supports three page URLs. The homepage has Work, About, and Contact sections. Each project page can be opened directly. The current CSS landscape is the starter treatment. Final imagery, the Pseudo Connect contribution, and case-study screenshots can be added in the files above.
+The homepage has Work, About, and Contact sections. The full-width expedition links to the two project peaks and has a scroll-tracking checkpoint strip that continues through About and Contact. Each case study has a direct URL. Browse the full portfolio without JavaScript using the same links. The hero also has a pause control and respects the system reduced-motion preference. The driving scene uses a locally bundled Three.js 0.183.2 release and falls back to the interactive route map when WebGL is unavailable.
+
+## Landscape artwork
+
+The homepage uses original images from the built-in image generator. The files in `assets/img/` are compressed for local delivery.
+
+- `alpine-expedition.jpg` and its mobile variant depict a blue-hour alpine gorge with a winding road and low clouds.
+- `peak-glacier.jpg` depicts a solitary snowy summit above a blue cloud belt.
+- `peak-ember.jpg` depicts a twin summit in warm sunset and violet shadow.
 
 ## Preview locally
 
