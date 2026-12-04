@@ -1,6 +1,6 @@
 # Goral Chawla · Portfolio
 
-A travel-themed portfolio with a drive-in title, an interactive expedition map, and a scroll-driven summit sequence connecting the two featured projects. This starter uses HTML, CSS, and JavaScript. It opens as a static site and requires no build or npm install.
+A travel-themed portfolio with a headlight-swept, replayable drive-in title, an interactive expedition map, and a scroll-driven summit sequence connecting the two featured projects. This starter uses HTML, CSS, and JavaScript. It opens as a static site and requires no build or npm install.
 
 ## Architecture
 
@@ -13,6 +13,7 @@ portfolio/
 ├── assets/
 │   ├── img/                            Hero and project landscape assets
 │   ├── css/site.css                    Shared colors, spacing, responsive layout
+│   ├── js/intro.js                     Headlight and title sequence
 │   ├── js/motion.js                    Hero animation and route controller
 │   ├── js/drive.js                     3D road, car, and camera
 │   └── vendor/                         Pinned Three.js files and MIT license

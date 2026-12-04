@@ -1,8 +1,11 @@
+import { setupNameReveal } from './intro.js';
+
 const hero = document.querySelector('.hero');
 
 if (hero) {
   const root = document.documentElement;
   const header = document.querySelector('.site-header');
+  const nameReveal = setupNameReveal(hero);
   const work = document.querySelector('#work');
   const about = document.querySelector('#about');
   const contact = document.querySelector('#contact');
@@ -268,13 +271,13 @@ if (hero) {
     root.classList.toggle('motion-running', !reduced && !paused);
     root.classList.toggle('motion-paused', !reduced && paused);
     pauseButton.hidden = reduced;
+    nameReveal.setEnabled(!reduced && !paused);
     ride.hidden = reduced;
     driveMeter.hidden = reduced;
     pauseLabel.textContent = paused ? 'Resume motion' : 'Pause motion';
 
     if (reduced) {
       stopTour();
-      hero.classList.remove('is-opening');
       hero.removeAttribute('style');
       driveStage.removeAttribute('style');
       peaks.forEach((peak) => peak.removeAttribute('style'));
@@ -290,7 +293,6 @@ if (hero) {
     paused = !paused;
     if (paused) {
       stopTour();
-      hero.classList.remove('is-opening');
     }
     syncPreference();
   }
@@ -369,7 +371,6 @@ if (hero) {
   }
   if (!preferences.matches && scrollY < 30) {
     renderRoute(0);
-    hero.classList.add('is-opening');
-    window.setTimeout(() => hero.classList.remove('is-opening'), 1600);
+    nameReveal.play();
   }
 }

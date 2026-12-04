@@ -51,8 +51,9 @@
       <div class="wrap hero-content">
         <div class="hero-copy">
           <div class="hero-title">
-            <h1 id="name"><span>Goral</span> <em>Chawla</em></h1>
+            <h1 id="name"><span class="name-line">Goral</span> <em class="name-line">Chawla</em></h1>
             <div class="intro-track" aria-hidden="true">
+              <span class="intro-lamp"></span>
               <svg class="intro-car" viewBox="0 0 80 36" focusable="false"><use href="#expedition-car"/></svg>
             </div>
           </div>
@@ -63,10 +64,16 @@
           </div>
         </div>
       </div>
-      <button class="motion-switch" type="button" data-motion-switch hidden>
-        <span class="motion-symbol" aria-hidden="true"></span>
-        <span data-motion-label>Pause motion</span>
-      </button>
+      <div class="hero-controls">
+        <button class="motion-switch" type="button" data-intro-replay hidden>
+          <span class="replay-symbol" aria-hidden="true">↻</span>
+          <span>Replay intro</span>
+        </button>
+        <button class="motion-switch" type="button" data-motion-switch hidden>
+          <span class="motion-symbol" aria-hidden="true"></span>
+          <span data-motion-label>Pause motion</span>
+        </button>
+      </div>
     </section>
     <section class="expedition-map" id="route" aria-labelledby="map-title">
       <div class="wrap drive-pin" data-drive-pin>
