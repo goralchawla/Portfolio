@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Editorial illustration of Pseudo Connect subject selection and alias-protected Q&amp;A flow">
+  <rect width="640" height="400" fill="#dfe9e0"/>
+  <!-- Distant horizon -->
+  <path d="M0 305 Q150 265 320 292 T640 280 L640 400 L0 400 Z" fill="#a8bbab" opacity="0.65"/>
+  <path d="M0 340 Q210 315 410 345 T640 330 L640 400 L0 400 Z" fill="#738e75" opacity="0.45"/>
+
+  <!-- Left card: Student Question with Alias -->
+  <rect x="44" y="64" width="248" height="216" rx="10" fill="#fdfbf5" stroke="#1f2d22" stroke-width="2"/>
+  <rect x="64" y="84" width="96" height="22" rx="4" fill="#f2ede0" stroke="#285b43" stroke-width="1.5"/>
+  <text x="112" y="99" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#285b43">@college.edu</text>
+  <rect x="64" y="122" width="144" height="12" rx="3" fill="#1f2d22" opacity="0.85"/>
+  <rect x="64" y="144" width="204" height="8" rx="3" fill="#4a5a4d" opacity="0.45"/>
+  <rect x="64" y="160" width="184" height="8" rx="3" fill="#4a5a4d" opacity="0.45"/>
+  <!-- Subject chips -->
+  <rect x="64" y="192" width="52" height="22" rx="4" fill="#285b43"/>
+  <text x="90" y="207" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#faf7ee">Java</text>
+  <rect x="124" y="192" width="66" height="22" rx="4" fill="#f2ede0" stroke="#d7dbcd" stroke-width="1.5"/>
+  <text x="157" y="207" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1f2d22">Web Dev</text>
+  <rect x="198" y="192" width="56" height="22" rx="4" fill="#f2ede0" stroke="#d7dbcd" stroke-width="1.5"/>
+  <text x="226" y="207" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1f2d22">Maths</text>
+  <text x="64" y="248" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#285b43">Alias visible to faculty</text>
+
+  <!-- Route connector -->
+  <path d="M292 172 C328 172 328 134 364 134" fill="none" stroke="#285b43" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <path d="M292 172 C328 172 328 242 364 242" fill="none" stroke="#1f2d22" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="292" cy="172" r="5" fill="#285b43"/>
+
+  <!-- Top right card: Teacher View -->
+  <rect x="364" y="76" width="232" height="106" rx="10" fill="#fdfbf5" stroke="#1f2d22" stroke-width="2"/>
+  <text x="384" y="104" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#285b43">TEACHER VIEW</text>
+  <rect x="384" y="118" width="128" height="10" rx="3" fill="#1f2d22" opacity="0.8"/>
+  <rect x="384" y="138" width="176" height="8" rx="3" fill="#4a5a4d" opacity="0.4"/>
+  <text x="384" y="166" font-family="system-ui, sans-serif" font-size="11" fill="#4a5a4d">Sees alias + subject doubt</text>
+
+  <!-- Bottom right card: Admin Moderation -->
+  <rect x="364" y="198" width="232" height="106" rx="10" fill="#f2ede0" stroke="#1f2d22" stroke-width="2"/>
+  <text x="384" y="226" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#1f2d22">ADMIN MODERATION</text>
+  <rect x="384" y="240" width="140" height="10" rx="3" fill="#1f2d22" opacity="0.8"/>
+  <rect x="384" y="260" width="164" height="8" rx="3" fill="#4a5a4d" opacity="0.4"/>
+  <text x="384" y="288" font-family="system-ui, sans-serif" font-size="11" fill="#4a5a4d">Verifies identity on misuse</text>
+</svg>

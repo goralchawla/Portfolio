@@ -3,25 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Goral Chawla’s ProcessLens contributions, including workspace UI and live dataset integration.">
+  <meta name="description" content="Goral Chawla’s ProcessLens contributions, including workspace UI, analytics views, local procurement preview, and live dataset integration.">
   <title>ProcessLens | Goral Chawla</title>
   <link rel="stylesheet" href="../../assets/css/site.css">
 </head>
 <body>
-  <main class="wrap case-study">
-    <a href="../../#work">Back to selected work</a>
-    <article>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../../" aria-label="Goral Chawla, home">GC<span>.</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../#work" aria-current="true">Work</a>
+        <a href="../../#about">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap case-study" id="main" tabindex="-1">
+    <a class="back-link" href="../../#work">&larr; Back to Selected Work</a>
+    <article class="case-study-article">
+      <p class="eyebrow">Stop 02 · Contributor Case Study</p>
       <h1>ProcessLens</h1>
-      <p>I contributed to the ProcessLens workspace and connected its views to live dataset APIs.</p>
-      <h2>My merged pull requests</h2>
-      <ul>
-        <li><a href="https://github.com/Jainabhi90/processlens/pull/12">Workspace UI and frontend redesign</a></li>
-        <li><a href="https://github.com/Jainabhi90/processlens/pull/15">Workspace shell and analytics views</a></li>
-        <li><a href="https://github.com/Jainabhi90/processlens/pull/19">Local procurement preview</a></li>
-        <li><a href="https://github.com/Jainabhi90/processlens/pull/30">Live dataset API integration</a></li>
+      <p class="case-study-lead">As a contributor to the ProcessLens team project, I built the redesigned workspace shell, analytics views, a local procurement preview, and live dataset API integration across four merged pull requests.</p>
+
+      <h2>Dataset-driven workspace flow</h2>
+      <figure class="flow-figure">
+        <img
+          class="flow-plate"
+          src="./cover.svg"
+          alt="Workflow illustration showing the ProcessLens DatasetSelector feeding the Overview KPIs and Cases views."
+          width="640"
+          height="400"
+          decoding="async"
+        >
+        <ol class="flow-diagram">
+          <li class="flow-step">
+            <span class="flow-badge">01 · Select</span>
+            <strong>Live dataset selector</strong>
+            <p><code>DatasetSelector</code> fetches available datasets from <code>GET /api/v1/datasets</code> and persists valid selections in <code>sessionStorage</code>.</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-badge">02 · Sync</span>
+            <strong>Shared workspace state</strong>
+            <p><code>WorkspaceDatasetProvider</code> tracks loading, empty, error, and ready states and clears stale case state when switching datasets.</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-badge">03 · Explore</span>
+            <strong>Overview &amp; case views</strong>
+            <p>The active dataset drives the Overview summary and the Cases, Case Detail, Compliance, and Benchmark views.</p>
+          </li>
+        </ol>
+        <figcaption class="flow-caption">Workflow illustration: dataset selection feeding the ProcessLens Overview and case views.</figcaption>
+      </figure>
+
+      <h2>My contributions</h2>
+      <ul class="contribution-list">
+        <li>
+          <strong>Workspace UI &amp; frontend redesign</strong> — Built the responsive <code>WorkspaceShell</code> (sidebar, mobile focus-trapped drawer, and active-route highlighting), reusable typed UI primitives (<code>KpiCard</code>, <code>StatusLabel</code>, loading/empty/error states), and the shared <code>WorkspaceDatasetProvider</code>.
+          <a href="https://github.com/Jainabhi90/processlens/pull/12">PR #12</a>
+        </li>
+        <li>
+          <strong>Analytics views &amp; onboarding</strong> — Redesigned the workspace shell and header <code>DatasetSelector</code>, added an onboarding <code>ActionPanel</code> for workbook import, and updated Overview, Imports, Cases, Case Detail, Compliance, and Benchmark views with shared panels.
+          <a href="https://github.com/Jainabhi90/processlens/pull/15">PR #15</a>
+        </li>
+        <li>
+          <strong>Local procurement preview</strong> — Refreshed workspace navigation and Overview styling and added an opt-in procurement preview rendered from local aggregate data while preserving keyboard navigation and responsive layouts.
+          <a href="https://github.com/Jainabhi90/processlens/pull/19">PR #19</a>
+        </li>
+        <li>
+          <strong>Live dataset API integration</strong> — Connected <code>WorkspaceDatasetProvider</code> and <code>DatasetSelector</code> to <code>GET /api/v1/datasets</code>, handling loading, empty, error, and ready states and keeping overview and case routes synchronized with the selected dataset.
+          <a href="https://github.com/Jainabhi90/processlens/pull/30">PR #30</a>
+        </li>
       </ul>
-      <p><a href="https://github.com/Jainabhi90/processlens">View project on GitHub</a></p>
+
+      <div class="case-study-actions">
+        <a class="button" href="https://github.com/Jainabhi90/processlens">View project on GitHub</a>
+        <a class="back-link" href="../../#work">&larr; Back to Selected Work</a>
+      </div>
     </article>
   </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Goral Chawla</span>
+      <span>Travel-themed portfolio</span>
+    </div>
+  </footer>
 </body>
 </html>

@@ -8,15 +8,71 @@
   <link rel="stylesheet" href="../../assets/css/site.css">
 </head>
 <body>
-  <main class="wrap case-study">
-    <a href="../../#work">Back to selected work</a>
-    <article>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../../" aria-label="Goral Chawla, home">GC<span>.</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../#work" aria-current="true">Work</a>
+        <a href="../../#about">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap case-study" id="main" tabindex="-1">
+    <a class="back-link" href="../../#work">&larr; Back to Selected Work</a>
+    <article class="case-study-article">
+      <p class="eyebrow">Stop 01 · Project Overview</p>
       <h1>Pseudo Connect</h1>
-      <p>A college Q&amp;A portal that helps students ask questions without worrying about being judged.</p>
-      <h2>How it works</h2>
-      <p>Students choose a subject and can use an alias when asking teachers a question. Admins can see real identities for moderation.</p>
-      <p><a href="https://github.com/goralchawla/pseudo-connect">View source on GitHub</a></p>
+      <p class="case-study-lead">A college Q&amp;A portal designed so students can ask academic doubts without fear of being judged.</p>
+
+      <h2>The problem</h2>
+      <p>In classroom portals where every question is tied to a student’s public name, students often hesitate to ask basic or uncertain questions in front of faculty and peers. Pseudo Connect separates classroom visibility from account accountability.</p>
+
+      <h2>Question flow</h2>
+      <figure class="flow-figure">
+        <img
+          class="flow-plate"
+          src="./cover.svg"
+          alt="Illustration of Pseudo Connect student sign-in, subject selection, alias posting, and admin moderation."
+          width="640"
+          height="400"
+          decoding="async"
+        >
+        <ol class="flow-diagram">
+          <li class="flow-step">
+            <span class="flow-badge">01 · Sign in</span>
+            <strong>College email access</strong>
+            <p>Students sign in with a registered <code>@college.edu</code> account.</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-badge">02 · Ask</span>
+            <strong>Subject &amp; alias</strong>
+            <p>Students choose a subject (Java, Web Dev, Maths, or Physics) and post under an alias visible to teachers.</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-badge">03 · Moderate</span>
+            <strong>Admin oversight</strong>
+            <p>Admins can view the real identity behind an alias so misuse or foul language can be handled.</p>
+          </li>
+        </ol>
+        <figcaption class="flow-caption">Question flow: student sign-in, subject-scoped alias posting, and admin identity oversight.</figcaption>
+      </figure>
+
+      <h2>Implementation notes</h2>
+      <p>The repository runs as a Python web application (<code>app.py</code>) backed by a local SQLite database (<code>data/pseudo_connect.db</code>) with separate demo roles for students, subject faculty, and admins.</p>
+
+      <div class="case-study-actions">
+        <a class="button" href="https://github.com/goralchawla/pseudo-connect">View source on GitHub</a>
+        <a class="back-link" href="../../#work">&larr; Back to Selected Work</a>
+      </div>
     </article>
   </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Goral Chawla</span>
+      <span>Travel-themed portfolio</span>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Editorial illustration of ProcessLens workspace shell, dataset selector, overview KPIs, and case views">
+  <rect width="640" height="400" fill="#dfe9e0"/>
+  <path d="M0 315 Q190 278 360 302 T640 288 L640 400 L0 400 Z" fill="#a8bbab" opacity="0.6"/>
+
+  <!-- Workspace Shell Frame -->
+  <rect x="44" y="48" width="552" height="304" rx="10" fill="#fdfbf5" stroke="#1f2d22" stroke-width="2"/>
+  <!-- Sidebar -->
+  <rect x="44" y="48" width="124" height="304" rx="10" fill="#f2ede0"/>
+  <rect x="158" y="48" width="10" height="304" fill="#f2ede0"/>
+  <line x1="168" y1="48" x2="168" y2="352" stroke="#d7dbcd" stroke-width="1.5"/>
+  <text x="64" y="82" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#1f2d22">ProcessLens</text>
+  <rect x="60" y="102" width="92" height="26" rx="5" fill="#1f2d22"/>
+  <text x="72" y="119" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#faf7ee">Overview</text>
+  <text x="72" y="150" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#4a5a4d">Cases</text>
+  <text x="72" y="176" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#4a5a4d">Compliance</text>
+  <text x="72" y="202" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#4a5a4d">Benchmark</text>
+  <text x="72" y="228" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#4a5a4d">Imports</text>
+
+  <!-- Header Dataset Selector -->
+  <line x1="168" y1="98" x2="596" y2="98" stroke="#d7dbcd" stroke-width="1.5"/>
+  <text x="190" y="78" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#4a5a4d">WORKSPACE</text>
+  <rect x="378" y="61" width="198" height="26" rx="5" fill="#f2ede0" stroke="#285b43" stroke-width="1.5"/>
+  <text x="392" y="78" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#285b43">Dataset: Live API ▾</text>
+
+  <!-- KPI Cards Row -->
+  <rect x="190" y="118" width="118" height="66" rx="6" fill="#f2ede0" stroke="#d7dbcd" stroke-width="1.5"/>
+  <rect x="204" y="132" width="54" height="8" rx="2" fill="#4a5a4d" opacity="0.55"/>
+  <rect x="204" y="150" width="76" height="16" rx="3" fill="#285b43"/>
+
+  <rect x="324" y="118" width="118" height="66" rx="6" fill="#f2ede0" stroke="#d7dbcd" stroke-width="1.5"/>
+  <rect x="338" y="132" width="60" height="8" rx="2" fill="#4a5a4d" opacity="0.55"/>
+  <rect x="338" y="150" width="68" height="16" rx="3" fill="#1f2d22" opacity="0.85"/>
+
+  <rect x="458" y="118" width="118" height="66" rx="6" fill="#f2ede0" stroke="#d7dbcd" stroke-width="1.5"/>
+  <rect x="472" y="132" width="48" height="8" rx="2" fill="#4a5a4d" opacity="0.55"/>
+  <rect x="472" y="150" width="80" height="16" rx="3" fill="#738e75"/>
+
+  <!-- Analytics / Case Flow Panel -->
+  <rect x="190" y="202" width="386" height="128" rx="6" fill="#faf7ee" stroke="#d7dbcd" stroke-width="1.5"/>
+  <text x="208" y="226" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1f2d22">OVERVIEW &amp; CASE VIEWS</text>
+  <!-- Process path nodes -->
+  <circle cx="228" cy="272" r="10" fill="#285b43"/>
+  <line x1="238" y1="272" x2="314" y2="272" stroke="#285b43" stroke-width="2.5"/>
+  <circle cx="324" cy="272" r="10" fill="#738e75"/>
+  <line x1="334" y1="272" x2="410" y2="272" stroke="#738e75" stroke-width="2.5"/>
+  <circle cx="420" cy="272" r="10" fill="#1f2d22"/>
+  <line x1="430" y1="272" x2="506" y2="272" stroke="#1f2d22" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <circle cx="516" cy="272" r="10" fill="#f2ede0" stroke="#1f2d22" stroke-width="2"/>
+  <text x="208" y="306" font-family="system-ui, sans-serif" font-size="10" fill="#4a5a4d">Dataset state synced across Overview, Cases, and Case Detail</text>
+</svg>

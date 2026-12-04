@@ -8,12 +8,12 @@
   <link rel="stylesheet" href="./assets/css/site.css">
   <script src="./assets/js/motion.js" defer></script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="./">Goral Chawla</a>
-      <nav aria-label="Main navigation">
+      <a class="wordmark" href="./" aria-label="Goral Chawla, home" aria-current="page">GC<span>.</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -22,38 +22,126 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="name">
-      <div class="landscape" aria-hidden="true">
-        <div class="ridge ridge-far"></div>
-        <div class="ridge ridge-near"></div>
+      <div class="hero-scene" aria-hidden="true">
+        <img
+          class="hero-backdrop"
+          src="./assets/img/hero-pass.jpg"
+          alt=""
+          width="1200"
+          height="896"
+          decoding="async"
+          fetchpriority="high"
+        >
+      </div>
+      <div class="hero-weather" aria-hidden="true">
+        <span class="mist mist-high"></span>
+        <span class="mist mist-low"></span>
       </div>
       <div class="wrap hero-content">
-        <h1 id="name">Goral Chawla</h1>
-        <p>I build web projects and contribute to collaborative software.</p>
-        <a class="button" href="#work">View projects</a>
+        <div class="hero-copy">
+          <h1 id="name"><span class="hero-word"><span>Goral</span></span>
+            <span class="hero-word"><span>Chawla</span></span></h1>
+          <p class="hero-lead">I build web projects and contribute to collaborative software.</p>
+          <a class="button" href="#work">View projects</a>
+        </div>
       </div>
+      <button class="motion-switch" type="button" data-motion-switch hidden>
+        <span class="motion-symbol" aria-hidden="true"></span>
+        <span data-motion-label>Pause motion</span>
+      </button>
     </section>
-    <section class="wrap section" id="work" aria-labelledby="work-title">
+    <div class="waypoint-scene" data-tyre-corridor aria-hidden="true">
+      <img class="valley-backdrop" src="./assets/img/valley-pine.jpg" alt=""
+        width="1376" height="768" loading="lazy" decoding="async">
+      <div class="wrap waypoint-frame">
+        <div class="waypoint-route">
+          <svg class="tyre-route-svg" viewBox="0 0 900 260" preserveAspectRatio="none" focusable="false">
+            <defs><path id="trail" data-tyre-path
+              d="M 839 145 C 707 133 733 221 571 198 C 384 171 385 227 256 212 C 166 200 131 238 55 230"
+              pathLength="1"/></defs>
+            <use class="tyre-road" href="#trail"/>
+            <use class="tyre-track" href="#trail"/>
+            <use class="tyre-trail" href="#trail"/>
+          </svg>
+          <div class="tyre-wheel" data-tyre>
+            <img src="./assets/img/tyre.svg" alt="" width="44" height="44" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="wrap section section-work" id="work" aria-labelledby="work-title">
       <h2 id="work-title">Selected work</h2>
-      <ol class="project-route" data-route>
-        <li id="pseudo-connect" data-stop>
-          <h3><a href="./projects/pseudo-connect/">Pseudo Connect</a></h3>
-          <p>A college Q&amp;A portal where students can ask subject-specific questions under an alias.</p>
+      <ol class="project-route">
+        <li class="project-stop" id="pseudo-connect" data-stop>
+          <div class="project-stop-body">
+            <span class="stop-meta">01 / Web portal</span>
+            <h3><a class="project-link" href="./projects/pseudo-connect/">Pseudo Connect</a></h3>
+            <p>A college Q&amp;A portal where students sign in with a college email, pick a subject, and ask questions under an alias.</p>
+            <span class="project-cta" aria-hidden="true">Read case study <span>↗</span></span>
+          </div>
+          <div class="project-thumb">
+            <img src="./projects/pseudo-connect/cover.svg" alt="Pseudo Connect student alias and moderation flow preview" width="640" height="400" loading="lazy" decoding="async">
+          </div>
         </li>
-        <li id="processlens" data-stop>
-          <h3><a href="./projects/processlens/">ProcessLens</a></h3>
-          <p>Contributor to the workspace redesign, analytics views, and live dataset integration.</p>
+        <li class="project-stop" id="processlens" data-stop>
+          <div class="project-stop-body">
+            <span class="stop-meta">02 / Contributor</span>
+            <h3><a class="project-link" href="./projects/processlens/">ProcessLens</a></h3>
+            <p>Contributor to the workspace redesign, analytics views, local procurement preview, and live dataset API integration.</p>
+            <span class="project-cta" aria-hidden="true">Read case study <span>↗</span></span>
+          </div>
+          <div class="project-thumb">
+            <img src="./projects/processlens/cover.svg" alt="ProcessLens workspace shell, dataset selector, and overview preview" width="640" height="400" loading="lazy" decoding="async">
+          </div>
         </li>
       </ol>
     </section>
-    <section class="wrap section" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <p>I work with Python, Java, JavaScript, HTML, CSS, and C++.</p>
+    <section class="chapter-about" id="about" aria-labelledby="about-title">
+      <div class="wrap section section-about">
+        <h2 id="about-title">About</h2>
+        <div class="about-layout">
+          <p class="about-bio">I’m Goral Chawla. I build web projects and contribute to collaborative software. My recent work includes Pseudo Connect and contributions to the ProcessLens workspace and analytics views.</p>
+          <div class="skills-block">
+            <h3 class="skills-heading">Tools &amp; languages</h3>
+            <ul class="skills-list" aria-label="Core technologies">
+              <li>Python</li>
+              <li>Java</li>
+              <li>JavaScript</li>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>C++</li>
+              <li>SQL</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="wrap section" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <p><a href="https://github.com/goralchawla">Find me on GitHub</a></p>
+    <section class="chapter-contact" id="contact" aria-labelledby="contact-title" data-overlook>
+      <div class="chapter-scene overlook-scene" aria-hidden="true">
+        <img
+          class="overlook-backdrop"
+          src="./assets/img/sunset-overlook.jpg"
+          alt=""
+          width="1376"
+          height="768"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+      <div class="wrap section section-contact">
+        <div class="contact-closing">
+          <h2 id="contact-title">Contact</h2>
+          <p class="contact-note">Explore my repositories and contributions on GitHub.</p>
+          <a class="button" href="https://github.com/goralchawla">Find me on GitHub</a>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap">Goral Chawla</div></footer>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Goral Chawla</span>
+      <a href="#main">Back to top</a>
+    </div>
+  </footer>
 </body>
 </html>
