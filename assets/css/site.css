@@ -1106,8 +1106,8 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, #08151bea, #0a1a21b8 43%, #0a1b2130 78%),
-    linear-gradient(0deg, #091820bd, transparent 45%);
+  background: linear-gradient(0deg, #101d28, transparent clamp(4rem, 16vh, 10rem)),
+    linear-gradient(90deg, #08151bea, #0a1a21b8 43%, #0a1b2130 78%);
   content: "";
 }
 .section-about, .section-contact { min-height: 92svh; }
@@ -1140,7 +1140,8 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .about-portrait img { height: clamp(14rem, 30vw, 25rem); }
 
 .chapter-contact::after {
-  background: linear-gradient(90deg, #101b240d 12%, #101b246b 53%, #101b24cf),
+  background: linear-gradient(180deg, #101d28, transparent clamp(4rem, 16vh, 10rem)),
+    linear-gradient(90deg, #101b240d 12%, #101b246b 53%, #101b24cf),
     linear-gradient(0deg, #101d28 0%, #101d2896 21%, transparent 62%);
 }
 .contact-closing {
@@ -1155,6 +1156,12 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   font-weight: 800;
   letter-spacing: -.065em;
   text-wrap: initial;
+}
+.overlook-intro h2 em {
+  font-family: var(--display);
+  font-weight: 400;
+  color: #ffce9d;
+  letter-spacing: -.075em;
 }
 /* Trail signs stand in front of the moving sunset river scene. */
 .contact-links {
@@ -1190,11 +1197,13 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 }
 .contact-links a {
   min-height: 4.4rem;
-  padding: .7rem 2rem .7rem 1.2rem;
+  padding: .7rem 2rem .7rem 1.55rem;
   border: 0;
   border-radius: .2rem;
   background-color: var(--sign-color);
-  background-image: linear-gradient(110deg, #ffc88224, transparent 54%, #100f154f),
+  background-image:
+    radial-gradient(circle at .63rem 50%, #d9a879 0 1px, #201e20 2px, transparent 3px),
+    linear-gradient(110deg, #ffc88233, transparent 54%, #100f154f),
     repeating-linear-gradient(2deg, transparent 0 6px, #140d1714 6px 7px);
   box-shadow: inset 0 1px #ffe0ac80, inset 0 -1px #1c1314b3;
   clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%);
@@ -1207,7 +1216,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .section-contact { padding-top: clamp(8rem, 30svh, 15rem); }
   .about-portrait { width: min(84%, 18rem); }
   .chapter-about::after {
-    background: linear-gradient(180deg, #101f29b8, #101d25e6 55%, #10212b60);
+    background: linear-gradient(180deg, #101f29b8, #101d25e6 55%, #101d28);
   }
   .drive-kicker .scout-face { flex-basis: 1.55rem; height: 1.55rem; }
 }
@@ -1290,7 +1299,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 }
 @media (max-width: 43rem) {
   .overlook-intro h2 { font-size: clamp(2.5rem, 10vw, 4rem); }
-  .chapter-contact::after { background: linear-gradient(180deg, #101b240f, #101b249d 42%, #101d28); }
+  .chapter-contact::after { background: linear-gradient(180deg, #101d28, #101b240f 16%, #101b249d 45%, #101d28); }
 }
 
 .landscape-particles {
