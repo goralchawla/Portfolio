@@ -36,6 +36,7 @@ The homepage uses original images from the built-in image generator. The files i
 - `alpine-expedition.jpg` and its mobile variant depict a blue-hour alpine gorge with a winding road and low clouds.
 - `peak-glacier.jpg` depicts a solitary snowy summit above a blue cloud belt.
 - `peak-ember.jpg` depicts a twin summit in warm sunset and violet shadow.
+- `explorer-avatar.webp` is a transparent, stylized expedition mascot in a teal jacket holding a folded trail map.
 
 ## Preview locally
 

@@ -11,6 +11,7 @@ if (hero) {
   const contact = document.querySelector('#contact');
   const peaks = [...document.querySelectorAll('[data-peak]')];
   const summits = document.querySelector('[data-summits]');
+  const avatar = document.querySelector('[data-avatar]');
   const nav = [...header.querySelectorAll('.site-nav a')];
   const map = document.querySelector('.expedition-map');
   const route = document.querySelector('[data-map-path]');
@@ -30,7 +31,7 @@ if (hero) {
     ['pseudo-connect', 'Glacier Peak', 'Pseudo Connect is a campus Q&A portal. Students ask by subject and can use an alias with teachers.'],
     ['processlens', 'Ember Peak', 'ProcessLens is a team project. My four merged PRs cover workspace UI, analytics, a procurement preview, and integration with live dataset APIs.'],
     ['about', 'The ridge', 'My current toolkit includes Python, Java, JavaScript, HTML, CSS, C++, and SQL.'],
-    ['contact', 'The overlook', 'Find the project repositories and contributions on my GitHub profile.'],
+    ['contact', 'The overlook', 'Connect on LinkedIn or browse my work on GitHub and LeetCode.'],
   ].map(([id, title, description]) => ({ node: document.getElementById(id), title, description }));
   const railLinks = [...rail.querySelectorAll('a')];
   const slider = document.querySelector('[data-route-slider]');
@@ -355,8 +356,19 @@ if (hero) {
   watchHero.observe(hero);
   watchDrive.observe(driveStage);
   peaks.forEach((peak) => arrivals.observe(peak));
+  if (avatar) arrivals.observe(avatar);
   new ResizeObserver(resizeWeather).observe(hero);
   syncPreference();
+
+  // The pinned drive adds height after first paint. Re-align direct section links once it is in place.
+  const initialHash = location.hash;
+  const initialTarget = document.getElementById(initialHash.slice(1));
+  if (initialTarget) {
+    requestAnimationFrame(() => {
+      if (location.hash === initialHash) initialTarget.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+  }
+
   const gpu = document.createElement('canvas').getContext('webgl2');
   if (gpu) {
     gpu.getExtension('WEBGL_lose_context')?.loseContext();
