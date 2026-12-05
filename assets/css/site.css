@@ -1420,11 +1420,51 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .trek .case-study-actions .button { background: var(--trail); color: #17242e; }
 .next-peak { display: inline-block; margin-top: 2rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .trek .case-masthead img { animation: trek-arrival 2s ease-out both; }
-  @keyframes trek-arrival { from { transform: scale(1.08); } to { transform: scale(1); } }
+  .trek .case-masthead img {
+    transform: translateY(calc(var(--ascent, 0) * 7%)) scale(calc(1.04 + var(--ascent, 0) * .18));
+  }
+  .trek .case-masthead::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -15%;
+    background: radial-gradient(ellipse at 45% 56%, color-mix(in srgb, var(--trail) 34%, transparent), transparent 49%);
+    animation: trek-mist 10s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes trek-mist { from { transform: translateX(-10%); } to { transform: translateX(12%); } }
+  .trek [data-arrived] { animation: trek-stop-arrival .6s var(--ease-out) both; }
+  @keyframes trek-stop-arrival {
+    from { transform: translateY(.8rem); opacity: .68; }
+    to { transform: none; opacity: 1; }
+  }
 }
 @media (max-width: 43rem) {
   .trek-layout { grid-template-columns: minmax(0,1fr); gap: 1rem; }
   .trek-route { position: static; }
   .trek .case-masthead { min-height: 58svh; }
 }
+
+.trek .site-header::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--trail);
+  content: "";
+  transform: scaleX(var(--read, 0));
+  transform-origin: left;
+}
+.trek-route a::after {
+  position: absolute;
+  top: .98rem;
+  bottom: -.98rem;
+  left: -1px;
+  width: 2px;
+  background: var(--trail);
+  content: "";
+  pointer-events: none;
+  transform: scaleY(var(--leg, 0));
+  transform-origin: top;
+}
+.trek-route a:last-child::after { bottom: 0; }
+.trek-stop[data-current] { border-color: var(--trail); }
