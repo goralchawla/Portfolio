@@ -1,4 +1,4 @@
-import { buildHighway } from './highway.js';
+import { buildHighway } from './highway.js?v=right-window';
 import { setupNameReveal } from './intro.js?v=journey';
 import { setupTrailGuide } from './guide.js?v=windscreen';
 
@@ -127,7 +127,7 @@ if (hero) {
   function updateTrail(bar, heroBounds) {
     const pageTop = main.getBoundingClientRect().top;
     const arrivalLine = Math.min(innerHeight * .62, bar + Math.max(204, innerHeight * .36));
-    const positions = stops.map(({ label }) => label.getBoundingClientRect().top - pageTop);
+    const positions = stops.map(({ node }) => node.getBoundingClientRect().top - pageTop);
     const atEnd = scrollY + innerHeight >= root.scrollHeight - 12;
     const current = atEnd ? stops.length - 1 : positions.findLastIndex(y => y + pageTop <= arrivalLine);
     guide.setLocation(current < 0 ? 'top' : stops[current].node.id);
