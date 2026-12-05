@@ -1,28 +1,28 @@
 const dispatches = {
   top: {
     place: 'Base camp',
-    message: 'Follow the road from base camp to the project summits and the overlook.',
-    next: ['about', 'Visit base camp'],
+    message: 'Ready to hit the road? The drive leads to two mountain stops, each with a project to explore.',
+    next: ['route', 'Start the drive'],
   },
-  work: {
-    place: 'The summits',
-    message: 'Explore the Pseudo Connect and ProcessLens case studies in Selected Work.',
+  route: {
+    place: 'The climb',
+    message: 'Scroll to steer through the mountain pass. Look for the blue beacon at Glacier Peak, our first project stop.',
     next: ['pseudo-connect', 'Go to Glacier Peak'],
   },
   'pseudo-connect': {
     place: 'Glacier Peak',
-    message: 'At Glacier Peak, Pseudo Connect lets students ask course questions under an alias. Ember Peak is up next.',
+    message: 'At the first stop, Pseudo Connect lets students ask course questions under an alias. Ember Peak is up next.',
     next: ['processlens', 'Go to Ember Peak'],
   },
   processlens: {
     place: 'Ember Peak',
     message: 'Look for the four merged pull requests in the ProcessLens case study. They trace the workspace redesign and live data integration.',
-    next: ['contact', 'Go to the overlook'],
+    next: ['about', 'Meet the developer'],
   },
   about: {
-    place: 'Base camp',
-    message: 'Meet Goral and see the tools behind the work. Glacier Peak is the next stop.',
-    next: ['pseudo-connect', 'Go to Glacier Peak'],
+    place: 'The ridge',
+    message: 'This is where you can see the tools behind the journey. The overlook has links to my code and profiles.',
+    next: ['contact', 'Go to the overlook'],
   },
   contact: {
     place: 'The overlook',

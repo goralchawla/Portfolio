@@ -702,8 +702,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .journey-rail a[aria-current] { color: var(--gold); }
 .journey-rail a[aria-current]::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 8px #ffb75e95; }
 .journey-rail a:hover { text-decoration: underline; }
-.home .site-footer { position: relative; padding-bottom: 5rem; }
-.journey-ending { margin: 1rem auto 2rem; text-align: center; color: var(--cream); font: italic clamp(1.8rem, 4vw, 3rem)/1.2 var(--display); }
+.home .site-footer { padding-bottom: 5rem; }
 
 
 @media (max-width: 43rem) {
@@ -1523,91 +1522,4 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 @media (max-width: 43rem) {
   .trek-layout { padding-top: 22svh; gap: 2.25rem; }
   .trek-notes { padding-inline: 1rem; }
-}
-
-.trail-arrival {
-  width: fit-content;
-  margin-bottom: .85rem;
-  padding: .26rem .68rem;
-  border: 1px solid #ffc7836b;
-  border-radius: 99rem;
-  background: #101e2bdc;
-  color: #ffe1b7;
-  font-size: .75rem;
-  font-weight: 750;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-.trail-arrival[data-current] { border-color: var(--gold); box-shadow: 0 0 1rem #ffc78334; }
-.trail-reached { margin-left: .45rem; color: #fff9ed; }
-.trail-reached::before { content: "· "; color: var(--gold); }
-@media (prefers-reduced-motion: no-preference) {
-  .trail-arrival[data-current] { animation: trail-marker-glow .65s var(--ease-out) both; }
-  @keyframes trail-marker-glow { from { box-shadow: 0 0 0 .35rem #ffc7835c; } }
-}
-
-
-
-
-.highway-view, .checkpoint-window { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .on-highway .highway-view {
-    display: block; position: fixed; inset: 0; overflow: hidden;
-    pointer-events: none; background: #687d85;
-  }
-  .highway-scenery {
-    position: absolute; inset: 0 -22%;
-    background: linear-gradient(0deg,#393c25,transparent 54%),
-      url('../img/alpine-road-wide.jpg') center top / cover no-repeat;
-    background-size: cover, auto 185%;
-    transform: translateX(calc(-13% * var(--window-look,0)));
-  }
-  .highway-view canvas, .highway-dash { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .highway-dash {
-    background: url('../img/cabin.svg') center 0 / 100% 115% no-repeat;
-    transform: translateX(calc(-24% * var(--window-look,0))) scaleX(calc(1 + .12 * var(--window-look,0)));
-  }
-  .motion-running.has-cockpit .hero { position: relative; z-index: 1; margin-bottom: 94svh; }
-  .motion-running.has-cockpit :is(#work,.summit-sequence,.summit-chapters) { display: block; background: transparent; }
-  .motion-running.has-cockpit :is(.work-header,.summit-screen,[data-approach] > *) { display: none; }
-  .motion-running.has-cockpit [data-approach] {
-    display: block; position: relative; height: calc(220svh + var(--reading-distance, 0px)); min-height: 0;
-    background: transparent; border: 0; pointer-events: none;
-  }
-  .motion-running.has-cockpit [data-approach]::after { display: none; }
-  .on-highway .checkpoint-window {
-    display: block; position: fixed; right: 8vw; top: 46%; z-index: 4;
-    width: min(46vw,39rem); --window-height: 54svh; overflow: clip; border-radius: .75rem;
-    transform-origin: right center;
-    transform: translateY(-50%) translateX(calc((1 - var(--window-look,0)) * 22%))
-      perspective(900px) rotateY(calc((1 - var(--window-look,0)) * -30deg))
-      scale(calc(.64 + .36 * var(--window-look,0)));
-    opacity: var(--window-look,0);
-  }
-  /* Keep inactive chapters measurable so direct links land at the same road position. */
-  .checkpoint-window .window-chapter[hidden] {
-    display: block; position: absolute; inset: 0 0 auto; visibility: hidden;
-  }
-  .checkpoint-window .window-chapter {
-    position: relative; min-height: 0; max-height: var(--window-height); overflow: hidden;
-    border: 1px solid #d6ddc777; border-radius: inherit; color: var(--cream);
-    touch-action: pan-y;
-  }
-  .checkpoint-window .wrap { width: 100%; min-height: 0; padding: clamp(1rem,2vw,1.7rem); }
-  .checkpoint-window .about-layout, .checkpoint-window .peak-layout { display: block; margin: 0; }
-  .checkpoint-window .about-portrait img { height: auto; width: 100%; }
-  .checkpoint-window .about-profile { display: contents; }
-  .checkpoint-window .about-layout { display: grid; grid-template-columns: 1fr 22%; gap: .6rem; align-items: start; }
-  .checkpoint-window .about-portrait { width: 100%; grid-column: 2; grid-row: 1; margin: 0; }
-  .checkpoint-window .skills-block { grid-column: 1/-1; }
-  .checkpoint-window :is(.about-story h2,.overlook-intro h2,.peak-copy h3) { font-size: clamp(1.65rem,3.8vw,3.2rem); line-height: .98; margin-block: .6rem; }
-  .checkpoint-window .peak-poster { margin-top: 1rem; transform: none; }
-  .checkpoint-window .peak-poster img { clip-path: none; }
-  .checkpoint-window .about-bio { font-size: 1rem; }
-  .checkpoint-window .peak-copy { max-width: none; }
-  .checkpoint-window .contact-links a { min-height: 3rem; }
-  .checkpoint-window .trail-arrival { font-size: .64rem; }
-  @media(max-width: 48rem) {
-    .on-highway .checkpoint-window { right:4vw; width:min(69vw,26rem); --window-height:52svh; }
-  }
 }

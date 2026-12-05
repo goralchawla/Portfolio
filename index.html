@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Goral Chawla’s portfolio, featuring Pseudo Connect and contributions to ProcessLens.">
   <title>Goral Chawla | Portfolio</title>
-  <link rel="stylesheet" href="./assets/css/site.css?v=reading-window">
-  <script src="./assets/js/motion.js?v=reading-window" type="module"></script>
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/motion.js?v=hero-controls" type="module"></script>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="canonical" href="https://goralchawla.github.io/Portfolio/">
   <meta name="theme-color" content="#12232f">
@@ -40,8 +40,8 @@
       <a class="wordmark" href="./" aria-label="Goral Chawla, home" aria-current="page">GC<span>.</span></a>
       <div class="header-tools">
         <nav class="site-nav" aria-label="Main navigation">
-          <a href="#about">About</a>
           <a href="#work">Work</a>
+          <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
         <button class="guide-trigger guide-trigger-avatar" type="button" data-guide-open
@@ -91,12 +91,133 @@
           <p class="hero-lead">I build web tools for campus communities and contribute to a process analytics workspace.</p>
           <div class="hero-actions">
             <a class="button" href="#work">View projects <span aria-hidden="true">↘</span></a>
-            <a class="hero-work" href="#about">Start at base camp</a>
+            <a class="hero-work" href="#route">Drive the expedition</a>
           </div>
         </div>
       </div>
     </section>
-    <section class="chapter-about" id="about" data-approach="./assets/img/journal-valley.jpg" data-landscape aria-labelledby="about-title">
+    <section class="expedition-map" id="route" aria-labelledby="map-title">
+      <div class="wrap drive-pin" data-drive-pin>
+        <div class="map-header">
+          <h2 id="map-title">Drive the expedition</h2>
+          <button type="button" data-ride hidden><span aria-hidden="true">▶</span> <span data-ride-label>Ride the route</span></button>
+        </div>
+        <div class="drive-layout">
+          <div class="drive-stage" data-drive-stage>
+            <div class="drive-preview" data-drive-preview aria-hidden="true"></div>
+            <div class="drive-stills" aria-hidden="true">
+              <img class="drive-glacier" src="./assets/img/peak-glacier.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+              <img class="drive-ember" src="./assets/img/peak-ember.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+            </div>
+            <svg class="map-chart" viewBox="0 0 380 170" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="map-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M24 0H0V24" fill="none" stroke="#d3e3ec" stroke-opacity=".12"/>
+                </pattern>
+              </defs>
+              <rect width="380" height="170" fill="url(#map-grid)"/>
+              <g class="map-contours">
+                <path d="M-24 133C16 77 26 93 64 57S131 8 169-16"/>
+                <path d="M-15 150C42 87 41 104 83 65S146 19 192-14"/>
+                <path d="M-8 165C51 117 67 116 109 76S171 20 205-5"/>
+                <path d="M11 183C60 142 115 124 158 73S194 22 232-12"/>
+                <path d="M59 187C117 152 161 144 203 97S237 30 280-8"/>
+                <path d="M111 185C158 160 208 148 231 100S266 34 315-4"/>
+                <path d="M154 185C217 160 257 137 271 96S307 39 350-4"/>
+                <path d="M210 180C257 156 294 143 309 111S355 57 390 42"/>
+                <path d="M262 184C306 153 333 155 352 116S375 88 394 77"/>
+              </g>
+              <path class="map-road" data-map-path pathLength="1"
+                d="M30 139C66 149 97 104 120 122S156 130 183 87S215 84 229 96S270 80 285 55S325 65 347 31"/>
+              <path class="map-progress" pathLength="1"
+                d="M30 139C66 149 97 104 120 122S156 130 183 87S215 84 229 96S270 80 285 55S325 65 347 31"/>
+              <circle class="map-dot" cx="30" cy="139" r="3"/>
+              <circle class="map-pin" cx="183" cy="87" r="6"/>
+              <circle class="map-pin" cx="347" cy="31" r="6"/>
+              <g data-map-car transform="translate(347 31)">
+                <use href="#expedition-car" x="-17" y="-16" width="34" height="15.3"/>
+              </g>
+            </svg>
+            <p class="drive-caption" data-drive-caption hidden><span data-drive-location>Base camp</span><span>Scroll or drag to drive</span></p>
+          </div>
+          <div class="drive-notes">
+            <div class="drive-brief-heading">
+              <p class="drive-kicker"><span class="scout-face" aria-hidden="true"></span> Trail guide <span data-drive-meter hidden>0%</span></p>
+              <button class="guide-trigger guide-trigger-radio" type="button" data-guide-open
+                aria-haspopup="dialog" aria-controls="trail-guide" hidden>Passport</button>
+            </div>
+            <h3 data-drive-title>Base camp</h3>
+            <p data-drive-detail>Ride with me to Glacier Peak, then on to Ember Peak.</p>
+            <label class="map-scrub" data-scrub-wrap hidden>
+              <span class="sr-only">Route progress</span>
+              <input type="range" min="0" max="100" value="0" data-route-slider>
+            </label>
+            <nav class="map-destinations" aria-label="Project destinations">
+              <a href="#pseudo-connect"><span>01</span> Pseudo Connect</a>
+              <a href="#processlens"><span>02</span> ProcessLens</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section-work" id="work" aria-labelledby="work-title">
+      <div class="wrap work-header">
+        <h2 id="work-title" class="editorial-heading"><span>Selected work</span></h2>
+        <nav class="work-shortcuts" aria-label="Case studies">
+          <a href="./projects/pseudo-connect/">Pseudo Connect <span aria-hidden="true">↗</span></a>
+          <a href="./projects/processlens/">ProcessLens <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+      <div class="summit-sequence" data-summits>
+        <div class="summit-screen" aria-hidden="true">
+          <div class="summit-plate summit-cold">
+            <img src="./assets/img/peak-glacier.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+          </div>
+          <div class="summit-plate summit-warm">
+            <img src="./assets/img/peak-ember.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="summit-chapters">
+          <article class="peak peak-glacier" id="pseudo-connect" data-peak>
+            <img class="peak-landscape" src="./assets/img/peak-glacier.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+            <div class="wrap peak-layout">
+              <div class="peak-copy">
+                <p class="peak-label"><span>01</span> Glacier Peak <span class="peak-type">Web portal</span></p>
+                <h3>Pseudo<br>Connect</h3>
+                <p class="peak-description">A college Q&amp;A portal where students choose a subject and ask questions under an alias.</p>
+                <ul class="peak-detail">
+                  <li>Admins moderate questions by subject</li>
+                </ul>
+                <a class="peak-link" href="./projects/pseudo-connect/" aria-label="Read Pseudo Connect case study">Read case study <span aria-hidden="true">↗</span></a>
+              </div>
+              <figure class="peak-poster">
+                <figcaption><span>Pseudo Connect</span><span>Question flow</span></figcaption>
+                <img src="./projects/pseudo-connect/cover.svg" alt="Illustrated preview of the student alias and moderation flow" width="640" height="400" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </article>
+          <article class="peak peak-ember" id="processlens" data-peak>
+            <img class="peak-landscape" src="./assets/img/peak-ember.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+            <div class="wrap peak-layout">
+              <div class="peak-copy">
+                <p class="peak-label"><span>02</span> Ember Peak <span class="peak-type">Contributor</span></p>
+                <h3>ProcessLens</h3>
+                <p class="peak-description">I helped redesign the workspace and analytics views, built a procurement preview, and connected the frontend to live dataset APIs.</p>
+                <ul class="peak-detail">
+                  <li>Four merged pull requests</li>
+                </ul>
+                <a class="peak-link" href="./projects/processlens/" aria-label="Read ProcessLens case study">Read case study <span aria-hidden="true">↗</span></a>
+              </div>
+              <figure class="peak-poster">
+                <figcaption><span>ProcessLens</span><span>Workspace flow</span></figcaption>
+                <img src="./projects/processlens/cover.svg" alt="Illustrated preview of the dataset selector, overview, and case views" width="640" height="400" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="chapter-about" id="about" data-landscape aria-labelledby="about-title">
       <div class="chapter-scene" aria-hidden="true">
         <img src="./assets/img/journal-valley.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
       </div>
@@ -114,7 +235,6 @@
         <div class="about-layout">
           <div class="about-profile">
             <div class="about-story">
-              <p class="trail-arrival" data-trail-arrival><span>First stop</span> <span class="trail-reached" hidden>Reached</span></p>
               <h2 id="about-title" class="editorial-heading"><span>Field journal</span></h2>
               <p class="about-bio">I’m Goral Chawla. I build web projects and contribute to collaborative software.</p>
               <p>My work here ranges from a campus Q&amp;A portal to the frontend of a process analytics workspace. In ProcessLens, I worked across UI design and live data integration.</p>
@@ -139,68 +259,7 @@
         </div>
       </div>
     </section>
-    <section class="section-work" id="work" aria-labelledby="work-title">
-      <div class="wrap work-header">
-        <div>
-          <h2 id="work-title" class="editorial-heading"><span>Selected work</span></h2>
-        </div>
-        <nav class="work-shortcuts" aria-label="Case studies">
-          <a href="./projects/pseudo-connect/">Pseudo Connect <span aria-hidden="true">↗</span></a>
-          <a href="./projects/processlens/">ProcessLens <span aria-hidden="true">↗</span></a>
-        </nav>
-      </div>
-      <div class="summit-sequence" data-summits>
-        <div class="summit-screen" aria-hidden="true">
-          <div class="summit-plate summit-cold">
-            <img src="./assets/img/peak-glacier.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
-          </div>
-          <div class="summit-plate summit-warm">
-            <img src="./assets/img/peak-ember.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="summit-chapters">
-          <article class="peak peak-glacier" id="pseudo-connect" data-approach="./assets/img/peak-glacier.jpg" data-peak>
-            <img class="peak-landscape" src="./assets/img/peak-glacier.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
-            <div class="wrap peak-layout">
-              <div class="peak-copy">
-                <p class="trail-arrival peak-arrival" data-trail-arrival><span>Second stop · Glacier Peak</span> <span class="trail-reached" hidden>Reached</span></p>
-                <p class="peak-label"><span>01</span> Glacier Peak <span class="peak-type">Web portal</span></p>
-                <h3>Pseudo<br>Connect</h3>
-                <p class="peak-description">A college Q&amp;A portal where students choose a subject and ask questions under an alias.</p>
-                <ul class="peak-detail">
-                  <li>Admins moderate questions by subject</li>
-                </ul>
-                <a class="peak-link" href="./projects/pseudo-connect/" aria-label="Read Pseudo Connect case study">Read case study <span aria-hidden="true">↗</span></a>
-              </div>
-              <figure class="peak-poster">
-                <figcaption><span>Pseudo Connect</span><span>Question flow</span></figcaption>
-                <img src="./projects/pseudo-connect/cover.svg" alt="Illustrated preview of the student alias and moderation flow" width="640" height="400" loading="lazy" decoding="async">
-              </figure>
-            </div>
-          </article>
-          <article class="peak peak-ember" id="processlens" data-approach="./assets/img/peak-ember.jpg" data-peak>
-            <img class="peak-landscape" src="./assets/img/peak-ember.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
-            <div class="wrap peak-layout">
-              <div class="peak-copy">
-                <p class="trail-arrival peak-arrival" data-trail-arrival><span>Third stop · Ember Peak</span> <span class="trail-reached" hidden>Reached</span></p>
-                <p class="peak-label"><span>02</span> Ember Peak <span class="peak-type">Contributor</span></p>
-                <h3>ProcessLens</h3>
-                <p class="peak-description">I helped redesign the workspace and analytics views, built a procurement preview, and connected the frontend to live dataset APIs.</p>
-                <ul class="peak-detail">
-                  <li>Four merged pull requests</li>
-                </ul>
-                <a class="peak-link" href="./projects/processlens/" aria-label="Read ProcessLens case study">Read case study <span aria-hidden="true">↗</span></a>
-              </div>
-              <figure class="peak-poster">
-                <figcaption><span>ProcessLens</span><span>Workspace flow</span></figcaption>
-                <img src="./projects/processlens/cover.svg" alt="Illustrated preview of the dataset selector, overview, and case views" width="640" height="400" loading="lazy" decoding="async">
-              </figure>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="chapter-contact" id="contact" data-approach="./assets/img/river-overlook.jpg" aria-labelledby="contact-title" data-landscape>
+    <section class="chapter-contact" id="contact" aria-labelledby="contact-title" data-landscape>
       <div class="chapter-scene overlook-scene" aria-hidden="true">
         <img
           class="overlook-backdrop"
@@ -224,9 +283,7 @@
       </div>
       <div class="wrap section section-contact">
         <div class="contact-closing">
-          <div class="overlook-intro">
-            <p class="trail-arrival" data-trail-arrival><span>Fourth stop</span> <span class="trail-reached" hidden>Reached</span></p>
-            <h2 id="contact-title" class="editorial-heading"><span>The <em>overlook</em></span></h2>
+          <div class="overlook-intro"><h2 id="contact-title" class="editorial-heading"><span>The <em>overlook</em></span></h2>
           <p class="contact-note">Say hello or explore my work.</p></div>
           <ul class="contact-links">
             <li><a href="https://www.linkedin.com/in/goral-chawla/"><span><strong>LinkedIn</strong><small>Connect with me</small></span><span aria-hidden="true">↗</span></a></li>
@@ -237,15 +294,20 @@
       </div>
     </section>
   </main>
-
   <nav class="journey-rail" aria-label="Expedition checkpoints">
-    <a href="#top">Start</a>
-    <a href="#about">About</a>
-    <a href="#pseudo-connect">Glacier</a>
-    <a href="#processlens">Ember</a>
-    <a href="#contact">Contact</a>
+    <a href="#top" data-stop-title="Base camp"
+      data-stop-description="Ride with me to Glacier Peak, then on to Ember Peak.">Start</a>
+    <a href="#route" data-stop-title="The climb"
+      data-stop-description="The blue beacon marks Glacier Peak, the first project stop.">Route</a>
+    <a href="#pseudo-connect" data-stop-title="Glacier Peak"
+      data-stop-description="Pseudo Connect lets students ask course questions under an alias.">Glacier</a>
+    <a href="#processlens" data-stop-title="Ember Peak"
+      data-stop-description="Four merged PRs on workspace UI, analytics, procurement, and live data.">Ember</a>
+    <a href="#about" data-stop-title="The ridge"
+      data-stop-description="Visit About for my bio and the languages I use.">About</a>
+    <a href="#contact" data-stop-title="The overlook"
+      data-stop-description="Find my LinkedIn, GitHub, and LeetCode in Contact.">Contact</a>
   </nav>
-
   <dialog class="trail-guide" id="trail-guide" aria-labelledby="trail-guide-title">
     <div class="guide-panel">
       <header class="guide-panel-header">
@@ -262,9 +324,9 @@
         <div class="guide-content">
           <div class="guide-dispatch" aria-live="polite">
             <p class="guide-location" data-guide-location>Base camp</p>
-            <p data-guide-message>Ready to hit the road? Follow the road from base camp to the project summits and the overlook.</p>
+            <p data-guide-message>Ready to hit the road? The drive leads to two mountain stops, each with a project to explore.</p>
           </div>
-          <a class="guide-next" href="#about" data-guide-next>Visit base camp <span aria-hidden="true">↘</span></a>
+          <a class="guide-next" href="#route" data-guide-next>Start the drive <span aria-hidden="true">↘</span></a>
           <div class="guide-passport">
             <div class="guide-passport-title">
               <h3>Trail passport</h3>
@@ -292,8 +354,7 @@
     </div>
   </dialog>
   <p class="guide-toast" data-guide-toast role="status"></p>
-  <footer class="site-footer" id="journey-end">
-    <p class="journey-ending">end of my journey</p>
+  <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>Goral Chawla</span>
       <a href="#main">Back to top</a>
