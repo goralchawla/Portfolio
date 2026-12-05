@@ -1468,3 +1468,57 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 }
 .trek-route a:last-child::after { bottom: 0; }
 .trek-stop[data-current] { border-color: var(--trail); }
+
+/* Keep the mountain in view as the trail notes pass through the foreground. */
+.trek .case-study-article { isolation: isolate; }
+.trek-panorama {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100lvh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--camp);
+}
+.trek-panorama img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.trek-summit-view { opacity: var(--climb, 0); }
+.trek-panorama::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, #08131b8c, transparent 38%),
+    linear-gradient(0deg, #09131cb3, transparent 60%);
+}
+.trek-layout { position: relative; padding-top: clamp(5rem, 18vh, 12rem); }
+.trek-route, .trek-notes {
+  border: 1px solid #e0edf133;
+  border-radius: 1rem;
+  background: linear-gradient(130deg, #11232be8, #101b22ed);
+  box-shadow: 0 14px 40px #07121c4a;
+}
+.trek-ember :is(.trek-route,.trek-notes) { background: linear-gradient(130deg, #302731e8, #211e24ef); }
+.trek-route { padding: 1.25rem; }
+.trek-notes { padding: clamp(1.1rem, 3vw, 2.5rem); }
+.trek-stop:first-child { border-top: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .trek-panorama img:first-child {
+    transform: scale(calc(1.06 + var(--climb, 0) * .22)) translateY(calc(var(--climb, 0) * -4%));
+  }
+  .trek-summit-view {
+    transform: scale(calc(1.22 - var(--climb, 0) * .18));
+  }
+}
+@media (max-width: 43rem) {
+  .trek-layout { padding-top: 22svh; gap: 2.25rem; }
+  .trek-notes { padding-inline: 1rem; }
+}

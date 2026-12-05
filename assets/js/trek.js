@@ -10,6 +10,9 @@ function updateRoute() {
   const atSummit = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   const positions = stops.map(stop => stop.getBoundingClientRect());
   const current = atSummit ? stops.length - 1 : positions.findLastIndex(rect => rect.top <= line);
+  const trailLength = positions.at(-1).top - positions[0].top;
+  const climb = atSummit ? 1 : clamp((line - positions[0].top) / Math.max(1, trailLength));
+  document.body.style.setProperty('--climb', climb.toFixed(4));
   const heroProgress = clamp(-masthead.getBoundingClientRect().top / masthead.offsetHeight);
   masthead.style.setProperty('--ascent', heroProgress.toFixed(4));
   document.body.style.setProperty('--read', clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4));
