@@ -4,16 +4,24 @@ const wheelRadius = .31;
 const routeStart = 17;
 const routeEnd = -52;
 const routeSamples = (routeStart - routeEnd) * 2;
-const roadX = z => 4.8 * Math.sin((z - 6) * .16) + 2.9 * Math.sin(z * .084);
+const roadX = z => 5.4 * Math.sin((z - 4) * .107) + 1.45 * Math.sin((z + 8) * .19);
+const roadY = z => 1.6 + (routeStart - z) * .067 + .42 * Math.sin(z * .10);
 const hill = (x, z, cx, cz, sx, sz, h) =>
   h * Math.exp(-(((x - cx) / sx) ** 2 + ((z - cz) / sz) ** 2));
-const elevation = (x, z) =>
+const mountainElevation = (x, z) =>
   .78 + (-z + 12) * .038 +
   hill(x, z, -14, -15, 7.8, 15, 16) +
   hill(x, z, 15, -37, 9, 17, 21) +
   hill(x, z, -16, -52, 9, 13, 12) +
   hill(x, z, 6, -68, 15, 14, 18) +
   Math.sin(x * .47 + z * .39) * Math.cos(z * .37) * .8;
+
+// Grade a level road bed across the lane and blend its shoulders into the mountain.
+function elevation(x, z) {
+  const fromRoad = Math.abs(x - roadX(z));
+  const slope = THREE.MathUtils.smoothstep(fromRoad, 2.2, 7.4);
+  return THREE.MathUtils.lerp(roadY(z), mountainElevation(x, z), slope);
+}
 
 function makeTerrain() {
   const geometry = new THREE.PlaneGeometry(82, 113, 76, 102);
@@ -43,15 +51,18 @@ function makeTerrain() {
   return new THREE.Mesh(geometry, material);
 }
 
-function ribbon(zStart, zEnd, center, halfWidth, color, lift) {
+function ribbon(zStart, zEnd, center, halfWidth, color, lift, dashed = false) {
   const vertices = [];
   const faces = [];
-  for (let i = 0; i <= 168; i += 1) {
-    const z = zStart + i * (zEnd - zStart) / 168;
+  const samplesPerUnit = 4;
+  const dashSteps = 2 * samplesPerUnit;
+  const samples = Math.round(Math.abs(zEnd - zStart) * samplesPerUnit);
+  for (let i = 0; i <= samples; i += 1) {
+    const z = zStart + i * (zEnd - zStart) / samples;
     const x = roadX(z) + center;
     vertices.push(x - halfWidth, elevation(x - halfWidth, z) + lift, z);
     vertices.push(x + halfWidth, elevation(x + halfWidth, z) + lift, z);
-    if (i) {
+    if (i && (!dashed || (i - 1) % (2 * dashSteps) < dashSteps)) {
       const k = i * 2;
       faces.push(k - 2, k - 1, k, k - 1, k + 1, k);
     }
@@ -178,9 +189,10 @@ export function mountDrive(container, onDrive) {
   const sun = new THREE.DirectionalLight('#ffd5ac', 2.1);
   sun.position.set(15, 6, -35);
   scene.add(sky, sun, makeTerrain());
-  scene.add(ribbon(24, -61, 0, 1.53, '#40525b', .20));
-  scene.add(ribbon(24, -61, 0, .047, '#f5bc72', .24));
-  for (const edge of [-1.37, 1.37]) scene.add(ribbon(24, -61, edge, .045, '#8eb2c4', .23));
+  scene.add(ribbon(24, -61, 0, 1.99, '#787872', .15));
+  scene.add(ribbon(24, -61, 0, 1.65, '#33414a', .20));
+  scene.add(ribbon(24, -61, 0, .047, '#f5bc72', .23, true));
+  for (const edge of [-1.51, 1.51]) scene.add(ribbon(24, -61, edge, .034, '#d4e1db', .23));
   addForest(scene);
 
   const markers = [addCheckpoint(scene, -10.6, '#95defb'), addCheckpoint(scene, -24.4, '#ffb56a')];
@@ -191,7 +203,7 @@ export function mountDrive(container, onDrive) {
   const routeDistances = [0];
   for (let i = 1; i <= routeSamples; i += 1) {
     const z = routeStart - i * .5;
-    routeDistances.push(routeDistances[i - 1] + Math.hypot(.5, roadX(z) - roadX(z + .5)));
+    routeDistances.push(routeDistances[i - 1] + Math.hypot(.5, roadX(z) - roadX(z + .5), roadY(z) - roadY(z + .5)));
   }
 
   function render(progress, force = false) {
@@ -202,13 +214,13 @@ export function mountDrive(container, onDrive) {
 
     const z = THREE.MathUtils.lerp(routeStart, routeEnd, lastValue);
     const x = roadX(z);
-    const y = elevation(x, z);
+    const y = roadY(z);
     car.position.set(x, y + .20, z);
     const frontX = roadX(z - .7);
     const rearX = roadX(z + .7);
     car.rotation.y = -Math.atan2(frontX - rearX, 1.4);
     car.rotation.x = THREE.MathUtils.clamp(
-      Math.atan2(elevation(frontX, z - .7) - elevation(rearX, z + .7), Math.hypot(frontX - rearX, 1.4)),
+      Math.atan2(roadY(z - .7) - roadY(z + .7), Math.hypot(frontX - rearX, 1.4)),
       -.16, .16,
     );
     const sample = lastValue * routeSamples;
