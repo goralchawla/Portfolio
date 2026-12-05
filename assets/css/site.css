@@ -1167,11 +1167,11 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   transform: translateY(var(--landscape-shift, 0));
 }
 .motion-running [data-landscape][data-in-view] .chapter-scene img {
-  animation: landscape-camera 14s ease-in-out infinite alternate;
+  animation: landscape-camera 18s ease-in-out infinite alternate;
 }
 .motion-running #contact[data-in-view] .chapter-scene img {
   animation-direction: alternate-reverse;
-  animation-duration: 17s;
+  animation-duration: 21s;
 }
 @keyframes landscape-camera {
   from { transform: translate(-5%, var(--landscape-shift, 0px)) scale(1.14); }
@@ -1192,15 +1192,25 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 }
 .chapter-about .chapter-scene::before {
   background:
-    radial-gradient(ellipse 30% 10% at 72% 36%, #dfefde99, transparent),
-    radial-gradient(ellipse 37% 12% at 24% 76%, #d4e9e191, transparent);
+    conic-gradient(from 151deg at 77% -8%, transparent 0deg, #e2f3c23d 8deg,
+      transparent 15deg, #d9f6c936 22deg, transparent 30deg),
+    radial-gradient(ellipse at 74% 6%, #edf8c750, transparent 50%);
+  mix-blend-mode: screen;
+  z-index: 1;
+}
+.chapter-contact .chapter-scene::before {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 32% 5% at 28% 27%, #ffd7ab94, transparent),
+    radial-gradient(ellipse 42% 7% at 66% 37%, #eaa7889c, transparent),
+    radial-gradient(ellipse 23% 4% at 75% 19%, #ffdfad87, transparent);
 }
 .chapter-contact .chapter-scene::after {
   background: radial-gradient(ellipse at 73% 29%, #ffd29b9c, #ed996b40 22%, transparent 54%);
   mix-blend-mode: screen;
 }
 .motion-running .chapter-about[data-in-view] .chapter-scene::before {
-  animation: valley-fog 16s -5s ease-in-out infinite alternate-reverse;
+  animation: canopy-light 12s ease-in-out infinite alternate;
 }
 .motion-running .chapter-about[data-in-view] .chapter-scene::after {
   animation: valley-fog 10s ease-in-out infinite alternate;
@@ -1211,6 +1221,17 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 @keyframes valley-fog {
   from { transform: translate(-24%, 4%) scale(1.05); opacity: .6; }
   to { transform: translate(23%, -6%) scale(1.18); opacity: 1; }
+}
+.motion-running .chapter-contact[data-in-view] .chapter-scene::before {
+  animation: overlook-clouds 14s ease-in-out infinite alternate;
+}
+@keyframes canopy-light {
+  from { transform: translateX(-9%) rotate(-4deg); opacity: .45; }
+  to { transform: translateX(9%) rotate(3deg); opacity: .92; }
+}
+@keyframes overlook-clouds {
+  from { transform: translateX(-17%); opacity: .45; }
+  to { transform: translateX(14%); opacity: .9; }
 }
 @keyframes sunset-sweep {
   from { transform: translateX(-25%) scale(.86); opacity: .43; }
