@@ -37,7 +37,7 @@ The homepage uses original images from the built-in image generator. The files i
 - `alpine-expedition.jpg` and its mobile variant depict a blue-hour alpine gorge with a winding road and low clouds.
 - `peak-glacier.jpg` depicts a solitary snowy summit above a blue cloud belt.
 - `peak-ember.jpg` depicts a twin summit in warm sunset and violet shadow.
-- `explorer-avatar.webp` is the original trail guide illustration, rendered as the guide’s header badge and passport portrait. The passport keeps summit stamps in the current browser tab.
+- `explorer-avatar.webp` is the original trail guide illustration, shown in About, in the guide’s header badge, and in the passport. The passport keeps summit stamps in the current browser tab.
 
 The interface uses a locally hosted Latin subset of [Onest](https://fonts.google.com/specimen/Onest) under the [SIL Open Font License](assets/fonts/onest.OFL.txt).
 

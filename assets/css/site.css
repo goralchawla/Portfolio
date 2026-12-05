@@ -413,7 +413,26 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 }
 
 .chapter-about { background: var(--paper); }
-.about-layout { display: grid; gap: 2rem; margin-top: clamp(1.25rem, 4vw, 3rem); }
+.about-layout { display: grid; align-items: center; gap: 2rem; margin-top: clamp(1.25rem, 4vw, 3rem); }
+.about-profile { display: grid; gap: clamp(1.4rem, 4vw, 2.75rem); }
+.about-portrait {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 1.25rem;
+  border: 1px solid #2e4148;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at center, transparent 54%, #c9ae8245 54.4%, transparent 54.8%) center / auto 100% no-repeat,
+    radial-gradient(ellipse at 52% 44%, #3e5f63, #14252e 75%);
+}
+.about-portrait img {
+  width: auto;
+  height: clamp(15rem, 27vw, 23rem);
+  object-fit: contain;
+  filter: drop-shadow(0 .8rem 1rem #0c1920a8);
+}
+.motion-running .about-portrait[data-in-view] img { animation: scout-lookout 5.2s ease-in-out infinite; }
 .about-bio { font-size: clamp(1.12rem, 2.2vw, 1.55rem); line-height: 1.5; }
 .skills-block {
   padding: clamp(1rem, 2.8vw, 1.75rem);
@@ -725,7 +744,6 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .motion-switch { padding-inline: .55rem; }
 }
 
-.about-layout { align-items: stretch; }
 .contact-closing { width: min(100%, 37rem); }
 .contact-links { display: grid; gap: .62rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
 .contact-links a {
