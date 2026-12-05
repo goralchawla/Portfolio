@@ -306,8 +306,18 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 }
 .map-header { display: flex; flex-wrap: wrap; gap: .35rem .75rem; justify-content: space-between; align-items: center; }
 .map-header h2 { font: 800 clamp(2.45rem, 6vw, 4.9rem) / .95 var(--headline); letter-spacing: -.06em; }
-.map-header button { min-height: 2.6rem; padding: .25rem 0 .25rem .4rem; border: 0; background: none; color: var(--gold); cursor: pointer; font-size: .81rem; font-weight: 760; }
-.map-header button:hover { color: #fff3cc; }
+.map-header button {
+  min-height: 2.75rem;
+  padding: .35rem .85rem;
+  border: 1px solid #ffc78365;
+  border-radius: 99rem;
+  background: #ffc78312;
+  color: var(--gold);
+  cursor: pointer;
+  font-size: .81rem;
+  font-weight: 760;
+}
+.map-header button:hover { background: var(--gold); color: #101d28; }
 .map-chart { display: block; width: 100%; overflow: visible; margin-block: .6rem .35rem; }
 .map-contours { fill: none; stroke: #b8d1df; stroke-opacity: .29; }
 .map-road { fill: none; stroke: #9eb6c9; stroke-width: 2.5; stroke-dasharray: .009 .01; stroke-linecap: round; }
@@ -520,7 +530,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   overflow: hidden;
   aspect-ratio: 1.65;
   border: 1px solid #d3e3ec2c;
-  border-radius: .1rem;
+  border-radius: .9rem;
   background: #102231;
 }
 .drive-stage .map-chart { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
@@ -559,12 +569,20 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; }
 .hero-work { padding-block: .55rem; color: var(--cream); font-size: .9rem; font-weight: 700; }
-.drive-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(13rem, 1fr); align-items: center; gap: clamp(1rem, 4vw, 3.6rem); margin-top: clamp(1.2rem, 4vw, 2.4rem); }
-.drive-notes { display: grid; gap: .7rem; }
+.drive-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(15rem, 1.08fr); align-items: center; gap: clamp(1rem, 4vw, 3.6rem); margin-top: clamp(1.2rem, 4vw, 2.4rem); }
+.drive-notes {
+  display: grid;
+  gap: .7rem;
+  padding: clamp(.75rem, 1.8vw, 1.3rem);
+  border: 1px solid #dae8f233;
+  border-radius: .9rem;
+  background: #142432;
+}
 .drive-notes h3 { font: 800 clamp(1.7rem, 3.3vw, 2.8rem) / 1.05 var(--headline); letter-spacing: -.05em; }
-.drive-notes > p:not(.drive-kicker) { color: #d0dce6; min-height: 6rem; }
+.drive-notes > [data-drive-detail] { color: #e1e9ef; min-height: 4.65em; line-height: 1.55; }
 .drive-kicker { color: var(--gold); font-size: .72rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
 .drive-notes .map-destinations { display: grid; gap: .1rem; }
+.map-destinations a[aria-current] { color: var(--gold); text-decoration: underline; }
 .drive-stills { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
 .drive-stills img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .drive-glacier { opacity: var(--glacier-frame, 0); }
@@ -622,7 +640,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 @media (max-width: 43rem) {
   .drive-layout { grid-template-columns: minmax(0, 1fr); }
   .drive-stage { aspect-ratio: 1.34; }
-  .drive-notes > p:not(.drive-kicker) { min-height: 0; }
+  .drive-notes > [data-drive-detail] { min-height: 0; }
   .drive-notes .map-destinations { display: flex; gap: .35rem .9rem; }
   .hero-actions { gap: .65rem 1.25rem; }
 }
@@ -711,7 +729,12 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   padding-block: clamp(1rem, 4vh, 2.6rem) clamp(2rem, 6vh, 3.5rem);
 }
 .drive-kicker { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
-.drive-kicker span { font-variant-numeric: tabular-nums; }
+.drive-kicker span {
+  padding: .1rem .4rem;
+  border-radius: 99rem;
+  background: #ffc7831c;
+  font-variant-numeric: tabular-nums;
+}
 .motion-running .map-header h2 { font-size: clamp(2.25rem, 5vw, 4.5rem); }
 .motion-running .drive-layout { margin-top: clamp(.7rem, 2.1vh, 1.4rem); }
 .motion-running .drive-stage { aspect-ratio: auto; block-size: clamp(12rem, 61svh, 34rem); }
@@ -720,14 +743,18 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .motion-running .drive-pin { padding-block: .75rem 2.8rem; }
   .motion-running .map-header { align-items: center; flex-wrap: nowrap; column-gap: .65rem; }
   .motion-running .map-header h2 { font-size: clamp(1.65rem, 6.5vw, 2.55rem); }
-  .motion-running .map-header button { flex: 0 0 auto; font-size: .74rem; }
+  .motion-running .map-header button { flex: 0 0 auto; padding-inline: .55rem; font-size: .74rem; }
   .motion-running .drive-stage { block-size: clamp(8.25rem, 31.5svh, 16.25rem); }
   .motion-running .drive-layout { row-gap: .65rem; }
-  .motion-running .drive-notes { gap: .38rem; }
+  .motion-running .drive-notes { gap: .38rem; padding: .6rem .7rem; }
   .motion-running .drive-notes h3 { font-size: 1.34rem; }
-  .motion-running .drive-notes > p:not(.drive-kicker) { min-height: 4.2em; font-size: .82rem; line-height: 1.4; }
+  .motion-running .drive-notes > [data-drive-detail] { min-height: 2.8em; font-size: .82rem; line-height: 1.4; }
   .motion-running .map-destinations { margin: 0; padding-top: .15rem; }
   .motion-running .map-destinations a { min-height: 1.85rem; font-size: .76rem; }
+}
+
+@media (max-width: 43rem) and (max-height: 620px) {
+  .motion-running .drive-stage { block-size: clamp(8.25rem, 28svh, 11rem); }
 }
 
 @media (max-height: 450px) and (orientation: landscape) {

@@ -27,13 +27,15 @@ if (hero) {
   const briefingDetail = document.querySelector('[data-drive-detail]');
   const rail = document.querySelector('.journey-rail');
   const routeStops = [
-    ['top', 'Base camp', 'Start at the mountain pass and follow the road to two projects.'],
-    ['route', 'The climb', 'Drag the landscape, use the slider, or play the ride. The blue and amber beacons mark the two project peaks.'],
-    ['pseudo-connect', 'Glacier Peak', 'Pseudo Connect is a campus Q&A portal. Students ask by subject and can use an alias with teachers.'],
-    ['processlens', 'Ember Peak', 'ProcessLens is a team project. My four merged PRs cover workspace UI, analytics, a procurement preview, and integration with live dataset APIs.'],
-    ['about', 'The ridge', 'My current toolkit includes Python, Java, JavaScript, HTML, CSS, C++, and SQL.'],
-    ['contact', 'The overlook', 'Connect on LinkedIn or browse my work on GitHub and LeetCode.'],
+    ['top', 'Base camp', 'Follow the mountain road to two project stops.'],
+    ['route', 'The climb', 'The blue beacon marks Glacier Peak, the first project stop.'],
+    ['pseudo-connect', 'Glacier Peak', 'Pseudo Connect lets students ask course questions under an alias.'],
+    ['processlens', 'Ember Peak', 'Four merged PRs on workspace UI, analytics, procurement, and live data.'],
+    ['about', 'The ridge', 'Visit About for my bio and the languages I use.'],
+    ['contact', 'The overlook', 'Find my LinkedIn, GitHub, and LeetCode in Contact.'],
   ].map(([id, title, description]) => ({ node: document.getElementById(id), title, description }));
+  const rideDuration = 11_000;
+  const destinationLinks = [...map.querySelectorAll('.map-destinations a')];
   const railLinks = [...rail.querySelectorAll('a')];
   const slider = document.querySelector('[data-route-slider]');
   const ride = document.querySelector('[data-ride]');
@@ -100,15 +102,19 @@ if (hero) {
     const id = Math.min(5, Math.floor(routeValue * 5 + .001));
     if (id !== briefingId) {
       briefingId = id;
-      const { title, description } = routeStops[id];
+      const { node, title, description } = routeStops[id];
+      for (const link of destinationLinks) {
+        if (link.hash === `#${node.id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
       driveLocation.textContent = title;
       briefingTitle.textContent = title;
       briefingDetail.textContent = description;
     }
 
     if (!paused && !preferences.matches) {
-      driveStage.style.setProperty('--glacier-frame', clamp(1 - Math.abs(routeValue - .40) / .065) * .77);
-      driveStage.style.setProperty('--ember-frame', clamp(1 - Math.abs(routeValue - .60) / .065) * .77);
+      driveStage.style.setProperty('--glacier-frame', clamp(1 - Math.abs(routeValue - .40) / .065) * .30);
+      driveStage.style.setProperty('--ember-frame', clamp(1 - Math.abs(routeValue - .60) / .065) * .30);
     }
   }
 
@@ -228,7 +234,7 @@ if (hero) {
       }
 
       if (tour && now >= tour.start) {
-        const progress = clamp((now - tour.start) / 3950);
+        const progress = clamp((now - tour.start) / rideDuration);
         const eased = progress * progress * (3 - 2 * progress);
         renderRoute(tour.from + (1 - tour.from) * eased);
         if (progress === 1) stopTour();
@@ -261,6 +267,7 @@ if (hero) {
       return;
     }
     if (paused) toggleMotion();
+    map.scrollIntoView({ block: 'start', behavior: 'instant' });
     if (routeValue > .99) renderRoute(0);
     tour = { start: performance.now(), from: routeValue };
     rideLabel.textContent = 'Stop ride';

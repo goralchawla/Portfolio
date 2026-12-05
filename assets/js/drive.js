@@ -1,5 +1,9 @@
 import * as THREE from '../vendor/three.module.js';
 
+const wheelRadius = .31;
+const routeStart = 17;
+const routeEnd = -52;
+const routeSamples = (routeStart - routeEnd) * 2;
 const roadX = z => 4.8 * Math.sin((z - 6) * .16) + 2.9 * Math.sin(z * .084);
 const hill = (x, z, cx, cz, sx, sz, h) =>
   h * Math.exp(-(((x - cx) / sx) ** 2 + ((z - cz) / sz) ** 2));
@@ -119,6 +123,7 @@ function addCheckpoint(scene, z, color) {
 
 function makeCar() {
   const car = new THREE.Group();
+  car.rotation.order = 'YXZ';
   const material = (color, roughness = .66) => new THREE.MeshStandardMaterial({ color, roughness });
   const orange = material('#ff9e3d', .38);
   const window = material('#284354', .24);
@@ -145,7 +150,7 @@ function makeCar() {
     for (const z of [-.68, .68]) {
       const wheel = new THREE.Group();
       wheel.position.set(x, .32, z);
-      const tyre = new THREE.Mesh(new THREE.CylinderGeometry(.31, .31, .24, 12), rubber);
+      const tyre = new THREE.Mesh(new THREE.CylinderGeometry(wheelRadius, wheelRadius, .24, 16), rubber);
       tyre.rotation.z = Math.PI / 2;
       const hub = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, .256, 6), orange);
       hub.rotation.z = Math.PI / 2;
@@ -183,30 +188,44 @@ export function mountDrive(container, onDrive) {
   scene.add(car);
   let lastValue = 0;
   let lastRender = -Infinity;
+  const routeDistances = [0];
+  for (let i = 1; i <= routeSamples; i += 1) {
+    const z = routeStart - i * .5;
+    routeDistances.push(routeDistances[i - 1] + Math.hypot(.5, roadX(z) - roadX(z + .5)));
+  }
 
   function render(progress, force = false) {
     lastValue = THREE.MathUtils.clamp(progress, 0, 1);
     const now = performance.now();
-    if (!force && now - lastRender < 25) return;
+    if (!force && now - lastRender < 15) return;
     lastRender = now;
 
-    const z = 17 - lastValue * 69;
+    const z = THREE.MathUtils.lerp(routeStart, routeEnd, lastValue);
     const x = roadX(z);
     const y = elevation(x, z);
     car.position.set(x, y + .20, z);
-    const headingX = roadX(z - .3) - roadX(z + .3);
-    car.rotation.y = -Math.atan2(headingX, .6);
-    for (const wheel of wheels) wheel.rotation.x = -lastValue * 220;
+    const frontX = roadX(z - .7);
+    const rearX = roadX(z + .7);
+    car.rotation.y = -Math.atan2(frontX - rearX, 1.4);
+    car.rotation.x = THREE.MathUtils.clamp(
+      Math.atan2(elevation(frontX, z - .7) - elevation(rearX, z + .7), Math.hypot(frontX - rearX, 1.4)),
+      -.16, .16,
+    );
+    const sample = lastValue * routeSamples;
+    const lower = Math.floor(sample);
+    const distance = THREE.MathUtils.lerp(routeDistances[lower], routeDistances[Math.ceil(sample)], sample - lower);
+    for (const wheel of wheels) wheel.rotation.x = -distance / wheelRadius;
     markers.forEach((marker, index) => {
       marker.rotation.y = lastValue * 18 + index;
     });
 
     const eyeZ = z + 9.5;
-    const eyeX = x + 3;
+    const eyeX = THREE.MathUtils.lerp(x, roadX(z + 4), .42) + 2.6;
     const eyeY = Math.max(y + 4.4, elevation(eyeX, eyeZ) + 4);
     camera.position.set(eyeX, eyeY, eyeZ);
-    const aheadZ = z - 9;
-    camera.lookAt(roadX(aheadZ) * .65 + x * .35, y + 2, aheadZ);
+    const aheadZ = z - 6.5;
+    const focusX = THREE.MathUtils.lerp(x, roadX(aheadZ), .32);
+    camera.lookAt(focusX, y + 1.75, aheadZ);
     renderer.render(scene, camera);
   }
 
