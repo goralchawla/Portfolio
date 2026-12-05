@@ -12,31 +12,19 @@ export function buildHighway(main, stops) {
   windowView.className = 'checkpoint-window';
   windowView.setAttribute('aria-label', 'Roadside checkpoint');
   main.append(windowView);
-  const gates = stops.map(({node, label}, index) => {
+  const gates = stops.map(({node}, index) => {
     const title = node.querySelector('h2,h3').innerText.replace(/\s+/g,' ').trim();
-    const panel = document.createElement('article');
+    // Use the chapter itself as the source so later edits appear in both layouts.
+    const panel = node.cloneNode(true);
+    panel.removeAttribute('id');
+    panel.removeAttribute('data-approach');
+    for (const element of panel.querySelectorAll('[id]')) element.id += '-window';
+    if (panel.hasAttribute('aria-labelledby')) {
+      panel.setAttribute('aria-labelledby', panel.getAttribute('aria-labelledby') + '-window');
+    }
+    panel.classList.add('window-chapter');
     panel.hidden = true;
     const number = String(index + 1).padStart(2,'0');
-    const marker = document.createElement('small');
-    marker.textContent = 'Checkpoint ' + number;
-    const heading = document.createElement('h2');
-    heading.textContent = title;
-    const description = node.querySelector('.about-bio, .peak-description, .contact-note').cloneNode(true);
-    panel.append(marker, heading, description);
-    for (const link of node.querySelectorAll('.peak-link, .contact-links a')) {
-      const action = link.cloneNode(false);
-      action.textContent = link.querySelector('strong')?.textContent || 'Read case study ↗';
-      panel.append(action);
-    }
-    const skills = node.querySelector('.skills-list');
-    if (skills) {
-      const details = document.createElement('details');
-      const summary = document.createElement('summary');
-      summary.textContent = 'Field notes & skills';
-      details.append(summary, node.querySelector('.about-portrait img').cloneNode(true),
-        node.querySelector('.about-story > p:last-child').cloneNode(true), skills.cloneNode(true));
-      panel.append(details);
-    }
     windowView.append(panel);
     return { node, panel, name: number + '   /   ' + title };
   });
@@ -59,6 +47,7 @@ export function buildHighway(main, stops) {
       const t = Math.min(enter, leave);
       const look = t * t * (3 - 2 * t);
       panel.hidden = look < .04;
+      panel.toggleAttribute('data-in-view', !panel.hidden);
       panel.inert = look < .5;
       yaw = Math.max(yaw, look);
     });

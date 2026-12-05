@@ -1,4 +1,4 @@
-import { buildHighway } from './highway.js?v=right-window';
+import { buildHighway } from './highway.js?v=chapter-window';
 import { setupNameReveal } from './intro.js?v=journey';
 import { setupTrailGuide } from './guide.js?v=windscreen';
 
