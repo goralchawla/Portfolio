@@ -27,7 +27,7 @@ if (hero) {
   const briefingDetail = document.querySelector('[data-drive-detail]');
   const rail = document.querySelector('.journey-rail');
   const routeStops = [
-    ['top', 'Base camp', 'Follow the mountain road to two project stops.'],
+    ['top', 'Base camp', 'Ride with me to Glacier Peak, then on to Ember Peak.'],
     ['route', 'The climb', 'The blue beacon marks Glacier Peak, the first project stop.'],
     ['pseudo-connect', 'Glacier Peak', 'Pseudo Connect lets students ask course questions under an alias.'],
     ['processlens', 'Ember Peak', 'Four merged PRs on workspace UI, analytics, procurement, and live data.'],

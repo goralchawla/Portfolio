@@ -1067,3 +1067,40 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .motion-running .hero .button:hover > span { transform: translate(2px, 2px); }
   .motion-running .contact-links a:hover > span[aria-hidden] { transform: translate(2px, -2px); }
 }
+
+.drive-brief-heading .drive-kicker { justify-content: flex-start; }
+.drive-kicker .scout-face {
+  flex: 0 0 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid #ffcf8bb3;
+  border-radius: 50%;
+  background: #243c45 url("../img/explorer-avatar.webp") center top / 94% auto no-repeat;
+}
+.drive-kicker [data-drive-meter] { margin-left: auto; }
+.chapter-about {
+  background: linear-gradient(105deg, #e8efe2eb, #e8efe280 58%, #c3d5c326),
+    url("../img/valley-pine.jpg") center / cover;
+}
+.about-profile {
+  padding: clamp(1rem, 3vw, 2.25rem);
+  border-radius: 1rem;
+  background: #fffcf1e8;
+  box-shadow: 0 10px 36px #13271c21;
+}
+.about-portrait { background-color: #1c3844; }
+.chapter-contact::after {
+  background: linear-gradient(0deg, #142124aa, transparent 68%);
+}
+.contact-closing {
+  margin-left: auto;
+  padding: clamp(1.15rem, 4vw, 3rem);
+  border: 1px solid #ffce885e;
+  border-radius: 1.4rem;
+  background: linear-gradient(135deg, #362d25ee, #152727e8);
+  box-shadow: 0 16px 45px #15110e42;
+}
+@media (max-width: 43rem) {
+  .section-contact { padding-top: clamp(8rem, 35vw, 13rem); }
+  .drive-kicker .scout-face { flex-basis: 1.55rem; height: 1.55rem; }
+}
