@@ -22,7 +22,7 @@ if (hero) {
   const car = trail.querySelector('.page-trail-car');
   const stops = [...main.querySelectorAll('[data-trail-arrival]')].map(label => ({
     label,
-    node: label.closest('section'),
+    node: label.closest('article, section'),
     reached: label.querySelector('.trail-reached'),
   }));
   const rail = document.querySelector('.journey-rail');
@@ -141,16 +141,19 @@ if (hero) {
     });
 
     const waypoints = [Math.max(0, heroBounds.height - 125), ...positions];
-    const center = narrowTrail.matches ? 15 : 32;
-    const turnWidth = narrowTrail.matches ? 3.5 : 14;
-    const bends = (height) => Math.max(1, Math.round(height / 390));
-    const xAt = (leg, t) => center - Math.cos(t * Math.PI * (2 * bends(waypoints[leg + 1] - waypoints[leg]) - 1)) * turnWidth * (leg % 2 ? -1 : 1);
+    const center = narrowTrail.matches ? 19 : 43;
+    const turnWidth = narrowTrail.matches ? 7 : 27;
+    const xAt = (leg, t) => {
+      const sweep = Math.sin(Math.PI * t) ** 2;
+      const bend = Math.sin(Math.PI * t * 2 + (leg % 2) * .8);
+      return center - turnWidth * sweep * (.58 + bend * .42);
+    };
     const geometry = [center, ...waypoints].join(',');
     if (geometry !== trailGeometry) {
       trailGeometry = geometry;
       const segments = waypoints.slice(1).flatMap((end, leg) => {
         const start = waypoints[leg];
-        const samples = bends(end - start) * 24;
+        const samples = 48;
         return Array.from({ length: samples }, (_, index) => {
           const t = (index + 1) / samples;
           return `L ${xAt(leg, t).toFixed(2)} ${(start + (end - start) * t).toFixed(2)}`;
@@ -158,10 +161,12 @@ if (hero) {
       });
       road.setAttribute('d', `M ${xAt(0, 0)} ${waypoints[0]} ${segments.join(' ')}`);
       pins.replaceChildren(...positions.map((y, i) => {
-        const pin = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        pin.setAttribute('cx', xAt(i, 1));
-        pin.setAttribute('cy', y);
-        pin.setAttribute('r', 3.2);
+        const pin = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        pin.setAttribute('x', xAt(i, 1) - 10);
+        pin.setAttribute('y', y - 18);
+        pin.setAttribute('width', 20);
+        pin.setAttribute('height', 36);
+        pin.setAttribute('rx', 8);
         return pin;
       }));
     }

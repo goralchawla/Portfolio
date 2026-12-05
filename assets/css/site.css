@@ -1598,3 +1598,22 @@ html:has(.home) { scroll-padding-bottom: 4.75rem; }
   .trail-surface { stroke-width: 9; }
   .page-trail-car { width: 2.15rem; }
 }
+
+.page-trail { left: max(0px, calc((100% - 84rem) / 2)); }
+.trail-shoulder { stroke: #af8d66a8; stroke-width: 18; }
+.trail-surface { stroke: #172431; stroke-width: 14; }
+.trail-centerline { stroke: #ffcd868f; stroke-dasharray: 3 9; }
+.trail-pins rect { fill: #233443; stroke: #c4a07a; stroke-width: 1.1; }
+.trail-pins rect[data-current] { fill: #614b37; stroke: #ffcf8d; }
+.peak-arrival { margin-bottom: .55rem; }
+.peak-ember .peak-arrival { border-color: #d994647d; }
+@media (min-width: 44rem) {
+  .home .summit-chapters .wrap,
+  .home #main > section > .wrap { width: min(var(--page-width), calc(100% - 2 * max(var(--gutter), 4rem))); }
+}
+@media (max-width: 43rem) {
+  .trail-shoulder { stroke-width: 12; }
+  .trail-surface { stroke-width: 9; }
+  .home #main > section > .wrap,
+  .home .summit-chapters .wrap { width: calc(100% - var(--gutter) - 2.15rem); margin-left: 2.15rem; }
+}
