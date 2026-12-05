@@ -869,7 +869,6 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 }
 .contact-links a:is(:hover, :focus-visible) { border-color: var(--gold); background: #553420; }
 .contact-links a:is(:hover, :focus-visible) strong { text-decoration: underline; }
-.contact-links li:first-child a { border-color: #ffcc82bd; }
 .contact-note { margin-bottom: 0; }
 
 .header-tools, .drive-brief-heading { display: flex; align-items: center; }
@@ -1081,7 +1080,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
     transition: transform .35s var(--ease-out);
   }
   .motion-running .hero .button:hover > span { transform: translate(2px, 2px); }
-  .motion-running .contact-links a:hover > span[aria-hidden] { transform: translate(2px, -2px); }
+  .motion-running .contact-links a:is(:hover, :focus-visible) > span[aria-hidden] { transform: translate(2px, -2px); }
 }
 
 .drive-brief-heading .drive-kicker { justify-content: flex-start; }
@@ -1155,11 +1154,12 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   border-block: 1px solid #ffd4a478;
 }
 .contact-links li + li { border-top: 1px solid #ffd4a459; }
-.contact-links li a, .contact-links li:first-child a {
+.contact-links a {
   min-height: 4.35rem;
   border: 0;
   border-radius: 0;
-  background: #291f2370;
+  background-color: #291f2370;
+  transition: background-color .24s ease;
 }
 .contact-links a:is(:hover, :focus-visible) { background: #623f30d9; }
 .contact-links a:focus-visible { outline-offset: -4px; }
@@ -1293,23 +1293,42 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   100% { transform: translate(3rem, -6.5rem); opacity: .85; }
 }
 
+.about-profile .skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.25rem, 1fr));
+  gap: .4rem;
+}
 .about-profile .skills-list li {
-  background: linear-gradient(118deg, transparent 36%, #ffe3aa77 48%, transparent 60%) 120% center / 260% 100%, #fff7e4;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.5rem;
+  padding: .35rem .55rem;
+  border-color: #d6e9e83d;
+  border-radius: .45rem;
+  background-color: #bdded217;
+  color: var(--cream);
+  font-size: .82rem;
+  font-weight: 650;
+}
+.about-profile .skills-list li::before {
+  width: .3rem;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--gold);
+  content: "";
 }
 @media (hover: hover) {
   .about-profile .skills-list li:hover {
-    color: #fff7e4;
-    border-color: #b98648;
-    background-color: #25443e;
-    background-position: -20% center;
-    box-shadow: 0 .2rem .7rem #8d5c414d, inset 0 0 0 1px #f4be7455;
+    border-color: #ffc783b3;
+    background-color: #ce9e5733;
+    box-shadow: 0 4px 16px #07171955;
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .motion-running .about-profile .skills-list li {
-    transition: transform .28s var(--ease-out), background-position .55s var(--ease-out), box-shadow .28s ease, background-color .2s ease, color .2s ease;
+    transition: transform .24s var(--ease-out), background-color .24s ease, border-color .24s ease, box-shadow .24s ease;
   }
-  .motion-running .about-profile .skills-list li:hover {
-    transform: translateY(-.24rem) rotate(-3deg);
-  }
+  .motion-running .about-profile .skills-list li:hover { transform: translateY(-.15rem); }
 }
