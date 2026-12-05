@@ -1140,14 +1140,22 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .about-portrait img { height: clamp(14rem, 30vw, 25rem); }
 
 .chapter-contact::after {
-  background: linear-gradient(90deg, #10151b22 15%, #19191d9c 55%, #18171be8),
-    linear-gradient(0deg, #17161dda, transparent 64%);
+  background: linear-gradient(90deg, #101b240d 12%, #101b246b 53%, #101b24cf),
+    linear-gradient(0deg, #101d28 0%, #101d2896 21%, transparent 62%);
 }
 .contact-closing {
-  width: min(100%, 33rem);
+  width: min(100%, 29rem);
   justify-self: end;
 }
-.overlook-intro { text-shadow: 0 3px 18px #19161bd9; }
+.overlook-intro { text-shadow: 0 3px 18px #0b151fdb; }
+.overlook-intro h2 {
+  font-family: var(--headline);
+  font-style: normal;
+  font-size: clamp(2.5rem, 5vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -.065em;
+  text-wrap: initial;
+}
 /* Trail signs stand in front of the moving sunset river scene. */
 .contact-links {
   position: relative;
@@ -1159,19 +1167,20 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .contact-links::before {
   position: absolute;
   z-index: -1;
-  inset: 0 auto 0 41%;
-  width: 1.5rem;
-  border-radius: .25rem;
-  background: linear-gradient(90deg, #392720, #8f684a 65%, #553a29);
-  box-shadow: 4px 6px 16px #160f17a6;
+  inset: 0 auto -2.75rem 45%;
+  width: 1.35rem;
+  border-radius: .2rem;
+  background: linear-gradient(90deg, #644b38, #32271f 68%, #211e20);
+  mask-image: linear-gradient(#000 68%, transparent);
+  box-shadow: 4px 6px 16px #101418a6;
   content: "";
 }
 .contact-links li {
-  --sign-color: #29473f;
+  --sign-color: #27333b;
   filter: drop-shadow(0 5px 5px #100f17a6);
 }
 .contact-links li:nth-child(2) {
-  --sign-color: #654532;
+  --sign-color: #30343a;
   margin-right: 5%;
   transform: rotate(-2deg);
 }
@@ -1185,13 +1194,13 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   border: 0;
   border-radius: .2rem;
   background-color: var(--sign-color);
-  background-image: linear-gradient(175deg, #ffdc9f26, transparent 52%, #100f153f),
+  background-image: linear-gradient(110deg, #ffc88224, transparent 54%, #100f154f),
     repeating-linear-gradient(2deg, transparent 0 6px, #140d1714 6px 7px);
   box-shadow: inset 0 1px #ffe0ac80, inset 0 -1px #1c1314b3;
   clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%);
   transition: background-color .24s ease;
 }
-.contact-links a:is(:hover, :focus-visible) { background-color: #825333; }
+.contact-links a:is(:hover, :focus-visible) { background-color: #61503f; }
 .contact-links a:focus-visible { outline-offset: -4px; }
 @media (max-width: 43rem) {
   .section-about { padding-top: 7rem; }
@@ -1247,7 +1256,8 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
     radial-gradient(ellipse 23% 4% at 75% 19%, #ffdfad87, transparent);
 }
 .chapter-contact .chapter-scene::after {
-  background: radial-gradient(ellipse at 73% 29%, #ffd29b9c, #ed996b40 22%, transparent 54%);
+  inset: -18% -38%;
+  background: radial-gradient(ellipse at 68% 29%, #ffd29b9c, #ed996b40 22%, transparent 54%);
   mix-blend-mode: screen;
 }
 .motion-running .chapter-about[data-in-view] .chapter-scene::before {
@@ -1279,8 +1289,8 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   to { transform: translateX(12%) scale(1.15); opacity: .95; }
 }
 @media (max-width: 43rem) {
-  .overlook-intro h2 { font-size: clamp(3rem, 14vw, 4.6rem); }
-  .chapter-contact::after { background: linear-gradient(180deg, #261e250f, #251b25ad 38%, #211a25ed); }
+  .overlook-intro h2 { font-size: clamp(2.5rem, 10vw, 4rem); }
+  .chapter-contact::after { background: linear-gradient(180deg, #101b240f, #101b249d 42%, #101d28); }
 }
 
 .landscape-particles {
