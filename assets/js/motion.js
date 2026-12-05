@@ -1,3 +1,4 @@
+import { buildHighway } from './highway.js';
 import { setupNameReveal } from './intro.js?v=journey';
 import { setupTrailGuide } from './guide.js?v=windscreen';
 
@@ -25,18 +26,7 @@ if (hero) {
   const checkpoints = [...rail.querySelectorAll('a')].map(link => ({
     link, target: document.getElementById(link.hash.slice(1)),
   }));
-  const drives = stops.map(({ node }, index) => {
-    const scene = document.createElement('div');
-    scene.className = 'roadside-stop';
-    scene.style.setProperty('--side', index % 2 ? -1 : 1);
-    const camera = document.createElement('div');
-    camera.className = 'drive-camera';
-    camera.setAttribute('aria-hidden', 'true');
-    camera.innerHTML = '<div class="drive-world"></div><div class="drive-interior"></div>';
-    node.before(scene);
-    scene.append(camera, node);
-    return { scene, camera, node };
-  });
+  const paintHighway = buildHighway(main, stops);
   const emberPeak = document.querySelector('#processlens');
   const canvas = document.querySelector('[data-weather]');
   const ctx = canvas.getContext('2d');
@@ -146,25 +136,9 @@ if (hero) {
       label.toggleAttribute('data-current', index === current);
     });
 
-    if (!preferences.matches) {
-      for (const { scene, camera, node } of drives) {
-        const rect = scene.getBoundingClientRect();
-        if (rect.bottom < 0 || rect.top > innerHeight) continue;
-        const height = camera.offsetHeight;
-        if (!height) continue;
-        const extra = Math.max(0, node.offsetHeight - height);
-        const distance = -rect.top / height;
-        const arrive = clamp((distance - .19) / .71);
-        const depart = clamp((distance - 1.5 - extra / height) / .68);
-        const smooth = t => t * t * (3 - 2 * t);
-        const look = smooth(arrive) * (1 - smooth(depart));
-        scene.style.setProperty('--look', look);
-        scene.style.setProperty('--road-travel', clamp(distance / 2.3));
-        scene.style.setProperty('--pin-top', `-${extra}px`);
-        // Counter the section's normal entry until it meets its native anchor.
-        scene.style.setProperty('--lift', `${-clamp(.9 - distance, 0, 1.9) * height}px`);
-      }
-    }
+    const driving = !preferences.matches && heroBounds.bottom < innerHeight && paintHighway;
+    root.classList.toggle('on-highway', Boolean(driving));
+    if (driving) paintHighway(scrollY);
 
     const checkpointTops = checkpoints.map(({ target }) => target.getBoundingClientRect().top);
     const index = atEnd ? checkpoints.length - 1 : Math.max(0, checkpointTops.findLastIndex(top => top <= arrivalLine));
