@@ -358,6 +358,7 @@ if (hero) {
   watchHero.observe(hero);
   watchDrive.observe(driveStage);
   peaks.forEach((peak) => arrivals.observe(peak));
+  document.querySelectorAll('.editorial-heading').forEach((heading) => arrivals.observe(heading));
   new ResizeObserver(resizeWeather).observe(hero);
   syncPreference();
 

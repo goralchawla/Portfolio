@@ -39,6 +39,8 @@ The homepage uses original images from the built-in image generator. The files i
 - `peak-ember.jpg` depicts a twin summit in warm sunset and violet shadow.
 - `explorer-avatar.webp` is the original trail guide illustration, rendered as the guide’s header badge and passport portrait. The passport keeps summit stamps in the current browser tab.
 
+The interface uses a locally hosted Latin subset of [Onest](https://fonts.google.com/specimen/Onest) under the [SIL Open Font License](assets/fonts/onest.OFL.txt).
+
 ## Preview locally
 
 Run this from the `portfolio` folder and open [the local preview](http://localhost:8000/).
