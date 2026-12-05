@@ -25,18 +25,17 @@ if (hero) {
   const checkpoints = [...rail.querySelectorAll('a')].map(link => ({
     link, target: document.getElementById(link.hash.slice(1)),
   }));
-  const drives = stops.map(({ node }) => {
-    const approach = document.createElement('div');
-    approach.className = 'drive-approach';
-    approach.setAttribute('aria-hidden', 'true');
-    approach.style.setProperty('--destination', `url("${node.dataset.approach}")`);
-    approach.innerHTML = `<div class="drive-camera">
-      <div class="drive-world"></div><div class="drive-destination"></div>
-      <div class="drive-interior"></div></div>`;
-    node.before(approach);
-    const heading = node.querySelector('h2, h3');
-    heading.classList.add('arrival-topic');
-    return { approach, heading };
+  const drives = stops.map(({ node }, index) => {
+    const scene = document.createElement('div');
+    scene.className = 'roadside-stop';
+    scene.style.setProperty('--side', index % 2 ? -1 : 1);
+    const camera = document.createElement('div');
+    camera.className = 'drive-camera';
+    camera.setAttribute('aria-hidden', 'true');
+    camera.innerHTML = '<div class="drive-world"></div><div class="drive-interior"></div>';
+    node.before(scene);
+    scene.append(camera, node);
+    return { scene, camera, node };
   });
   const emberPeak = document.querySelector('#processlens');
   const canvas = document.querySelector('[data-weather]');
@@ -148,17 +147,22 @@ if (hero) {
     });
 
     if (!preferences.matches) {
-      for (const { approach: drive, heading } of drives) {
-        const headingTop = heading.parentElement.getBoundingClientRect().top;
-        const focus = clamp((innerHeight * .95 - headingTop) / (innerHeight * .48));
-        heading.style.setProperty('--topic-focus', focus * focus * (3 - 2 * focus));
-        const rect = drive.getBoundingClientRect();
+      for (const { scene, camera, node } of drives) {
+        const rect = scene.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > innerHeight) continue;
-        const t = clamp(-rect.top / Math.max(1, rect.height - drive.firstElementChild.offsetHeight));
-        const exit = clamp((t - .48) / .52);
-        const ease = exit * exit * (3 - 2 * exit);
-        drive.style.setProperty('--exit', ease);
-        drive.style.setProperty('--drive', t);
+        const height = camera.offsetHeight;
+        if (!height) continue;
+        const extra = Math.max(0, node.offsetHeight - height);
+        const distance = -rect.top / height;
+        const arrive = clamp((distance - .19) / .71);
+        const depart = clamp((distance - 1.5 - extra / height) / .68);
+        const smooth = t => t * t * (3 - 2 * t);
+        const look = smooth(arrive) * (1 - smooth(depart));
+        scene.style.setProperty('--look', look);
+        scene.style.setProperty('--road-travel', clamp(distance / 2.3));
+        scene.style.setProperty('--pin-top', `-${extra}px`);
+        // Counter the section's normal entry until it meets its native anchor.
+        scene.style.setProperty('--lift', `${-clamp(.9 - distance, 0, 1.9) * height}px`);
       }
     }
 

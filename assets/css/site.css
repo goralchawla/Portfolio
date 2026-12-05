@@ -1545,36 +1545,38 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   @keyframes trail-marker-glow { from { box-shadow: 0 0 0 .35rem #ffc7835c; } }
 }
 
-.drive-approach { display: none; }
+
+.roadside-stop { display: contents; }
+.drive-camera { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .motion-running .drive-approach {
-    display: block; position: relative; height: 168svh; margin-bottom: -28svh;
-    pointer-events: none;
+  .motion-running .roadside-stop { display: flow-root; position: relative; isolation: isolate; overflow-x: clip; }
+  .motion-running .roadside-stop::after { content: ""; display: block; height: 154svh; }
+  .motion-running .drive-camera {
+    display: block; position: sticky; top: 0; height: 100svh; overflow: clip;
+    pointer-events: none; isolation: isolate; background: #24363b;
   }
-  .drive-approach + [data-approach] { position: relative; }
-  .drive-camera {
-    position: sticky; top: 0; height: 100svh; overflow: clip;
-    isolation: isolate; background: #24363b;
-  }
-  .drive-world, .drive-destination {
-    position: absolute; inset: -1%; background-position: center; background-size: cover;
-    transform-origin: 57% 53%;
-  }
+  .drive-world, .drive-interior { position: absolute; inset: 0; }
   .drive-world {
-    background-image: url('../img/alpine-road-wide.jpg');
-    transform: scale(calc(1 + var(--drive, 0) * .18));
+    background: center / cover url('../img/alpine-road-wide.jpg');
+    transform: translateX(calc(var(--side) * var(--look, 0) * -18%))
+      scale(calc(1 + var(--road-travel, 0) * .07 + var(--look, 0) * .38));
+    transform-origin: 50% 56%;
   }
-  .drive-destination {
-    background-image: var(--destination); opacity: var(--exit, 0);
-    transform: scale(calc(1 + var(--exit, 0) * .12));
+  .drive-interior {
+    background: center / 100% 100% no-repeat url('../img/cabin.svg');
+    transform: translateX(calc(var(--side) * var(--look, 0) * -60%))
+      scale(calc(1 + var(--look, 0) * .45));
+    opacity: calc(1 - var(--look, 0));
   }
-  .arrival-topic {
-    scale: calc(.8 + var(--topic-focus, 1) * .2);
-    transform-origin: left center;
+  .motion-running .roadside-stop > [data-approach] {
+    position: sticky; top: var(--pin-top, 0); min-height: 100svh; margin-top: -10svh;
+    transform: translate(calc(var(--side) * (1 - var(--look, 0)) * 42%), var(--lift, 0px))
+      scale(calc(.76 + var(--look, 0) * .24));
+    opacity: clamp(0, calc(var(--look, 0) * 1.28 - .19), 1);
+    clip-path: inset(0 round calc((1 - var(--look, 0)) * 2rem));
   }
-  .drive-interior { position: absolute; inset: 0; background: url('../img/cabin.svg') center / 100% 100% no-repeat;
-    transform-origin: 35% 49%; opacity: clamp(0, calc(2 - 2 * var(--exit, 0)), 1);
-    transform: translateX(calc(var(--exit, 0) * 28%)) scale(calc(1 + 2.6 * var(--exit, 0))); }
+  .motion-running .summit-screen { display: none; }
+  .motion-running .roadside-stop:focus-within > [data-approach] { opacity: 1; }
   @media (max-aspect-ratio: 1/1) {
     .drive-interior { width: 155%; left: -9%; }
     .drive-world { background-image: url('../img/alpine-road.jpg'); background-position: center 54%; }
