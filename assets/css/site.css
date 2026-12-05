@@ -1611,17 +1611,20 @@ html:has(.home) { scroll-padding-bottom: 4.75rem; }
   .home .summit-chapters .wrap { width: calc(100% - var(--gutter) - 2.15rem); margin-left: 2.15rem; }
 }
 
-/* Survey-map linework leaves the landscape visible through each traverse. */
+/* The gravel shoulder frames matte asphalt against both snow and forest. */
 .page-trail { left: 0; width: 100%; overflow: clip; }
-.trail-shoulder { stroke: #deb78194; stroke-width: 10; }
-.trail-surface { stroke: #1d2c32db; stroke-width: 8; }
-.trail-centerline { stroke: #f3d3a6aa; stroke-width: 1; stroke-dasharray: 5 9; }
-.page-trail-car { width: clamp(2.35rem, 4.7vw, 4rem); filter: drop-shadow(1px 3px 2px #10171bc9); }
-.trail-pins circle { fill: #243938; stroke: #e4bd83; stroke-width: 2; }
+.page-trail-road { --road-width: clamp(38px, 4vw, 54px); }
+.trail-verge { stroke: #332d25a6; stroke-width: calc(var(--road-width) + 5px); }
+.trail-shoulder { stroke: #a5947c; stroke-width: var(--road-width); }
+.trail-surface { stroke: #354144; stroke-width: calc(var(--road-width) - 4px); }
+.trail-centerline { stroke: #e7cc92; stroke-width: 1.7; stroke-dasharray: 11 15; }
+.page-trail-car { width: clamp(3.1rem, 6.7vw, 5.5rem); filter: drop-shadow(1px 3px 2px #10171bc9); }
+.trail-pins circle { fill: #465458; stroke: #edca8b; stroke-width: 2; }
+.home .work-header { padding-top: clamp(8rem, 17vw, 17rem); }
 @media (max-width: 43rem) {
   .home #main > section > .wrap, .home .summit-chapters .wrap {
-    margin-inline: auto; width: calc(100% - 4.3rem);
+    margin-inline: auto; width: calc(100% - 5.25rem);
   }
-  .trail-shoulder { stroke-width: 7; }
-  .trail-surface { stroke-width: 5; }
+  .page-trail-road { --road-width: 32px; }
+  .trail-centerline { stroke-width: 1.3; stroke-dasharray: 7 10; }
 }

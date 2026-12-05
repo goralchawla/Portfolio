@@ -142,15 +142,15 @@ if (hero) {
 
     const waypoints = [Math.max(0, heroBounds.height - 125), ...positions];
     const width = main.clientWidth;
-    const edge = narrowTrail.matches ? 17 : Math.max(30, (width - 1240) / 2);
+    const edge = narrowTrail.matches ? 20 : Math.max(34, (width - 1240) / 2);
     const side = i => i % 2 ? edge : width - edge;
     // Cross the landscape immediately before each chapter's content starts.
     const bands = stops.map(({label, node}, i) => {
       const panel = label.closest('.about-layout, .work-header, .peak-layout, .contact-closing');
       const firstInk = panel.getBoundingClientRect().top - pageTop + parseFloat(getComputedStyle(panel).paddingTop);
       const ceiling = Math.max(waypoints[i], node.getBoundingClientRect().top - pageTop);
-      const end = Math.min(positions[i] - 28, firstInk - 25);
-      return {end, start: Math.max(ceiling - 22, end - Math.min(230, width * .32))};
+      const end = Math.min(positions[i] - 46, firstInk - 42);
+      return {end, start: Math.max(ceiling - 22, end - Math.min(340, width * .48))};
     });
     const geometry = [width, ...waypoints, ...bands.flatMap(b => [b.start, b.end])].map(Math.round).join(',');
     if (geometry !== trailGeometry) {
@@ -160,10 +160,15 @@ if (hero) {
         const x = side(i), dest = side(i + 1), dx = dest - x;
         const start = clamp(band.start, waypoints[i], waypoints[i + 1] - 4);
         const end = clamp(band.end, start + 2, waypoints[i + 1] - 1);
-        const mid = (start + end) / 2;
-        const rise = (end - start) * .48;
-        path += ` V ${start} C ${x} ${mid}, ${x + dx * .23} ${mid + rise}, ${x + dx * .50} ${mid}`;
-        path += ` S ${dest} ${start}, ${dest} ${end} V ${waypoints[i + 1]}`;
+        // Vertical tangents ease the wagon onto and off a diagonal traverse.
+        // Two radiused corners frame a long, gently sloping mountain pass.
+        const depth = end - start;
+        const corner = Math.min(Math.abs(dx) * .27, depth * .95);
+        const direction = Math.sign(dx);
+        const rise = depth * .34;
+        path += ` V ${start} C ${x} ${start + rise * .62}, ${x + direction * corner * .36} ${start + rise * .8}, ${x + direction * corner} ${start + rise}`;
+        path += ` L ${dest - direction * corner} ${end - rise}`;
+        path += ` C ${dest - direction * corner * .36} ${end - rise * .8}, ${dest} ${end - rise * .62}, ${dest} ${end} V ${waypoints[i + 1]}`;
         road.setAttribute('d', path);
         stops[i].distance = road.getTotalLength();
         stops[i].crossStart = start;
