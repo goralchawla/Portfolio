@@ -1,4 +1,4 @@
-import { setupNameReveal } from './intro.js';
+import { setupNameReveal } from './intro.js?v=hero-controls';
 import { setupTrailGuide } from './guide.js';
 
 const hero = document.querySelector('.hero');
@@ -206,11 +206,11 @@ if (hero) {
   }
 
   function updateSummitShot() {
+    if (!summits || !emberPeak) return;
     const timeline = summits.getBoundingClientRect();
     const viewport = window.innerHeight;
     if (timeline.bottom <= 0 || timeline.top >= viewport) return;
 
-    if (!emberPeak) return;
     const transitionTop = emberPeak.getBoundingClientRect().top;
     const blend = clamp((viewport * .83 - transitionTop) / (viewport * .67));
     const ease = blend * blend * (3 - 2 * blend);
@@ -290,18 +290,18 @@ if (hero) {
     root.classList.toggle('motion-enabled', !reduced);
     root.classList.toggle('motion-running', !reduced && !paused);
     root.classList.toggle('motion-paused', !reduced && paused);
-    pauseButton.hidden = reduced;
+    if (pauseButton) pauseButton.hidden = reduced;
     nameReveal.setEnabled(!reduced && !paused);
     ride.hidden = reduced;
     driveMeter.hidden = reduced;
-    pauseLabel.textContent = paused ? 'Resume motion' : 'Pause motion';
+    if (pauseLabel) pauseLabel.textContent = paused ? 'Resume motion' : 'Pause motion';
 
     if (reduced) {
       stopTour();
       hero.removeAttribute('style');
       driveStage.removeAttribute('style');
       peaks.forEach((peak) => peak.removeAttribute('style'));
-      summits.removeAttribute('style');
+      summits?.removeAttribute('style');
       if (ctx) ctx.clearRect(0, 0, sceneWidth, sceneHeight);
       renderRoute(1);
     }
@@ -355,7 +355,7 @@ if (hero) {
     if (drive) drive(routeValue, true);
   }
   slider.addEventListener('input', () => seek(Number(slider.value) / 100));
-  pauseButton.addEventListener('click', toggleMotion);
+  pauseButton?.addEventListener('click', toggleMotion);
   preferences.addEventListener('change', syncPreference);
 
   hero.addEventListener('pointermove', (event) => {
