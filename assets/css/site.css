@@ -702,7 +702,8 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .journey-rail a[aria-current] { color: var(--gold); }
 .journey-rail a[aria-current]::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 8px #ffb75e95; }
 .journey-rail a:hover { text-decoration: underline; }
-.home .site-footer { padding-bottom: 5rem; }
+.home .site-footer { position: relative; padding-bottom: 5rem; }
+.journey-ending { margin: 1rem auto 2rem; text-align: center; color: var(--cream); font: italic clamp(1.8rem, 4vw, 3rem)/1.2 var(--display); }
 
 
 @media (max-width: 43rem) {
