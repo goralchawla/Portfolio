@@ -388,8 +388,11 @@ if (hero) {
     });
   }
 
-  const gpu = document.createElement('canvas').getContext('webgl2');
-  if (gpu) {
+  const preloadDrive = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    const gpu = document.createElement('canvas').getContext('webgl2');
+    if (!gpu) return;
     gpu.getExtension('WEBGL_lose_context')?.loseContext();
     import('./drive.js').then(({ mountDrive }) => {
       drive = mountDrive(drivePreview, seek);
@@ -399,7 +402,8 @@ if (hero) {
     }).catch(() => {
       // Keep the SVG route and all controls available if WebGL initialization fails.
     });
-  }
+  }, { rootMargin: '240px 0px' });
+  preloadDrive.observe(driveStage);
   if (!preferences.matches && scrollY < 30) {
     renderRoute(0);
     nameReveal.play();

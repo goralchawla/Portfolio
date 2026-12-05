@@ -67,7 +67,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   padding-block: var(--header-inset);
   color: var(--ink);
   pointer-events: none;
-  transition: color .25s ease;
+
 }
 .home .site-header { margin-bottom: calc(-1 * var(--header-height)); }
 .home .site-header:not(.is-scrolled) {
@@ -408,7 +408,23 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 2.4rem);
 }
 .work-header h2 { font-family: var(--headline); font-weight: 800; font-size: clamp(2.7rem, 7vw, 5.5rem); letter-spacing: -.065em; }
-.work-header > span { color: #b9c9d4; font-size: .8rem; font-weight: 670; }
+.work-shortcuts { display: flex; flex-wrap: wrap; gap: .45rem; }
+.work-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .4rem;
+  padding: .45rem .8rem;
+  border: 1px solid #adc3d767;
+  border-radius: 999px;
+  background: #223646;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: .84rem;
+  font-weight: 700;
+}
+.work-shortcuts a span { color: var(--gold); }
+.work-shortcuts a:hover { border-color: var(--gold); text-decoration: underline; }
 .peak {
   position: relative;
   isolation: isolate;
@@ -769,7 +785,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
     background: linear-gradient(0deg, #07121be8, #07121b9e 49%, #07121b1f 88%);
   }
   .summit-plate img { object-position: 55% 43%; }
-  .peak-layout { padding-top: clamp(12rem, 42svh, 21rem); }
+  .peak-layout { padding-top: clamp(7rem, 24svh, 12rem); }
 }
 
 /* Native scroll advances the car while this view stays in place. */
