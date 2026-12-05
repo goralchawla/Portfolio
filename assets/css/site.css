@@ -1162,28 +1162,59 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .drive-kicker .scout-face { flex-basis: 1.55rem; height: 1.55rem; }
 }
 
-[data-landscape] .chapter-scene {
-  inset-block: -54px;
-}
+[data-landscape] .chapter-scene { inset-block: -54px; }
 .motion-running [data-landscape] .chapter-scene img {
   transform: translateY(var(--landscape-shift, 0));
 }
+.motion-running [data-landscape][data-in-view] .chapter-scene img {
+  animation: landscape-camera 14s ease-in-out infinite alternate;
+}
+.motion-running #contact[data-in-view] .chapter-scene img {
+  animation-direction: alternate-reverse;
+  animation-duration: 17s;
+}
+@keyframes landscape-camera {
+  from { transform: translate(-5%, var(--landscape-shift, 0px)) scale(1.14); }
+  to { transform: translate(6%, var(--landscape-shift, 0px)) scale(1.24); }
+}
+[data-landscape] .chapter-scene::before,
 [data-landscape] .chapter-scene::after {
   position: absolute;
-  inset: 6% -18%;
-  background:
-    radial-gradient(ellipse at 33% 50%, var(--mist-color, #e1f6ed55), transparent 42%),
-    radial-gradient(ellipse at 68% 65%, var(--mist-color, #e1f6ed55), transparent 38%);
+  inset: 0;
   content: "";
   pointer-events: none;
 }
-.chapter-contact { --mist-color: #ffc58866; }
-.motion-running [data-landscape][data-in-view] .chapter-scene::after {
-  animation: chapter-mist 12s ease-in-out infinite alternate;
+.chapter-about .chapter-scene::after {
+  background:
+    radial-gradient(ellipse 34% 9% at 24% 54%, #deeee7bd, transparent),
+    radial-gradient(ellipse 39% 11% at 69% 70%, #d4e9e1b3, transparent),
+    radial-gradient(ellipse 29% 7% at 53% 43%, #eaf8e873, transparent);
 }
-@keyframes chapter-mist {
-  from { transform: translateX(-10%); opacity: .45; }
-  to { transform: translateX(10%); opacity: .9; }
+.chapter-about .chapter-scene::before {
+  background:
+    radial-gradient(ellipse 30% 10% at 72% 36%, #dfefde99, transparent),
+    radial-gradient(ellipse 37% 12% at 24% 76%, #d4e9e191, transparent);
+}
+.chapter-contact .chapter-scene::after {
+  background: radial-gradient(ellipse at 73% 29%, #ffd29b9c, #ed996b40 22%, transparent 54%);
+  mix-blend-mode: screen;
+}
+.motion-running .chapter-about[data-in-view] .chapter-scene::before {
+  animation: valley-fog 16s -5s ease-in-out infinite alternate-reverse;
+}
+.motion-running .chapter-about[data-in-view] .chapter-scene::after {
+  animation: valley-fog 10s ease-in-out infinite alternate;
+}
+.motion-running .chapter-contact[data-in-view] .chapter-scene::after {
+  animation: sunset-sweep 11s ease-in-out infinite alternate;
+}
+@keyframes valley-fog {
+  from { transform: translate(-24%, 4%) scale(1.05); opacity: .6; }
+  to { transform: translate(23%, -6%) scale(1.18); opacity: 1; }
+}
+@keyframes sunset-sweep {
+  from { transform: translateX(-25%) scale(.86); opacity: .43; }
+  to { transform: translateX(12%) scale(1.15); opacity: .95; }
 }
 @media (max-width: 43rem) {
   .about-profile { transform: none; }
@@ -1217,7 +1248,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 }
 .motion-running #contact[data-in-view] .landscape-particles span {
   animation-name: firefly-drift;
-  animation-duration: 8s;
+  animation-duration: 6s;
 }
 @keyframes landscape-drift {
   0% { transform: translate(-1.5rem, 1.5rem); opacity: .2; }
@@ -1228,7 +1259,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   0% { transform: translate(-.7rem, 1.5rem); opacity: .18; }
   42% { opacity: .95; }
   72% { opacity: .27; }
-  100% { transform: translate(1.8rem, -3rem); opacity: .85; }
+  100% { transform: translate(3rem, -6.5rem); opacity: .85; }
 }
 
 .about-profile .skills-list li {
