@@ -1,5 +1,5 @@
 import { setupNameReveal } from './intro.js?v=journey';
-import { setupTrailGuide } from './guide.js?v=journey';
+import { setupTrailGuide } from './guide.js?v=windscreen';
 
 const hero = document.querySelector('.hero');
 
@@ -16,10 +16,6 @@ if (hero) {
   const nav = [...header.querySelectorAll('.site-nav a')];
   const landscapes = [about, contact];
   const main = document.querySelector('#main');
-  const trail = main.querySelector('.page-trail');
-  const road = trail.querySelector('#page-road-path');
-  const pins = trail.querySelector('.trail-pins');
-  const car = trail.querySelector('.page-trail-car');
   const stops = [...main.querySelectorAll('[data-trail-arrival]')].map(label => ({
     label,
     node: label.closest('article, section'),
@@ -29,8 +25,20 @@ if (hero) {
   const checkpoints = [...rail.querySelectorAll('a')].map(link => ({
     link, target: document.getElementById(link.hash.slice(1)),
   }));
-  const narrowTrail = matchMedia('(max-width: 43rem)');
-  let trailGeometry = '';
+  const drives = stops.map(({ node }) => {
+    const approach = document.createElement('div');
+    approach.className = 'drive-approach';
+    approach.setAttribute('aria-hidden', 'true');
+    approach.style.setProperty('--destination', `url("${node.dataset.approach}")`);
+    approach.innerHTML = `<div class="drive-camera"><div class="drive-world"></div>
+      <svg class="drive-asphalt" viewBox="0 0 1000 400" preserveAspectRatio="none">
+        <path fill="#79796d" d="M488 6 Q554 16 501 37 T583 116 Q742 182 1010 400 H-100 Q86 255 345 141 T493 60 Q453 39 488 23 T488 6Z"/>
+        <path fill="#384244" d="M488 6 Q550 16 498 37 T575 116 Q730 184 982 400 H-74 Q104 255 351 143 T496 60 Q456 39 490 23 T488 6Z"/>
+        <path class="drive-stripe" pathLength="100" d="M488 6 Q552 16 495 37 T526 104 Q600 154 463 400" fill="none" stroke="#d3bd8f" stroke-width="3" stroke-dasharray="3 5"/>
+      </svg><div class="drive-interior"></div></div>`;
+    node.before(approach);
+    return approach;
+  });
   const emberPeak = document.querySelector('#processlens');
   const canvas = document.querySelector('[data-weather]');
   const ctx = canvas.getContext('2d');
@@ -101,7 +109,7 @@ if (hero) {
       }
     }
 
-    const active = [work, about, contact].filter((section) => section.getBoundingClientRect().top < bar + focusLine).at(-1);
+    const active = [about, work, contact].filter((section) => section.getBoundingClientRect().top < bar + focusLine).at(-1);
     for (const link of nav) {
       if (active && link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -140,80 +148,17 @@ if (hero) {
       label.toggleAttribute('data-current', index === current);
     });
 
-    const waypoints = [Math.max(0, heroBounds.height - 125), ...positions];
-    const width = main.clientWidth;
-    const edge = narrowTrail.matches ? 20 : Math.max(34, (width - 1240) / 2);
-    const side = i => i % 2 ? edge : width - edge;
-    // Cross the landscape immediately before each chapter's content starts.
-    const bands = stops.map(({label, node}, i) => {
-      const panel = label.closest('.about-layout, .work-header, .peak-layout, .contact-closing');
-      const firstInk = panel.getBoundingClientRect().top - pageTop + parseFloat(getComputedStyle(panel).paddingTop);
-      const ceiling = Math.max(waypoints[i], node.getBoundingClientRect().top - pageTop);
-      const end = Math.min(positions[i] - 46, firstInk - 42);
-      return {end, start: Math.max(ceiling - 22, end - Math.min(340, width * .48))};
-    });
-    const geometry = [width, ...waypoints, ...bands.flatMap(b => [b.start, b.end])].map(Math.round).join(',');
-    if (geometry !== trailGeometry) {
-      trailGeometry = geometry;
-      let path = `M ${side(0)} ${waypoints[0]}`;
-      for (const [i, band] of bands.entries()) {
-        const x = side(i), dest = side(i + 1), dx = dest - x;
-        const start = clamp(band.start, waypoints[i], waypoints[i + 1] - 4);
-        const end = clamp(band.end, start + 2, waypoints[i + 1] - 1);
-        // Vertical tangents ease the wagon onto and off a diagonal traverse.
-        // Two radiused corners frame a long, gently sloping mountain pass.
-        const depth = end - start;
-        const corner = Math.min(Math.abs(dx) * .27, depth * .95);
-        const direction = Math.sign(dx);
-        const rise = depth * .34;
-        path += ` V ${start} C ${x} ${start + rise * .62}, ${x + direction * corner * .36} ${start + rise * .8}, ${x + direction * corner} ${start + rise}`;
-        path += ` L ${dest - direction * corner} ${end - rise}`;
-        path += ` C ${dest - direction * corner * .36} ${end - rise * .8}, ${dest} ${end - rise * .62}, ${dest} ${end} V ${waypoints[i + 1]}`;
-        road.setAttribute('d', path);
-        stops[i].distance = road.getTotalLength();
-        stops[i].crossStart = start;
-        stops[i].crossEnd = end;
+    if (!preferences.matches) {
+      for (const drive of drives) {
+        const rect = drive.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > innerHeight) continue;
+        const t = clamp(-rect.top / Math.max(1, rect.height - drive.firstElementChild.offsetHeight));
+        const exit = clamp((t - .32) / .68);
+        const ease = exit * exit * (3 - 2 * exit);
+        drive.style.setProperty('--exit', ease);
+        drive.style.setProperty('--drive', t);
       }
-      pins.replaceChildren(...positions.map((y, i) => {
-        const pin = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        pin.setAttribute('cx', side(i + 1));
-        pin.setAttribute('cy', y);
-        pin.setAttribute('r', narrowTrail.matches ? 7 : 10);
-        return pin;
-      }));
     }
-    [...pins.children].forEach((pin, i) => pin.toggleAttribute('data-current', i === current));
-    const leg = Math.min(current + 1, stops.length - 1);
-    const stop = stops[leg];
-    const from = waypoints[leg], to = waypoints[leg + 1];
-    const prior = leg ? stops[leg - 1].distance : 0;
-    const hold = Math.min(52, (to - from) * .09);
-    const fraction = clamp((arrivalLine - pageTop - from - hold) / Math.max(1, to - from - hold * 2));
-    const y = from + (to - from) * fraction;
-    const crossLength = stop.distance - prior - (stop.crossStart - from) - (to - stop.crossEnd);
-    // Start steering before the bend fills the screen. Long traverses then
-    // take enough wheel travel to read, even in a shallow chapter divider.
-    const leadIn = Math.min(125, (stop.crossStart - from) * .35);
-    const leadOut = Math.min(100, (to - stop.crossEnd) * .35);
-    const enter = stop.crossStart - leadIn, exit = stop.crossEnd + leadOut;
-    const turnDistance = prior + stop.crossStart - from;
-    let distance;
-    if (y < enter) {
-      distance = prior + (turnDistance - prior) * (y - from) / Math.max(1, enter - from);
-    } else if (y <= exit) {
-      const t = (y - enter) / Math.max(1, exit - enter);
-      distance = turnDistance + crossLength * t * t * (3 - 2 * t);
-    } else {
-      distance = stop.distance - (to - stop.crossEnd) * (to - y) / Math.max(1, to - exit);
-    }
-    if (atEnd || current === stops.length - 1) distance = stop.distance;
-    if (preferences.matches) distance = current < 0 ? 0 : stops[current].distance;
-    const point = road.getPointAtLength(distance);
-    const ahead = road.getPointAtLength(Math.min(stop.distance, distance + 2));
-    const behind = road.getPointAtLength(Math.max(0, distance - 2));
-    const angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x);
-    car.style.transform = `translate(${point.x}px, ${point.y}px) translate(-50%, -50%) rotate(${angle}rad)`;
-    car.toggleAttribute('data-parked', fraction === 0 || fraction === 1 || atEnd);
 
     const checkpointTops = checkpoints.map(({ target }) => target.getBoundingClientRect().top);
     const index = atEnd ? checkpoints.length - 1 : Math.max(0, checkpointTops.findLastIndex(top => top <= arrivalLine));
@@ -225,7 +170,7 @@ if (hero) {
       else link.removeAttribute('aria-current');
     });
     root.classList.toggle('show-journey', heroBounds.bottom <= innerHeight * .75);
-    trail.hidden = false;
+
   }
 
   function updateSummitShot() {

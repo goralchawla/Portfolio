@@ -11,7 +11,7 @@ const dispatches = {
   },
   'pseudo-connect': {
     place: 'Glacier Peak',
-    message: 'At the first stop, Pseudo Connect lets students ask course questions under an alias. Ember Peak is up next.',
+    message: 'At Glacier Peak, Pseudo Connect lets students ask course questions under an alias. Ember Peak is up next.',
     next: ['processlens', 'Go to Ember Peak'],
   },
   processlens: {
@@ -21,8 +21,8 @@ const dispatches = {
   },
   about: {
     place: 'Base camp',
-    message: 'Meet Goral and see the tools behind the work. Selected Work is the next stop.',
-    next: ['work', 'Explore Selected Work'],
+    message: 'Meet Goral and see the tools behind the work. Glacier Peak is the next stop.',
+    next: ['pseudo-connect', 'Go to Glacier Peak'],
   },
   contact: {
     place: 'The overlook',
