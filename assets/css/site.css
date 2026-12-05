@@ -1078,29 +1078,55 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   background: #243c45 url("../img/explorer-avatar.webp") center top / 94% auto no-repeat;
 }
 .drive-kicker [data-drive-meter] { margin-left: auto; }
+
+/* A field notebook and a mounted portrait share the pine clearing. */
 .chapter-about {
-  background: linear-gradient(105deg, #e8efe2eb, #e8efe280 58%, #c3d5c326),
-    url("../img/valley-pine.jpg") center / cover;
+  background: linear-gradient(0deg,#102b29a8,transparent 65%), url("../img/valley-pine.jpg") center / cover;
 }
+.section-about { min-height: 84svh; }
+.about-layout { margin: 0; gap: clamp(1.6rem,6vw,6rem); }
 .about-profile {
-  padding: clamp(1rem, 3vw, 2.25rem);
-  border-radius: 1rem;
-  background: #fffcf1e8;
-  box-shadow: 0 10px 36px #13271c21;
+  position: relative;
+  padding: clamp(1.6rem,4vw,4rem);
+  border-left: .6rem solid #905f40;
+  border-radius: 3px 12px 12px 3px;
+  background: repeating-linear-gradient(0deg,transparent 0 27px,#667b7320 27px 28px), #f8efd9;
+  box-shadow: 3px 3px #cdbc9d, 6px 6px #e6d7be, 0 18px 40px #102b2955;
 }
-.about-portrait { background-color: #1c3844; }
-.chapter-contact::after {
-  background: linear-gradient(0deg, #142124aa, transparent 68%);
+.about-story h2 { font-style: italic; margin-bottom: 1.2rem; }
+.about-profile .skills-block { background: transparent; border: 0; border-top: 1px dashed #83725c; border-radius: 0; padding: 1rem 0 0; }
+.about-profile .skills-list li { border-color: #857d67; border-radius: .2rem; background: #fff7e4bf; }
+.about-portrait {
+  position: relative;
+  overflow: visible;
+  width: min(100%, 22rem);
+  justify-self: center;
+  border: .65rem solid #f6edda;
+  border-bottom-width: 1.9rem;
+  border-radius: 1px;
+  background: linear-gradient(0deg,#163e3ba1,transparent),url("../img/valley-pine.jpg") 78% center / cover;
+  transform: rotate(2deg);
+  box-shadow: 0 12px 26px #102b295c;
 }
-.contact-closing {
-  margin-left: auto;
-  padding: clamp(1.15rem, 4vw, 3rem);
-  border: 1px solid #ffce885e;
-  border-radius: 1.4rem;
-  background: linear-gradient(135deg, #362d25ee, #152727e8);
-  box-shadow: 0 16px 45px #15110e42;
-}
+.about-portrait::before { content: ""; position: absolute; top: -1.15rem; width: 5rem; height: 1.55rem; background: #d9b577d9; transform: rotate(-8deg); }
+
+/* Direction signs at the final viewpoint. */
+.chapter-contact::after { background: linear-gradient(75deg,#112524ef, #142b2777 48%,transparent 85%); }
+.section-contact { min-height: 78svh; }
+.contact-closing { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.86fr); align-items: center; gap: clamp(2rem,7vw,7rem); }
+.overlook-intro { text-shadow: 0 2px 10px #10251ecc; }
+.overlook-intro h2 { font-style: italic; }
+.contact-links { position: relative; isolation: isolate; gap: .85rem; padding-block: 2rem 4rem; margin: 0; }
+.contact-links::before { content: ""; position: absolute; z-index: -1; top: 1rem; bottom: 0; left: 40%; width: 1.6rem; background: linear-gradient(90deg,#4a382b,#806247 65%,#443427); box-shadow: 4px 4px 8px #12222150; }
+.contact-links li { filter: drop-shadow(0 3px 3px #14201d66); }
+.contact-links a { padding: .85rem 2.3rem .85rem 1.3rem; min-height: 4.5rem; border-radius: 0; background: #25443e; clip-path: polygon(0 0,94% 0,100% 50%,94% 100%,0 100%); }
+.contact-links li:nth-child(2) { margin-right: 5%; transform: rotate(-2deg); }
+.contact-links li:nth-child(2) a { background: #593e2e; }
+.contact-links li:nth-child(3) { margin-left: 4%; transform: rotate(1deg); }
+.contact-links a:focus-visible { outline-offset: -5px; }
 @media (max-width: 43rem) {
-  .section-contact { padding-top: clamp(8rem, 35vw, 13rem); }
+  .about-portrait { width: min(84%,18rem); }
+  .contact-closing { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .section-contact { padding-top: 6rem; }
   .drive-kicker .scout-face { flex-basis: 1.55rem; height: 1.55rem; }
 }
