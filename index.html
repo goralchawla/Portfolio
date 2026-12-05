@@ -13,11 +13,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="wordmark" href="./" aria-label="Goral Chawla, home" aria-current="page">GC<span>.</span></a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <div class="header-tools">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="guide-trigger guide-trigger-avatar" type="button" data-guide-open
+          aria-label="Open trail guide" aria-haspopup="dialog" aria-controls="trail-guide" hidden>
+          <span aria-hidden="true"><img src="./assets/img/explorer-avatar.webp" width="302" height="680" alt=""></span>
+        </button>
+      </div>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -120,7 +126,11 @@
             <p class="drive-caption" data-drive-caption hidden><span data-drive-location>Base camp</span><span>Scroll or drag to drive</span></p>
           </div>
           <div class="drive-notes">
-            <p class="drive-kicker">Route briefing <span data-drive-meter hidden>0%</span></p>
+            <div class="drive-brief-heading">
+              <p class="drive-kicker">Route briefing <span data-drive-meter hidden>0%</span></p>
+              <button class="guide-trigger guide-trigger-radio" type="button" data-guide-open
+                aria-haspopup="dialog" aria-controls="trail-guide" hidden>Trail guide</button>
+            </div>
             <h3 data-drive-title>Base camp</h3>
             <p data-drive-detail>Take the road to my two featured projects, or jump straight to a summit.</p>
             <label class="map-scrub" data-scrub-wrap hidden>
@@ -194,33 +204,22 @@
       <div class="wrap section section-about">
         <h2 id="about-title">About</h2>
         <div class="about-layout">
-          <div class="about-profile">
-            <div class="about-story">
-              <p class="about-bio">I’m Goral Chawla. I build web projects and contribute to collaborative software.</p>
-              <p>My work here ranges from a campus Q&amp;A portal to the frontend of a process analytics workspace. In ProcessLens, I worked across UI design and live data integration.</p>
-            </div>
-            <div class="skills-block">
-              <h3 class="skills-heading">Tools &amp; languages</h3>
-              <ul class="skills-list" aria-label="Core technologies">
-                <li>Python</li>
-                <li>Java</li>
-                <li>JavaScript</li>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>C++</li>
-                <li>SQL</li>
-              </ul>
-            </div>
+          <div class="about-story">
+            <p class="about-bio">I’m Goral Chawla. I build web projects and contribute to collaborative software.</p>
+            <p>My work here ranges from a campus Q&amp;A portal to the frontend of a process analytics workspace. In ProcessLens, I worked across UI design and live data integration.</p>
           </div>
-          <figure class="avatar-scene" data-avatar>
-            <span class="avatar-orbit" aria-hidden="true"></span>
-            <div class="avatar-layer">
-              <img class="avatar-image" src="./assets/img/explorer-avatar.webp"
-                width="302" height="680" loading="lazy" decoding="async"
-                alt="Illustrated expedition mascot with a backpack and a folded trail map">
-            </div>
-            <figcaption>Expedition mascot</figcaption>
-          </figure>
+          <div class="skills-block">
+            <h3 class="skills-heading">Tools &amp; languages</h3>
+            <ul class="skills-list" aria-label="Core technologies">
+              <li>Python</li>
+              <li>Java</li>
+              <li>JavaScript</li>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>C++</li>
+              <li>SQL</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -257,6 +256,52 @@
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
+  <dialog class="trail-guide" id="trail-guide" aria-labelledby="trail-guide-title">
+    <div class="guide-panel">
+      <header class="guide-panel-header">
+        <h2 id="trail-guide-title">Trail guide</h2>
+        <form method="dialog">
+          <button type="submit" class="guide-close" aria-label="Close trail guide" autofocus>×</button>
+        </form>
+      </header>
+      <div class="guide-panel-body">
+        <div class="guide-poster">
+          <img src="./assets/img/explorer-avatar.webp" width="302" height="680"
+            alt="Illustrated expedition scout holding a trail map" loading="lazy" decoding="async">
+        </div>
+        <div class="guide-content">
+          <div class="guide-dispatch" aria-live="polite">
+            <p class="guide-location" data-guide-location>Base camp</p>
+            <p data-guide-message>Ready to hit the road? The drive leads to two mountain stops, each with a project to explore.</p>
+          </div>
+          <a class="guide-next" href="#route" data-guide-next>Start the drive <span aria-hidden="true">↘</span></a>
+          <div class="guide-passport">
+            <div class="guide-passport-title">
+              <h3>Trail passport</h3>
+              <span data-guide-tally>0 of 2 stamped</span>
+            </div>
+            <ol class="guide-stops">
+              <li data-guide-stamp="pseudo-connect">
+                <a href="#pseudo-connect">
+                  <span class="passport-seal glacier-seal" aria-hidden="true">01</span>
+                  <span><strong>Glacier Peak</strong><small>Pseudo Connect</small></span>
+                  <span class="passport-state">Visit</span>
+                </a>
+              </li>
+              <li data-guide-stamp="processlens">
+                <a href="#processlens">
+                  <span class="passport-seal ember-seal" aria-hidden="true">02</span>
+                  <span><strong>Ember Peak</strong><small>ProcessLens</small></span>
+                  <span class="passport-state">Visit</span>
+                </a>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <p class="guide-toast" data-guide-toast role="status"></p>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>Goral Chawla</span>

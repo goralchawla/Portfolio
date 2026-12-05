@@ -1,4 +1,5 @@
 import { setupNameReveal } from './intro.js';
+import { setupTrailGuide } from './guide.js';
 
 const hero = document.querySelector('.hero');
 
@@ -6,12 +7,12 @@ if (hero) {
   const root = document.documentElement;
   const header = document.querySelector('.site-header');
   const nameReveal = setupNameReveal(hero);
+  const guide = setupTrailGuide();
   const work = document.querySelector('#work');
   const about = document.querySelector('#about');
   const contact = document.querySelector('#contact');
   const peaks = [...document.querySelectorAll('[data-peak]')];
   const summits = document.querySelector('[data-summits]');
-  const avatar = document.querySelector('[data-avatar]');
   const nav = [...header.querySelectorAll('.site-nav a')];
   const map = document.querySelector('.expedition-map');
   const route = document.querySelector('[data-map-path]');
@@ -150,6 +151,7 @@ if (hero) {
     const positions = routeStops.map(({ node }) => node.getBoundingClientRect().top);
     const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 20;
     const currentIndex = atEnd ? positions.length - 1 : Math.max(0, positions.findLastIndex(top => top <= railLine));
+    guide.setLocation(routeStops[currentIndex].node.id);
     const next = positions[currentIndex + 1];
     const segmentProgress = next === undefined ? 0 : clamp((railLine - positions[currentIndex]) / Math.max(1, next - positions[currentIndex]));
     const scrollProgress = clamp((currentIndex + segmentProgress) / (positions.length - 1));
@@ -356,7 +358,6 @@ if (hero) {
   watchHero.observe(hero);
   watchDrive.observe(driveStage);
   peaks.forEach((peak) => arrivals.observe(peak));
-  if (avatar) arrivals.observe(avatar);
   new ResizeObserver(resizeWeather).observe(hero);
   syncPreference();
 
