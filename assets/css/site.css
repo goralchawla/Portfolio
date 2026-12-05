@@ -1174,3 +1174,64 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .overlook-intro h2 { font-size: clamp(3rem, 14vw, 4.6rem); }
   .chapter-contact::after { background: linear-gradient(180deg, #162b29c9, #182d29a1 52%, #142722cc); }
 }
+
+.landscape-particles {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: #e7f3b6;
+}
+.chapter-contact .landscape-particles { color: #ffce76; }
+.landscape-particles span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: .24rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 .65rem .15rem currentColor;
+  opacity: .45;
+}
+.landscape-particles span:nth-child(odd) { width: .17rem; }
+.motion-running [data-landscape][data-in-view] .landscape-particles span {
+  animation: landscape-drift 10s var(--delay) ease-in-out infinite alternate;
+}
+.motion-running #contact[data-in-view] .landscape-particles span {
+  animation-name: firefly-drift;
+  animation-duration: 8s;
+}
+@keyframes landscape-drift {
+  0% { transform: translate(-1.5rem, 1.5rem); opacity: .2; }
+  55% { opacity: .8; }
+  100% { transform: translate(3.8rem, -1.6rem); opacity: .4; }
+}
+@keyframes firefly-drift {
+  0% { transform: translate(-.7rem, 1.5rem); opacity: .18; }
+  42% { opacity: .95; }
+  72% { opacity: .27; }
+  100% { transform: translate(1.8rem, -3rem); opacity: .85; }
+}
+
+.about-profile .skills-list li {
+  background: linear-gradient(118deg, transparent 36%, #ffe3aa77 48%, transparent 60%) 120% center / 260% 100%, #fff7e4;
+}
+@media (hover: hover) {
+  .about-profile .skills-list li:hover {
+    color: #fff7e4;
+    border-color: #b98648;
+    background-color: #25443e;
+    background-position: -20% center;
+    box-shadow: 0 .2rem .7rem #8d5c414d, inset 0 0 0 1px #f4be7455;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .motion-running .about-profile .skills-list li {
+    transition: transform .28s var(--ease-out), background-position .55s var(--ease-out), box-shadow .28s ease, background-color .2s ease, color .2s ease;
+  }
+  .motion-running .about-profile .skills-list li:hover {
+    transform: translateY(-.24rem) rotate(-3deg);
+  }
+}
