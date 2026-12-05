@@ -30,14 +30,13 @@ if (hero) {
     approach.className = 'drive-approach';
     approach.setAttribute('aria-hidden', 'true');
     approach.style.setProperty('--destination', `url("${node.dataset.approach}")`);
-    approach.innerHTML = `<div class="drive-camera"><div class="drive-world"></div>
-      <svg class="drive-asphalt" viewBox="0 0 1000 400" preserveAspectRatio="none">
-        <path fill="#79796d" d="M488 6 Q554 16 501 37 T583 116 Q742 182 1010 400 H-100 Q86 255 345 141 T493 60 Q453 39 488 23 T488 6Z"/>
-        <path fill="#384244" d="M488 6 Q550 16 498 37 T575 116 Q730 184 982 400 H-74 Q104 255 351 143 T496 60 Q456 39 490 23 T488 6Z"/>
-        <path class="drive-stripe" pathLength="100" d="M488 6 Q552 16 495 37 T526 104 Q600 154 463 400" fill="none" stroke="#d3bd8f" stroke-width="3" stroke-dasharray="3 5"/>
-      </svg><div class="drive-interior"></div></div>`;
+    approach.innerHTML = `<div class="drive-camera">
+      <div class="drive-world"></div><div class="drive-destination"></div>
+      <div class="drive-interior"></div></div>`;
     node.before(approach);
-    return approach;
+    const heading = node.querySelector('h2, h3');
+    heading.classList.add('arrival-topic');
+    return { approach, heading };
   });
   const emberPeak = document.querySelector('#processlens');
   const canvas = document.querySelector('[data-weather]');
@@ -149,11 +148,14 @@ if (hero) {
     });
 
     if (!preferences.matches) {
-      for (const drive of drives) {
+      for (const { approach: drive, heading } of drives) {
+        const headingTop = heading.parentElement.getBoundingClientRect().top;
+        const focus = clamp((innerHeight * .95 - headingTop) / (innerHeight * .48));
+        heading.style.setProperty('--topic-focus', focus * focus * (3 - 2 * focus));
         const rect = drive.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > innerHeight) continue;
         const t = clamp(-rect.top / Math.max(1, rect.height - drive.firstElementChild.offsetHeight));
-        const exit = clamp((t - .32) / .68);
+        const exit = clamp((t - .48) / .52);
         const ease = exit * exit * (3 - 2 * exit);
         drive.style.setProperty('--exit', ease);
         drive.style.setProperty('--drive', t);

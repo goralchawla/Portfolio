@@ -1556,17 +1556,27 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
     position: sticky; top: 0; height: 100svh; overflow: clip;
     isolation: isolate; background: #24363b;
   }
-  .drive-world { position: absolute; inset: -3%; background: var(--destination) center / cover;
-    transform: translateX(calc(var(--drive, 0) * -1.5%)) scale(calc(1 + var(--drive, 0) * .09)); }
-  .drive-asphalt { position: absolute; top: 59%; left: -2%; width: 104%; height: 54%;
-    opacity: calc(1 - var(--exit, 0)); transform-origin: 49% 0;
-    transform: scale(calc(1 + var(--drive, 0) * .17)); }
-  .drive-stripe { stroke-dashoffset: calc(-24 * var(--drive, 0)); }
+  .drive-world, .drive-destination {
+    position: absolute; inset: -1%; background-position: center; background-size: cover;
+    transform-origin: 57% 53%;
+  }
+  .drive-world {
+    background-image: url('../img/alpine-road-wide.jpg');
+    transform: scale(calc(1 + var(--drive, 0) * .18));
+  }
+  .drive-destination {
+    background-image: var(--destination); opacity: var(--exit, 0);
+    transform: scale(calc(1 + var(--exit, 0) * .12));
+  }
+  .arrival-topic {
+    scale: calc(.8 + var(--topic-focus, 1) * .2);
+    transform-origin: left center;
+  }
   .drive-interior { position: absolute; inset: 0; background: url('../img/cabin.svg') center / 100% 100% no-repeat;
     transform-origin: 35% 49%; opacity: clamp(0, calc(2 - 2 * var(--exit, 0)), 1);
     transform: translateX(calc(var(--exit, 0) * 28%)) scale(calc(1 + 2.6 * var(--exit, 0))); }
   @media (max-aspect-ratio: 1/1) {
     .drive-interior { width: 155%; left: -9%; }
-    .drive-world { background-position: 55% center; }
+    .drive-world { background-image: url('../img/alpine-road.jpg'); background-position: center 54%; }
   }
 }
