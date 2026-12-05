@@ -25,6 +25,7 @@ if (hero) {
   const driveLocation = document.querySelector('[data-drive-location]');
   const briefingTitle = document.querySelector('[data-drive-title]');
   const briefingDetail = document.querySelector('[data-drive-detail]');
+  const landscapes = [about, contact];
   const rail = document.querySelector('.journey-rail');
   const routeStops = [
     ['top', 'Base camp', 'Ride with me to Glacier Peak, then on to Ember Peak.'],
@@ -166,6 +167,15 @@ if (hero) {
       if (i === currentIndex) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+
+    if (!paused && !preferences.matches) {
+      for (const chapter of landscapes) {
+        const { top, bottom, height } = chapter.getBoundingClientRect();
+        if (top >= innerHeight || bottom <= 0) continue;
+        const progress = clamp((innerHeight - top) / (innerHeight + height));
+        chapter.style.setProperty('--landscape-shift', `${(progress - .5) * 100}px`);
+      }
+    }
 
     const active = [work, about, contact].filter((section) => section.getBoundingClientRect().top < bar + focusLine).at(-1);
     for (const link of nav) {
@@ -365,7 +375,7 @@ if (hero) {
   watchHero.observe(hero);
   watchDrive.observe(driveStage);
   peaks.forEach((peak) => arrivals.observe(peak));
-  document.querySelectorAll('.editorial-heading, .about-portrait').forEach((element) => arrivals.observe(element));
+  document.querySelectorAll('.editorial-heading, .about-portrait, [data-landscape]').forEach((element) => arrivals.observe(element));
   new ResizeObserver(resizeWeather).observe(hero);
   syncPreference();
 
