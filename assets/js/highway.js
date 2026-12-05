@@ -33,22 +33,35 @@ export function buildHighway(main, stops) {
   return function paint(scroll) {
     const w = view.clientWidth, h = view.clientHeight;
     if (!w || !h) return;
+    // Budget document scroll for each chapter's actual content, including after resize.
+    for (const gate of gates) {
+      const body = gate.panel.querySelector('.wrap');
+      const overflow = Math.max(0, body.offsetTop + body.offsetHeight - gate.panel.clientHeight);
+      if (gate.overflow !== overflow) {
+        gate.overflow = overflow;
+        gate.node.style.setProperty('--reading-distance', overflow + 'px');
+      }
+    }
     const stations = gates.map(gate => scroll + gate.node.getBoundingClientRect().top);
     // Spend this part of the scroll looking out of the parked vehicle.
     // Mapping both gate and driver through this function preserves their distance.
-    const roadPosition = y => stations.reduce((position, stop) =>
-      position - Math.min(h * 1.24, Math.max(0, y - stop + h * .4)), y);
+    const roadPosition = y => stations.reduce((position, stop, i) =>
+      position - Math.min(h * 1.24 + gates[i].overflow, Math.max(0, y - stop + h * .4)), y);
     const distance = roadPosition(scroll);
     let yaw = 0;
-    gates.forEach(({panel}, i) => {
+    gates.forEach(({panel, overflow}, i) => {
       const phase = (scroll - stations[i]) / h;
       const enter = Math.min(1, Math.max(0, (phase + .4) / .34));
-      const leave = Math.min(1, Math.max(0, (.84 - phase) / .35));
+      const leave = Math.min(1, Math.max(0, (.84 + overflow / h - phase) / .35));
       const t = Math.min(enter, leave);
       const look = t * t * (3 - 2 * t);
       panel.hidden = look < .04;
       panel.toggleAttribute('data-in-view', !panel.hidden);
       panel.inert = look < .5;
+      if (!panel.hidden) {
+        const reading = Math.min(1, Math.max(0, (phase - .10) / (.24 + overflow / h)));
+        panel.scrollTop = reading * overflow;
+      }
       yaw = Math.max(yaw, look);
     });
     main.style.setProperty('--window-look', yaw.toFixed(4));

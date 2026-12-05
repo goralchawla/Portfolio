@@ -1570,25 +1570,27 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .motion-running.has-cockpit :is(#work,.summit-sequence,.summit-chapters) { display: block; background: transparent; }
   .motion-running.has-cockpit :is(.work-header,.summit-screen,[data-approach] > *) { display: none; }
   .motion-running.has-cockpit [data-approach] {
-    display: block; position: relative; height: 220svh; min-height: 0;
+    display: block; position: relative; height: calc(220svh + var(--reading-distance, 0px)); min-height: 0;
     background: transparent; border: 0; pointer-events: none;
   }
   .motion-running.has-cockpit [data-approach]::after { display: none; }
   .on-highway .checkpoint-window {
-    display: block; position: fixed; right: 6vw; top: 44%; z-index: 4;
-    width: min(34vw,24rem); max-height: 46svh; overflow: auto;
+    display: block; position: fixed; right: 8vw; top: 46%; z-index: 4;
+    width: min(46vw,39rem); --window-height: 54svh; overflow: clip; border-radius: .75rem;
     transform-origin: right center;
     transform: translateY(-50%) translateX(calc((1 - var(--window-look,0)) * 22%))
       perspective(900px) rotateY(calc((1 - var(--window-look,0)) * -30deg))
       scale(calc(.64 + .36 * var(--window-look,0)));
     opacity: var(--window-look,0);
   }
-  .on-highway .checkpoint-window { width: min(40vw,32rem); max-height: 56svh; border-radius: .75rem; }
-  .window-chapter[hidden] { display: none; }
+  /* Keep inactive chapters measurable so direct links land at the same road position. */
+  .checkpoint-window .window-chapter[hidden] {
+    display: block; position: absolute; inset: 0 0 auto; visibility: hidden;
+  }
   .checkpoint-window .window-chapter {
-    position: relative; min-height: 0; max-height: 56svh; overflow: auto;
+    position: relative; min-height: 0; max-height: var(--window-height); overflow: hidden;
     border: 1px solid #d6ddc777; border-radius: inherit; color: var(--cream);
-    scrollbar-width: thin; scrollbar-color: #957d60 #18262d;
+    touch-action: pan-y;
   }
   .checkpoint-window .wrap { width: 100%; min-height: 0; padding: clamp(1rem,2vw,1.7rem); }
   .checkpoint-window .about-layout, .checkpoint-window .peak-layout { display: block; margin: 0; }
@@ -1605,6 +1607,6 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .checkpoint-window .contact-links a { min-height: 3rem; }
   .checkpoint-window .trail-arrival { font-size: .64rem; }
   @media(max-width: 48rem) {
-    .on-highway .checkpoint-window { right:3vw; width:58vw; max-height:55svh; }
+    .on-highway .checkpoint-window { right:4vw; width:min(69vw,26rem); --window-height:52svh; }
   }
 }
