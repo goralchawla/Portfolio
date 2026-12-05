@@ -53,26 +53,69 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .skip-link:focus { transform: none; }
 
 .site-header {
+  --header-inset: clamp(.25rem, 1vw, .45rem);
+  --nav-tint: #f2f0ec;
+  --nav-highlight: #ffffffba;
+  --nav-glint: #ffffffe0;
+  --nav-rim: #ffffffd9;
+  --nav-edge: #46566932;
+  --nav-selection: #273d5012;
+  --nav-shadow: #14253237;
   position: sticky;
   z-index: 10;
   top: 0;
-  --glass-tint: #f5f2ed;
-  --glass-sheen: #ffffff94;
-  background: linear-gradient(180deg, var(--glass-sheen), transparent 78%), var(--glass-tint);
+  padding-block: var(--header-inset);
   color: var(--ink);
-  border-bottom: 1px solid #fff9;
-  box-shadow: inset 0 1px #fff9, 0 4px 20px #0b17201c;
-  transition: color .25s ease, border-color .25s ease;
+  pointer-events: none;
+  transition: color .25s ease;
 }
 .home .site-header { margin-bottom: calc(-1 * var(--header-height)); }
 .home .site-header:not(.is-scrolled) {
-  --glass-tint: #14252d;
-  --glass-sheen: #fff3dc20;
-  border-color: #fff4dd3d;
-  box-shadow: inset 0 1px #fff3dc30, 0 4px 20px #0810172e;
+  --nav-tint: #172937;
+  --nav-highlight: #e2f1ff29;
+  --nav-glint: #e1f2ff94;
+  --nav-rim: #ebf5ff55;
+  --nav-edge: #030b1666;
+  --nav-selection: #e3f2ff1c;
+  --nav-shadow: #020a155c;
   color: var(--cream);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: calc(var(--header-height) - 1px); }
+.header-inner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(56rem, calc(100% - 1.1rem));
+  min-height: calc(var(--header-height) - 2 * var(--header-inset));
+  padding-inline: clamp(.5rem, 2vw, 1.25rem);
+  pointer-events: auto;
+}
+.header-inner::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid var(--nav-rim);
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse at 22% 0%, var(--nav-glint), transparent 53%),
+    linear-gradient(180deg, var(--nav-highlight), transparent 46%, var(--nav-edge)),
+    var(--nav-tint);
+  box-shadow:
+    inset 0 1px 2px var(--nav-rim),
+    inset 0 -2px 4px var(--nav-edge),
+    0 5px 20px var(--nav-shadow);
+  content: "";
+  pointer-events: none;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-header { --nav-tint: #f2f0ecad; }
+  .home .site-header:not(.is-scrolled) { --nav-tint: #17293788; }
+  .header-inner::before {
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    backdrop-filter: blur(24px) saturate(165%);
+  }
+}
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -86,28 +129,23 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 }
 .wordmark span { color: var(--copper); }
 .home .site-header:not(.is-scrolled) .wordmark span { color: var(--gold); }
-.site-nav { display: flex; align-items: center; gap: clamp(.4rem, 2vw, 2rem); }
+.site-nav { display: flex; align-items: center; gap: clamp(.08rem, 1vw, .65rem); }
 .site-nav a {
   display: inline-grid;
   align-content: center;
-  position: relative;
   min-height: 2.75rem;
-  padding-inline: .4rem;
+  padding-inline: clamp(.3rem, 1.1vw, .75rem);
+  border-radius: 999px;
   font-size: .88rem;
   font-weight: 650;
   text-decoration: none;
+  transition: background-color .2s ease, box-shadow .2s ease;
 }
-.site-nav a::after {
-  position: absolute;
-  inset: auto .4rem .36rem;
-  height: 2px;
-  content: "";
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .2s ease;
+.site-nav a:is(:hover, [aria-current]) {
+  background: var(--nav-selection);
+  box-shadow: inset 0 1px 1px var(--nav-rim);
 }
-.site-nav a:hover::after, .site-nav a[aria-current]::after { transform: scaleX(1); }
+.site-header :focus-visible { outline-offset: 0; }
 
 /* Hero, route controls and project peaks */
 .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -613,12 +651,10 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   transition: transform .22s ease, opacity .22s ease, visibility .22s ease;
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .site-header, .journey-rail {
+  .journey-rail {
     -webkit-backdrop-filter: blur(18px) saturate(135%);
     backdrop-filter: blur(18px) saturate(135%);
   }
-  .site-header { --glass-tint: #f5f2edd4; }
-  .home .site-header:not(.is-scrolled) { --glass-tint: #14252dbf; }
   .journey-rail { --glass-tint: #142434d4; }
 }
 .show-journey .journey-rail { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
