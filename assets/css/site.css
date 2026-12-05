@@ -1524,39 +1524,61 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .trek-notes { padding-inline: 1rem; }
 }
 
-/* The car travels with the homepage, with room below it for the stop links. */
-.home .journey-rail {
-  display: grid;
-  gap: .12rem;
-  padding: .4rem .65rem;
-  width: min(34rem, calc(100% - 1rem));
+/* A trail in document space follows the scenery and its checkpoints. */
+.home #main { position: relative; }
+.home #main > section > .wrap,
+.home .summit-chapters .wrap {
+  width: min(var(--page-width), calc(100% - 2 * max(var(--gutter), 2.85rem)));
 }
-.home .journey-rail::before,
-.home .journey-rail a::before { content: none; }
-.journey-brief {
-  max-width: none;
-  text-align: center;
-  color: var(--gold);
-  font-size: .74rem;
-  font-weight: 700;
-}
-.journey-road {
-  position: relative;
-  height: .9rem;
-  margin-inline: calc(100% / 6);
-  background: linear-gradient(90deg, var(--gold) var(--journey-progress, 0%), #8ca2b080 0) center / 100% 2px no-repeat;
-}
-.journey-car {
+.page-trail {
   position: absolute;
-  left: var(--journey-progress, 0%);
-  bottom: 50%;
-  width: 2.1rem;
-  height: auto;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 1px 4px #edaa6655);
+  inset: 0 auto 0 0;
+  z-index: 3;
+  width: 64px;
+  pointer-events: none;
 }
-.journey-stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.home .journey-rail a { align-content: center; min-height: 2.15rem; padding: 0 .15rem; text-align: center; }
-.home .journey-rail a[aria-current] { background: #ffc78316; border-radius: .65rem; }
-.home .site-footer { padding-bottom: 6rem; }
-html:has(.home) { scroll-padding-bottom: 6.25rem; }
+.page-trail-road { display: block; height: 100%; overflow: hidden; }
+.page-trail-road path {
+  fill: none;
+  stroke: #ffca86b8;
+  stroke-width: 2;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+}
+.page-trail-car {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.65rem;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 .5rem #dc9d50aa);
+}
+.trail-arrival {
+  width: fit-content;
+  margin-bottom: .85rem;
+  padding: .26rem .68rem;
+  border: 1px solid #ffc7836b;
+  border-radius: 99rem;
+  background: #101e2bdc;
+  color: #ffe1b7;
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.trail-arrival[data-current] { border-color: var(--gold); box-shadow: 0 0 1rem #ffc78334; }
+.trail-reached { margin-left: .45rem; color: #fff9ed; }
+.trail-reached::before { content: "· "; color: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+  .trail-arrival[data-current] { animation: trail-marker-glow .65s var(--ease-out) both; }
+  @keyframes trail-marker-glow { from { box-shadow: 0 0 0 .35rem #ffc7835c; } }
+}
+@media (max-width: 43rem) {
+  .home #main > section > .wrap,
+  .home .summit-chapters .wrap {
+    width: min(var(--page-width), calc(100% - var(--gutter) - 1.85rem));
+    margin-left: max(1.85rem, calc((100% - var(--page-width)) / 2));
+  }
+  .page-trail-car { width: 1.85rem; }
+}

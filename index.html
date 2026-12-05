@@ -89,6 +89,7 @@
         <div class="about-layout">
           <div class="about-profile">
             <div class="about-story">
+              <p class="trail-arrival" data-trail-arrival><span>First stop</span> <span class="trail-reached" hidden>Reached</span></p>
               <h2 id="about-title" class="editorial-heading"><span>Field journal</span></h2>
               <p class="about-bio">I’m Goral Chawla. I build web projects and contribute to collaborative software.</p>
               <p>My work here ranges from a campus Q&amp;A portal to the frontend of a process analytics workspace. In ProcessLens, I worked across UI design and live data integration.</p>
@@ -115,7 +116,10 @@
     </section>
     <section class="section-work" id="work" aria-labelledby="work-title">
       <div class="wrap work-header">
-        <h2 id="work-title" class="editorial-heading"><span>Selected work</span></h2>
+        <div>
+          <p class="trail-arrival" data-trail-arrival><span>Second stop</span> <span class="trail-reached" hidden>Reached</span></p>
+          <h2 id="work-title" class="editorial-heading"><span>Selected work</span></h2>
+        </div>
         <nav class="work-shortcuts" aria-label="Case studies">
           <a href="./projects/pseudo-connect/">Pseudo Connect <span aria-hidden="true">↗</span></a>
           <a href="./projects/processlens/">ProcessLens <span aria-hidden="true">↗</span></a>
@@ -194,7 +198,9 @@
       </div>
       <div class="wrap section section-contact">
         <div class="contact-closing">
-          <div class="overlook-intro"><h2 id="contact-title" class="editorial-heading"><span>The <em>overlook</em></span></h2>
+          <div class="overlook-intro">
+            <p class="trail-arrival" data-trail-arrival><span>Third stop</span> <span class="trail-reached" hidden>Reached</span></p>
+            <h2 id="contact-title" class="editorial-heading"><span>The <em>overlook</em></span></h2>
           <p class="contact-note">Say hello or explore my work.</p></div>
           <ul class="contact-links">
             <li><a href="https://www.linkedin.com/in/goral-chawla/"><span><strong>LinkedIn</strong><small>Connect with me</small></span><span aria-hidden="true">↗</span></a></li>
@@ -204,18 +210,12 @@
         </div>
       </div>
     </section>
+    <div class="page-trail" aria-hidden="true" hidden>
+      <svg class="page-trail-road" width="64"><path/></svg>
+      <svg class="page-trail-car" viewBox="0 0 80 36"><use href="#expedition-car"/></svg>
+    </div>
   </main>
-  <nav class="journey-rail" aria-label="Expedition checkpoints">
-    <p class="journey-brief" data-journey-brief aria-hidden="true" hidden>Base camp · Meet Goral</p>
-    <div class="journey-road" aria-hidden="true">
-      <svg class="journey-car" viewBox="0 0 80 36"><use href="#expedition-car"/></svg>
-    </div>
-    <div class="journey-stops">
-      <a href="#about" data-stop-description="Base camp · Meet Goral">About</a>
-      <a href="#work" data-stop-description="The summits · Explore two projects">Selected work</a>
-      <a href="#contact" data-stop-description="The overlook · Get in touch">Contact</a>
-    </div>
-  </nav>
+
   <dialog class="trail-guide" id="trail-guide" aria-labelledby="trail-guide-title">
     <div class="guide-panel">
       <header class="guide-panel-header">

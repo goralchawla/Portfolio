@@ -1,6 +1,6 @@
 # Goral Chawla · Portfolio
 
-A travel-themed portfolio with a headlight-swept, replayable drive-in title, a scroll-driven route bar, and a summit sequence connecting the two featured projects. This starter uses HTML, CSS, and JavaScript. It opens as a static site and requires no build or npm install.
+A travel-themed portfolio with a headlight-swept, replayable drive-in title, a scroll-driven trail, and a summit sequence connecting the two featured projects. This starter uses HTML, CSS, and JavaScript. It opens as a static site and requires no build or npm install.
 
 ## Architecture
 
@@ -28,7 +28,7 @@ portfolio/
 - **Scroll effects** live in `assets/js/motion.js`. The script updates the scroll checkpoints, atmosphere, and route controls. The 3D road and camera live in `assets/js/drive.js`. All text and links are already in the HTML, so the site remains usable without JavaScript.
 - **Links** use relative paths so the same files work locally and beneath the GitHub Pages repository path.
 
-The homepage route runs from About through Selected Work to Contact. Native scroll drives the car in the bottom route bar. The car holds at checkpoints and the briefing changes as each stop becomes active. Each case study has a direct URL. Reduced motion keeps the same links and checkpoint state with the car positioned at the current stop. The earlier standalone drive renderer is retained in the repository.
+The homepage route runs from About through Selected Work to Contact. Native scroll drives the car along a trail inside the page. The car holds at checkpoints and each section displays its arrival status. Each case study has a direct URL. Reduced motion keeps the same links and checkpoint state with the car positioned at the current stop. The earlier standalone drive renderer is retained in the repository.
 
 ## Landscape artwork
 
@@ -53,9 +53,9 @@ python3 -m http.server 8000
 
 1. Copy a case study into `projects/<slug>/index.html`. Keep its relative asset paths. Match each link in the case study’s `.trek-route` to a unique section ID to reuse the scroll tracking in `assets/js/trek.js`.
 2. Add a case-study link to Selected Work in `index.html`. For a full homepage peak, copy an existing `.peak` article and place it after the closing `.summit-sequence` div, inside `#work`. Give the new article its own ID and landscape. The shared Glacier–Ember transition belongs to the original pair.
-3. To include the peak in the expedition rail, add a link to `.journey-rail` in page order, with a short label, its matching hash, and optional `data-stop-title` and `data-stop-description`. The page route and briefing use those links as their source. Passport stamps are curated separately.
+3. To turn a section into a route stop, add a `data-trail-arrival` label near its heading with a hidden `.trail-reached` span. The route uses the stops in page order. Passport stamps are curated separately.
 
-Edit the skills and profile links directly in `index.html`. Preview the homepage and new case study, then check the rail at a narrow mobile width when adding a checkpoint.
+Edit the skills and profile links directly in `index.html`. Preview the homepage and new case study, then check the trail at a narrow mobile width when adding a checkpoint.
 
 ## GitHub
 

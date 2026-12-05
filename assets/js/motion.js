@@ -15,14 +15,16 @@ if (hero) {
   const summits = document.querySelector('[data-summits]');
   const nav = [...header.querySelectorAll('.site-nav a')];
   const landscapes = [about, contact];
-  const rail = document.querySelector('.journey-rail');
-  const routeStops = [...rail.querySelectorAll('a[href^="#"]')].flatMap(link => {
-    const node = document.getElementById(link.hash.slice(1));
-    const title = link.dataset.stopTitle || link.textContent.trim();
-    return node ? [{ node, link, title, description: link.dataset.stopDescription || '' }] : [];
-  });
-  const briefing = rail.querySelector('[data-journey-brief]');
-  const routeSegments = Math.max(1, routeStops.length - 1);
+  const main = document.querySelector('#main');
+  const trail = main.querySelector('.page-trail');
+  const road = trail.querySelector('.page-trail-road path');
+  const car = trail.querySelector('.page-trail-car');
+  const stops = [...main.querySelectorAll('[data-trail-arrival]')].map(label => ({
+    label,
+    node: label.closest('section'),
+    reached: label.querySelector('.trail-reached'),
+  }));
+  let trailGeometry = '';
   const emberPeak = document.querySelector('#processlens');
   const canvas = document.querySelector('[data-weather]');
   const ctx = canvas.getContext('2d');
@@ -82,26 +84,7 @@ if (hero) {
     const focusLine = window.innerHeight * .44;
     header.classList.toggle('is-scrolled', bounds.bottom <= bar + 30);
     hero.classList.toggle('hero-outside', bounds.bottom <= 0);
-    root.classList.toggle('show-journey', bounds.bottom <= window.innerHeight * .72);
-
-    const railLine = bar + Math.min(window.innerHeight * .26, 142);
-    const positions = routeStops.map(({ node }) => node.getBoundingClientRect().top);
-    const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 20;
-    const currentIndex = atEnd ? positions.length - 1 : Math.max(0, positions.findLastIndex(top => top <= railLine));
-    const stop = routeStops[currentIndex];
-    guide.setLocation(bounds.bottom > railLine ? 'top' : stop.node.id);
-    if (briefing.textContent !== stop.description) briefing.textContent = stop.description;
-    const next = positions[currentIndex + 1];
-    const segmentProgress = next === undefined ? 0 : clamp((railLine - positions[currentIndex]) / Math.max(1, next - positions[currentIndex]));
-    // Ease between stops and hold briefly around each stop while the content scrolls.
-    const travel = clamp((segmentProgress - .13) / .74);
-    const eased = travel * travel * (3 - 2 * travel);
-    const scrollProgress = (currentIndex + (preferences.matches ? 0 : eased)) / routeSegments;
-    rail.style.setProperty('--journey-progress', `${scrollProgress * 100}%`);
-    routeStops.forEach(({ link }, i) => {
-      if (i === currentIndex) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
+    updateTrail(bar, bounds);
 
     if (!preferences.matches) {
       for (const chapter of landscapes) {
@@ -137,6 +120,47 @@ if (hero) {
       // At most a small cropped edge is carried into the shot, so the project artwork stays usable.
       peak.style.setProperty('--poster-clip', `${(1 - reveal) * 21}%`);
     }
+  }
+
+  function updateTrail(bar, heroBounds) {
+    const pageTop = main.getBoundingClientRect().top;
+    const arrivalLine = Math.min(innerHeight * .62, bar + Math.max(204, innerHeight * .36));
+    const positions = stops.map(({ label }) => label.getBoundingClientRect().top - pageTop);
+    const atEnd = scrollY + innerHeight >= root.scrollHeight - 12;
+    const current = atEnd ? stops.length - 1 : positions.findLastIndex(y => y + pageTop <= arrivalLine);
+    guide.setLocation(current < 0 ? 'top' : stops[current].node.id);
+    stops.forEach(({ label, reached }, index) => {
+      reached.hidden = index !== current;
+      label.toggleAttribute('data-current', index === current);
+    });
+
+    const waypoints = [Math.max(0, heroBounds.height - 125), ...positions];
+    const center = matchMedia('(max-width: 43rem)').matches ? 13 : 28;
+    const sway = center < 20 ? 3 : 9;
+    const points = waypoints.map((y, index) => ({ x: center + (index % 2 ? sway : -sway), y }));
+    const geometry = points.map(({x, y}) => `${x},${y}`).join(' ');
+    if (geometry !== trailGeometry) {
+      trailGeometry = geometry;
+      const [start, ...rest] = points;
+      road.setAttribute('d', `M ${start.x} ${start.y}` + rest.map((point, i) => {
+        const previous = points[i];
+        const middle = (previous.y + point.y) / 2;
+        return ` C ${previous.x} ${middle}, ${point.x} ${middle}, ${point.x} ${point.y}`;
+      }).join(''));
+    }
+
+    const leg = Math.min(current + 1, points.length - 2);
+    const from = points[leg];
+    const to = points[leg + 1];
+    const fraction = clamp((arrivalLine - pageTop - from.y) / Math.max(1, to.y - from.y));
+    const travel = preferences.matches ? 0 : clamp((fraction - .10) / .80);
+    const blend = travel * travel * (3 - 2 * travel);
+    const position = atEnd || current === stops.length - 1 ? points.at(-1) : {
+      x: from.x + (to.x - from.x) * blend,
+      y: from.y + (to.y - from.y) * travel,
+    };
+    car.style.transform = `translate(${position.x}px, ${position.y}px) translate(-50%, -50%) rotate(90deg)`;
+    trail.hidden = false;
   }
 
   function updateSummitShot() {
@@ -231,13 +255,14 @@ if (hero) {
   document.addEventListener('visibilitychange', () => {
     schedule();
   });
+  window.addEventListener('resize', () => { scrolled = true; schedule(); });
   window.addEventListener('scroll', () => { scrolled = true; schedule(); }, { passive: true });
 
   watchHero.observe(hero);
   peaks.forEach((peak) => arrivals.observe(peak));
   document.querySelectorAll('.editorial-heading, .about-portrait, [data-landscape]').forEach((element) => arrivals.observe(element));
   new ResizeObserver(resizeWeather).observe(hero);
-  briefing.hidden = false;
+  new ResizeObserver(() => { scrolled = true; schedule(); }).observe(main);
   syncPreference();
 
   // Re-align direct links after the summit layout initializes.
