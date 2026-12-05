@@ -2,7 +2,6 @@ export function setupNameReveal(hero) {
   const title = hero.querySelector('.hero-title');
   const heading = hero.querySelector('#name');
   const car = hero.querySelector('.intro-car');
-  const replay = hero.querySelector('[data-intro-replay]');
   const rows = [...heading.querySelectorAll('.name-line')];
   const name = rows.map(row => row.textContent.trim()).join(' ');
   const glyphs = [];
@@ -60,13 +59,8 @@ export function setupNameReveal(hero) {
 
   function setEnabled(allowMotion) {
     enabled = allowMotion;
-    replay.hidden = !allowMotion;
     if (!allowMotion) stop();
   }
 
-  replay.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    play();
-  });
   return { play, setEnabled };
 }

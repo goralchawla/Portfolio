@@ -1,5 +1,5 @@
-import { setupNameReveal } from './intro.js';
-import { setupTrailGuide } from './guide.js';
+import { setupNameReveal } from './intro.js?v=journey';
+import { setupTrailGuide } from './guide.js?v=journey';
 
 const hero = document.querySelector('.hero');
 
@@ -14,17 +14,6 @@ if (hero) {
   const peaks = [...document.querySelectorAll('[data-peak]')];
   const summits = document.querySelector('[data-summits]');
   const nav = [...header.querySelectorAll('.site-nav a')];
-  const map = document.querySelector('.expedition-map');
-  const route = document.querySelector('[data-map-path]');
-  const routeCar = document.querySelector('[data-map-car]');
-  const driveStage = document.querySelector('[data-drive-stage]');
-  const drivePin = document.querySelector('[data-drive-pin]');
-  const driveMeter = document.querySelector('[data-drive-meter]');
-  const drivePreview = document.querySelector('[data-drive-preview]');
-  const driveCaption = document.querySelector('[data-drive-caption]');
-  const driveLocation = document.querySelector('[data-drive-location]');
-  const briefingTitle = document.querySelector('[data-drive-title]');
-  const briefingDetail = document.querySelector('[data-drive-detail]');
   const landscapes = [about, contact];
   const rail = document.querySelector('.journey-rail');
   const routeStops = [...rail.querySelectorAll('a[href^="#"]')].flatMap(link => {
@@ -32,22 +21,14 @@ if (hero) {
     const title = link.dataset.stopTitle || link.textContent.trim();
     return node ? [{ node, link, title, description: link.dataset.stopDescription || '' }] : [];
   });
+  const briefing = rail.querySelector('[data-journey-brief]');
   const routeSegments = Math.max(1, routeStops.length - 1);
   const emberPeak = document.querySelector('#processlens');
-  const rideDuration = 11_000;
-  const destinationLinks = [...map.querySelectorAll('.map-destinations a')];
-  const slider = document.querySelector('[data-route-slider]');
-  const ride = document.querySelector('[data-ride]');
-  const rideLabel = document.querySelector('[data-ride-label]');
-  const pauseButton = document.querySelector('[data-motion-switch]');
-  const pauseLabel = document.querySelector('[data-motion-label]');
   const canvas = document.querySelector('[data-weather]');
   const ctx = canvas.getContext('2d');
   const preferences = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (n, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 
-  const routeLength = route.getTotalLength();
-  const routePoints = Array.from({ length: 121 }, (_, i) => route.getPointAtLength(i / 120 * routeLength));
   const snow = Array.from({ length: 36 }, (_, i) => ({
     x: Math.random(),
     y: Math.random(),
@@ -59,63 +40,14 @@ if (hero) {
   let sceneWidth = 0;
   let sceneHeight = 0;
   let frame = null;
-  let paused = false;
   let visible = true;
-  let driveVisible = false;
   let pointerX = 0;
   let pointerY = 0;
   let cameraX = 0;
   let cameraY = 0;
-  let routeValue = 0;
-  let tour = null;
   let scrolled = false;
   let snowClock = 0;
   let lastTick = 0;
-  let drive = null;
-  let briefingId = -1;
-  let previousMeter = -1;
-
-  function renderRoute(value) {
-    routeValue = clamp(value);
-    const segment = routeValue * 120;
-    const index = Math.floor(segment);
-    const point = routePoints[index];
-    const next = routePoints[Math.min(index + 1, 120)];
-    const fraction = segment - index;
-    const x = point.x + (next.x - point.x) * fraction;
-    const y = point.y + (next.y - point.y) * fraction;
-    const ahead = routePoints[Math.min(index + 3, 120)];
-    const behind = routePoints[Math.max(index - 2, 0)];
-    const angle = clamp(Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180 / Math.PI, -25, 25);
-
-    routeCar.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${angle.toFixed(1)})`);
-    map.style.setProperty('--route-left', 1 - routeValue);
-    const percent = Math.round(routeValue * 100);
-    slider.value = percent;
-    if (percent !== previousMeter) {
-      driveMeter.textContent = `${percent}%`;
-      previousMeter = percent;
-    }
-    if (drive && driveVisible) drive(routeValue, routeValue === 0 || routeValue === 1);
-
-    const id = Math.min(routeStops.length - 1, Math.floor(routeValue * routeSegments + .001));
-    if (id !== briefingId) {
-      briefingId = id;
-      const { node, title, description } = routeStops[id];
-      for (const link of destinationLinks) {
-        if (link.hash === `#${node.id}`) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-      driveLocation.textContent = title;
-      briefingTitle.textContent = title;
-      briefingDetail.textContent = description;
-    }
-
-    if (!paused && !preferences.matches) {
-      driveStage.style.setProperty('--glacier-frame', clamp(1 - Math.abs(routeValue - .40) / .065) * .30);
-      driveStage.style.setProperty('--ember-frame', clamp(1 - Math.abs(routeValue - .60) / .065) * .30);
-    }
-  }
 
   function drawWeather() {
     if (!ctx || !sceneWidth || !sceneHeight) return;
@@ -140,7 +72,7 @@ if (hero) {
       canvas.width = Math.round(sceneWidth * ratio);
       canvas.height = Math.round(sceneHeight * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      if (!paused && !preferences.matches) drawWeather();
+      if (!preferences.matches) drawWeather();
     }
     schedule();
   }
@@ -156,17 +88,22 @@ if (hero) {
     const positions = routeStops.map(({ node }) => node.getBoundingClientRect().top);
     const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 20;
     const currentIndex = atEnd ? positions.length - 1 : Math.max(0, positions.findLastIndex(top => top <= railLine));
-    guide.setLocation(routeStops[currentIndex].node.id);
+    const stop = routeStops[currentIndex];
+    guide.setLocation(bounds.bottom > railLine ? 'top' : stop.node.id);
+    if (briefing.textContent !== stop.description) briefing.textContent = stop.description;
     const next = positions[currentIndex + 1];
     const segmentProgress = next === undefined ? 0 : clamp((railLine - positions[currentIndex]) / Math.max(1, next - positions[currentIndex]));
-    const scrollProgress = clamp((currentIndex + segmentProgress) / routeSegments);
+    // Ease between stops and hold briefly around each stop while the content scrolls.
+    const travel = clamp((segmentProgress - .13) / .74);
+    const eased = travel * travel * (3 - 2 * travel);
+    const scrollProgress = (currentIndex + (preferences.matches ? 0 : eased)) / routeSegments;
     rail.style.setProperty('--journey-progress', `${scrollProgress * 100}%`);
     routeStops.forEach(({ link }, i) => {
       if (i === currentIndex) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
 
-    if (!paused && !preferences.matches) {
+    if (!preferences.matches) {
       for (const chapter of landscapes) {
         const { top, bottom, height } = chapter.getBoundingClientRect();
         if (top >= innerHeight || bottom <= 0) continue;
@@ -181,13 +118,13 @@ if (hero) {
       else link.removeAttribute('aria-current');
     }
 
-    if (!paused && !preferences.matches) {
+    if (!preferences.matches) {
       updateSummitShot();
     }
 
     for (const peak of peaks) {
       const box = peak.getBoundingClientRect();
-      if (paused || preferences.matches || box.bottom < 0 || box.top > window.innerHeight) continue;
+      if (preferences.matches || box.bottom < 0 || box.top > window.innerHeight) continue;
       const position = clamp((window.innerHeight - box.top) / (window.innerHeight + box.height));
       peak.style.setProperty('--peak-offset', `${(position - .5) * 96}px`);
       peak.style.setProperty('--peak-scale', (1.035 + .105 * position).toFixed(3));
@@ -200,9 +137,6 @@ if (hero) {
       // At most a small cropped edge is carried into the shot, so the project artwork stays usable.
       peak.style.setProperty('--poster-clip', `${(1 - reveal) * 21}%`);
     }
-    const runway = map.offsetHeight - drivePin.offsetHeight;
-    if (runway < 2) return scrollProgress;
-    return clamp((bar - map.getBoundingClientRect().top) / runway);
   }
 
   function updateSummitShot() {
@@ -228,29 +162,19 @@ if (hero) {
     frame = null;
     const bounds = hero.getBoundingClientRect();
     if (scrolled) {
-      const progress = updateSections(bounds);
-      if (!tour && !paused && !preferences.matches) renderRoute(progress);
+      updateSections(bounds);
       scrolled = false;
     }
 
-    if ((visible || (driveVisible && tour)) && !paused && !preferences.matches) {
+    if (visible && !preferences.matches) {
       const exit = clamp(-bounds.top, 0, bounds.height);
-      if (visible) {
-        cameraX += (pointerX - cameraX) * .08;
-        cameraY += (pointerY - cameraY) * .08;
-        hero.style.setProperty('--camera-x', `${cameraX.toFixed(2)}px`);
-        hero.style.setProperty('--camera-y', `${(cameraY + exit * .14).toFixed(2)}px`);
-        hero.style.setProperty('--exit-zoom', (1 + .22 * exit / bounds.height).toFixed(3));
-      }
+      cameraX += (pointerX - cameraX) * .08;
+      cameraY += (pointerY - cameraY) * .08;
+      hero.style.setProperty('--camera-x', `${cameraX.toFixed(2)}px`);
+      hero.style.setProperty('--camera-y', `${(cameraY + exit * .14).toFixed(2)}px`);
+      hero.style.setProperty('--exit-zoom', (1 + .22 * exit / bounds.height).toFixed(3));
 
-      if (tour && now >= tour.start) {
-        const progress = clamp((now - tour.start) / rideDuration);
-        const eased = progress * progress * (3 - 2 * progress);
-        renderRoute(tour.from + (1 - tour.from) * eased);
-        if (progress === 1) stopTour();
-      }
-
-      if (visible && (!lastTick || now - lastTick > 31)) {
+      if (!lastTick || now - lastTick > 31) {
         if (lastTick) snowClock += Math.min(.07, (now - lastTick) / 1000);
         drawWeather();
         lastTick = now;
@@ -265,56 +189,20 @@ if (hero) {
     if (frame === null && !document.hidden) frame = requestAnimationFrame(step);
   }
 
-  function stopTour() {
-    tour = null;
-    rideLabel.textContent = 'Ride the route';
-    ride.querySelector('[aria-hidden]').textContent = '▶';
-  }
-
-  function playRoute() {
-    if (preferences.matches) {
-      renderRoute(1);
-      return;
-    }
-    if (paused) toggleMotion();
-    map.scrollIntoView({ block: 'start', behavior: 'instant' });
-    if (routeValue > .99) renderRoute(0);
-    tour = { start: performance.now(), from: routeValue };
-    rideLabel.textContent = 'Stop ride';
-    ride.querySelector('[aria-hidden]').textContent = '■';
-    schedule();
-  }
-
   function syncPreference() {
     const reduced = preferences.matches;
     root.classList.toggle('motion-enabled', !reduced);
-    root.classList.toggle('motion-running', !reduced && !paused);
-    root.classList.toggle('motion-paused', !reduced && paused);
-    pauseButton.hidden = reduced;
-    nameReveal.setEnabled(!reduced && !paused);
-    ride.hidden = reduced;
-    driveMeter.hidden = reduced;
-    pauseLabel.textContent = paused ? 'Resume motion' : 'Pause motion';
+    root.classList.toggle('motion-running', !reduced);
+    nameReveal.setEnabled(!reduced);
 
     if (reduced) {
-      stopTour();
       hero.removeAttribute('style');
-      driveStage.removeAttribute('style');
       peaks.forEach((peak) => peak.removeAttribute('style'));
       summits.removeAttribute('style');
       if (ctx) ctx.clearRect(0, 0, sceneWidth, sceneHeight);
-      renderRoute(1);
     }
     scrolled = true;
     schedule();
-  }
-
-  function toggleMotion() {
-    paused = !paused;
-    if (paused) {
-      stopTour();
-    }
-    syncPreference();
   }
 
   const watchHero = new IntersectionObserver(([entry]) => {
@@ -323,39 +211,15 @@ if (hero) {
     schedule();
   });
 
-  const watchDrive = new IntersectionObserver(([entry]) => {
-    driveVisible = entry.isIntersecting;
-    if (!driveVisible) stopTour();
-    else if (drive) drive(routeValue, true);
-    schedule();
-  });
-
   const arrivals = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       entry.target.toggleAttribute('data-in-view', entry.isIntersecting);
-      if (entry.intersectionRatio >= .17 && !paused && !preferences.matches) {
+      if (entry.intersectionRatio >= .17 && !preferences.matches) {
         entry.target.setAttribute('data-arrived', '');
       }
     }
   }, { threshold: [0, .17] });
 
-  ride.hidden = false;
-  document.querySelector('[data-scrub-wrap]').hidden = false;
-
-  ride.addEventListener('click', () => {
-    if (tour) stopTour();
-    else {
-      renderRoute(0);
-      playRoute();
-    }
-  });
-  function seek(value) {
-    stopTour();
-    renderRoute(value);
-    if (drive) drive(routeValue, true);
-  }
-  slider.addEventListener('input', () => seek(Number(slider.value) / 100));
-  pauseButton.addEventListener('click', toggleMotion);
   preferences.addEventListener('change', syncPreference);
 
   hero.addEventListener('pointermove', (event) => {
@@ -365,21 +229,18 @@ if (hero) {
   });
   hero.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; });
   document.addEventListener('visibilitychange', () => {
-    if (tour && document.hidden) stopTour();
     schedule();
   });
   window.addEventListener('scroll', () => { scrolled = true; schedule(); }, { passive: true });
-  window.addEventListener('wheel', stopTour, { passive: true });
-  window.addEventListener('touchmove', stopTour, { passive: true });
 
   watchHero.observe(hero);
-  watchDrive.observe(driveStage);
   peaks.forEach((peak) => arrivals.observe(peak));
   document.querySelectorAll('.editorial-heading, .about-portrait, [data-landscape]').forEach((element) => arrivals.observe(element));
   new ResizeObserver(resizeWeather).observe(hero);
+  briefing.hidden = false;
   syncPreference();
 
-  // The pinned drive adds height after first paint. Re-align direct section links once it is in place.
+  // Re-align direct links after the summit layout initializes.
   const initialHash = location.hash;
   const initialTarget = document.getElementById(initialHash.slice(1));
   if (initialTarget) {
@@ -388,24 +249,5 @@ if (hero) {
     });
   }
 
-  const preloadDrive = new IntersectionObserver(([entry], observer) => {
-    if (!entry.isIntersecting) return;
-    observer.disconnect();
-    const gpu = document.createElement('canvas').getContext('webgl2');
-    if (!gpu) return;
-    gpu.getExtension('WEBGL_lose_context')?.loseContext();
-    import('./drive.js').then(({ mountDrive }) => {
-      drive = mountDrive(drivePreview, seek);
-      driveStage.setAttribute('data-ready', '');
-      driveCaption.hidden = false;
-      if (driveVisible) drive(routeValue, true);
-    }).catch(() => {
-      // Keep the SVG route and all controls available if WebGL initialization fails.
-    });
-  }, { rootMargin: '240px 0px' });
-  preloadDrive.observe(driveStage);
-  if (!preferences.matches && scrollY < 30) {
-    renderRoute(0);
-    nameReveal.play();
-  }
+  if (!preferences.matches && scrollY < 30) nameReveal.play();
 }

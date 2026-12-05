@@ -66,81 +66,49 @@
           <p class="hero-lead">I build web tools for campus communities and contribute to a process analytics workspace.</p>
           <div class="hero-actions">
             <a class="button" href="#work">View projects <span aria-hidden="true">↘</span></a>
-            <a class="hero-work" href="#route">Drive the expedition</a>
+            <a class="hero-work" href="#about">Start at base camp</a>
           </div>
         </div>
-      </div>
-      <div class="hero-controls">
-        <button class="motion-switch" type="button" data-intro-replay hidden>
-          <span class="replay-symbol" aria-hidden="true">↻</span>
-          <span>Replay intro</span>
-        </button>
-        <button class="motion-switch" type="button" data-motion-switch hidden>
-          <span class="motion-symbol" aria-hidden="true"></span>
-          <span data-motion-label>Pause motion</span>
-        </button>
       </div>
     </section>
-    <section class="expedition-map" id="route" aria-labelledby="map-title">
-      <div class="wrap drive-pin" data-drive-pin>
-        <div class="map-header">
-          <h2 id="map-title">Drive the expedition</h2>
-          <button type="button" data-ride hidden><span aria-hidden="true">▶</span> <span data-ride-label>Ride the route</span></button>
-        </div>
-        <div class="drive-layout">
-          <div class="drive-stage" data-drive-stage>
-            <div class="drive-preview" data-drive-preview aria-hidden="true"></div>
-            <div class="drive-stills" aria-hidden="true">
-              <img class="drive-glacier" src="./assets/img/peak-glacier.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
-              <img class="drive-ember" src="./assets/img/peak-ember.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
+    <section class="chapter-about" id="about" data-landscape aria-labelledby="about-title">
+      <div class="chapter-scene" aria-hidden="true">
+        <img src="./assets/img/journal-valley.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="landscape-particles" aria-hidden="true">
+        <span style="--x: 8%; --y: 54%; --delay: -2s"></span>
+        <span style="--x: 17%; --y: 78%; --delay: -7s"></span>
+        <span style="--x: 28%; --y: 23%; --delay: -4s"></span>
+        <span style="--x: 45%; --y: 66%; --delay: -1s"></span>
+        <span style="--x: 54%; --y: 17%; --delay: -6s"></span>
+        <span style="--x: 68%; --y: 84%; --delay: -5s"></span>
+        <span style="--x: 81%; --y: 31%; --delay: -9s"></span>
+        <span style="--x: 91%; --y: 62%; --delay: -3s"></span>
+      </div>
+      <div class="wrap section section-about">
+        <div class="about-layout">
+          <div class="about-profile">
+            <div class="about-story">
+              <h2 id="about-title" class="editorial-heading"><span>Field journal</span></h2>
+              <p class="about-bio">I’m Goral Chawla. I build web projects and contribute to collaborative software.</p>
+              <p>My work here ranges from a campus Q&amp;A portal to the frontend of a process analytics workspace. In ProcessLens, I worked across UI design and live data integration.</p>
             </div>
-            <svg class="map-chart" viewBox="0 0 380 170" aria-hidden="true" focusable="false">
-              <defs>
-                <pattern id="map-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M24 0H0V24" fill="none" stroke="#d3e3ec" stroke-opacity=".12"/>
-                </pattern>
-              </defs>
-              <rect width="380" height="170" fill="url(#map-grid)"/>
-              <g class="map-contours">
-                <path d="M-24 133C16 77 26 93 64 57S131 8 169-16"/>
-                <path d="M-15 150C42 87 41 104 83 65S146 19 192-14"/>
-                <path d="M-8 165C51 117 67 116 109 76S171 20 205-5"/>
-                <path d="M11 183C60 142 115 124 158 73S194 22 232-12"/>
-                <path d="M59 187C117 152 161 144 203 97S237 30 280-8"/>
-                <path d="M111 185C158 160 208 148 231 100S266 34 315-4"/>
-                <path d="M154 185C217 160 257 137 271 96S307 39 350-4"/>
-                <path d="M210 180C257 156 294 143 309 111S355 57 390 42"/>
-                <path d="M262 184C306 153 333 155 352 116S375 88 394 77"/>
-              </g>
-              <path class="map-road" data-map-path pathLength="1"
-                d="M30 139C66 149 97 104 120 122S156 130 183 87S215 84 229 96S270 80 285 55S325 65 347 31"/>
-              <path class="map-progress" pathLength="1"
-                d="M30 139C66 149 97 104 120 122S156 130 183 87S215 84 229 96S270 80 285 55S325 65 347 31"/>
-              <circle class="map-dot" cx="30" cy="139" r="3"/>
-              <circle class="map-pin" cx="183" cy="87" r="6"/>
-              <circle class="map-pin" cx="347" cy="31" r="6"/>
-              <g data-map-car transform="translate(347 31)">
-                <use href="#expedition-car" x="-17" y="-16" width="34" height="15.3"/>
-              </g>
-            </svg>
-            <p class="drive-caption" data-drive-caption hidden><span data-drive-location>Base camp</span><span>Scroll or drag to drive</span></p>
+            <div class="skills-block">
+              <h3 class="skills-heading">Tools &amp; languages</h3>
+              <ul class="skills-list" aria-label="Core technologies">
+                <li>Python</li>
+                <li>Java</li>
+                <li>JavaScript</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>C++</li>
+                <li>SQL</li>
+              </ul>
+            </div>
           </div>
-          <div class="drive-notes">
-            <div class="drive-brief-heading">
-              <p class="drive-kicker"><span class="scout-face" aria-hidden="true"></span> Trail guide <span data-drive-meter hidden>0%</span></p>
-              <button class="guide-trigger guide-trigger-radio" type="button" data-guide-open
-                aria-haspopup="dialog" aria-controls="trail-guide" hidden>Passport</button>
-            </div>
-            <h3 data-drive-title>Base camp</h3>
-            <p data-drive-detail>Ride with me to Glacier Peak, then on to Ember Peak.</p>
-            <label class="map-scrub" data-scrub-wrap hidden>
-              <span class="sr-only">Route progress</span>
-              <input type="range" min="0" max="100" value="0" data-route-slider>
-            </label>
-            <nav class="map-destinations" aria-label="Project destinations">
-              <a href="#pseudo-connect"><span>01</span> Pseudo Connect</a>
-              <a href="#processlens"><span>02</span> ProcessLens</a>
-            </nav>
+          <div class="about-portrait">
+            <img src="./assets/img/explorer-avatar.webp" width="302" height="680"
+              loading="lazy" decoding="async" alt="Illustrated explorer with a backpack and folded trail map">
           </div>
         </div>
       </div>
@@ -202,48 +170,6 @@
         </div>
       </div>
     </section>
-    <section class="chapter-about" id="about" data-landscape aria-labelledby="about-title">
-      <div class="chapter-scene" aria-hidden="true">
-        <img src="./assets/img/journal-valley.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-      </div>
-      <div class="landscape-particles" aria-hidden="true">
-        <span style="--x: 8%; --y: 54%; --delay: -2s"></span>
-        <span style="--x: 17%; --y: 78%; --delay: -7s"></span>
-        <span style="--x: 28%; --y: 23%; --delay: -4s"></span>
-        <span style="--x: 45%; --y: 66%; --delay: -1s"></span>
-        <span style="--x: 54%; --y: 17%; --delay: -6s"></span>
-        <span style="--x: 68%; --y: 84%; --delay: -5s"></span>
-        <span style="--x: 81%; --y: 31%; --delay: -9s"></span>
-        <span style="--x: 91%; --y: 62%; --delay: -3s"></span>
-      </div>
-      <div class="wrap section section-about">
-        <div class="about-layout">
-          <div class="about-profile">
-            <div class="about-story">
-              <h2 id="about-title" class="editorial-heading"><span>Field journal</span></h2>
-              <p class="about-bio">I’m Goral Chawla. I build web projects and contribute to collaborative software.</p>
-              <p>My work here ranges from a campus Q&amp;A portal to the frontend of a process analytics workspace. In ProcessLens, I worked across UI design and live data integration.</p>
-            </div>
-            <div class="skills-block">
-              <h3 class="skills-heading">Tools &amp; languages</h3>
-              <ul class="skills-list" aria-label="Core technologies">
-                <li>Python</li>
-                <li>Java</li>
-                <li>JavaScript</li>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>C++</li>
-                <li>SQL</li>
-              </ul>
-            </div>
-          </div>
-          <div class="about-portrait">
-            <img src="./assets/img/explorer-avatar.webp" width="302" height="680"
-              loading="lazy" decoding="async" alt="Illustrated explorer with a backpack and folded trail map">
-          </div>
-        </div>
-      </div>
-    </section>
     <section class="chapter-contact" id="contact" aria-labelledby="contact-title" data-landscape>
       <div class="chapter-scene overlook-scene" aria-hidden="true">
         <img
@@ -280,18 +206,15 @@
     </section>
   </main>
   <nav class="journey-rail" aria-label="Expedition checkpoints">
-    <a href="#top" data-stop-title="Base camp"
-      data-stop-description="Ride with me to Glacier Peak, then on to Ember Peak.">Start</a>
-    <a href="#route" data-stop-title="The climb"
-      data-stop-description="The blue beacon marks Glacier Peak, the first project stop.">Route</a>
-    <a href="#pseudo-connect" data-stop-title="Glacier Peak"
-      data-stop-description="Pseudo Connect lets students ask course questions under an alias.">Glacier</a>
-    <a href="#processlens" data-stop-title="Ember Peak"
-      data-stop-description="Four merged PRs on workspace UI, analytics, procurement, and live data.">Ember</a>
-    <a href="#about" data-stop-title="The ridge"
-      data-stop-description="Visit About for my bio and the languages I use.">About</a>
-    <a href="#contact" data-stop-title="The overlook"
-      data-stop-description="Find my LinkedIn, GitHub, and LeetCode in Contact.">Contact</a>
+    <p class="journey-brief" data-journey-brief aria-hidden="true" hidden>Base camp · Meet Goral</p>
+    <div class="journey-road" aria-hidden="true">
+      <svg class="journey-car" viewBox="0 0 80 36"><use href="#expedition-car"/></svg>
+    </div>
+    <div class="journey-stops">
+      <a href="#about" data-stop-description="Base camp · Meet Goral">About</a>
+      <a href="#work" data-stop-description="The summits · Explore two projects">Selected work</a>
+      <a href="#contact" data-stop-description="The overlook · Get in touch">Contact</a>
+    </div>
   </nav>
   <dialog class="trail-guide" id="trail-guide" aria-labelledby="trail-guide-title">
     <div class="guide-panel">
@@ -309,9 +232,9 @@
         <div class="guide-content">
           <div class="guide-dispatch" aria-live="polite">
             <p class="guide-location" data-guide-location>Base camp</p>
-            <p data-guide-message>Ready to hit the road? The drive leads to two mountain stops, each with a project to explore.</p>
+            <p data-guide-message>Ready to hit the road? Follow the road from base camp to the project summits and the overlook.</p>
           </div>
-          <a class="guide-next" href="#route" data-guide-next>Start the drive <span aria-hidden="true">↘</span></a>
+          <a class="guide-next" href="#about" data-guide-next>Visit base camp <span aria-hidden="true">↘</span></a>
           <div class="guide-passport">
             <div class="guide-passport-title">
               <h3>Trail passport</h3>

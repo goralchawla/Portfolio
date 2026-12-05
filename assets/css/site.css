@@ -1523,3 +1523,40 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .trek-layout { padding-top: 22svh; gap: 2.25rem; }
   .trek-notes { padding-inline: 1rem; }
 }
+
+/* The car travels with the homepage, with room below it for the stop links. */
+.home .journey-rail {
+  display: grid;
+  gap: .12rem;
+  padding: .4rem .65rem;
+  width: min(34rem, calc(100% - 1rem));
+}
+.home .journey-rail::before,
+.home .journey-rail a::before { content: none; }
+.journey-brief {
+  max-width: none;
+  text-align: center;
+  color: var(--gold);
+  font-size: .74rem;
+  font-weight: 700;
+}
+.journey-road {
+  position: relative;
+  height: .9rem;
+  margin-inline: calc(100% / 6);
+  background: linear-gradient(90deg, var(--gold) var(--journey-progress, 0%), #8ca2b080 0) center / 100% 2px no-repeat;
+}
+.journey-car {
+  position: absolute;
+  left: var(--journey-progress, 0%);
+  bottom: 50%;
+  width: 2.1rem;
+  height: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 1px 4px #edaa6655);
+}
+.journey-stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home .journey-rail a { align-content: center; min-height: 2.15rem; padding: 0 .15rem; text-align: center; }
+.home .journey-rail a[aria-current] { background: #ffc78316; border-radius: .65rem; }
+.home .site-footer { padding-bottom: 6rem; }
+html:has(.home) { scroll-padding-bottom: 6.25rem; }
