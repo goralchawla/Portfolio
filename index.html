@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Goral Chawla’s portfolio, featuring Pseudo Connect and contributions to ProcessLens.">
   <title>Goral Chawla | Portfolio</title>
-  <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/site.css?v=trail-refined">
   <script src="./assets/js/motion.js" type="module"></script>
 </head>
 <body class="home">
@@ -211,10 +211,34 @@
       </div>
     </section>
     <div class="page-trail" aria-hidden="true" hidden>
-      <svg class="page-trail-road" width="64"><path/></svg>
-      <svg class="page-trail-car" viewBox="0 0 80 36"><use href="#expedition-car"/></svg>
+      <svg class="page-trail-road" width="64">
+        <defs><path id="page-road-path"/></defs>
+        <use class="trail-shoulder" href="#page-road-path"/>
+        <use class="trail-surface" href="#page-road-path"/>
+        <use class="trail-centerline" href="#page-road-path"/>
+        <g class="trail-pins"></g>
+      </svg>
+      <svg class="page-trail-car" viewBox="0 0 54 28">
+        <ellipse cx="28" cy="15" rx="23" ry="11" fill="#06121a" opacity=".6"/>
+        <path d="M10 5h7v4h-7zm24 0h7v4h-7zM10 19h7v4h-7zm24 0h7v4h-7z" fill="#0b151d"/>
+        <path d="M7 9q2-2 6-2h29q5 0 6 4v6q-1 4-6 4H13q-4 0-6-2z" fill="#a56639" stroke="#36291e" stroke-width="1.2"/>
+        <path d="M8 10q2-2 5-2h29q4 0 5 3v5q-1 3-5 3H13q-3 0-5-2z" fill="#e1a467"/>
+        <path d="M15 9h21l4 5-4 5H15l2-5z" fill="#233b48"/>
+        <path d="M20 9.8h13v8.4H20z" fill="#f9d29e" stroke="#a97043" stroke-width=".65"/>
+        <path d="M43 10h4v2h-4zm0 6h4v2h-4z" fill="#fff4cf"/>
+        <path d="M8 10h3v2H8zm0 6h3v2H8z" fill="#e87153"/>
+      </svg>
     </div>
   </main>
+
+  <nav class="journey-rail" aria-label="Expedition checkpoints">
+    <a href="#top">Start</a>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#pseudo-connect">Glacier</a>
+    <a href="#processlens">Ember</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
   <dialog class="trail-guide" id="trail-guide" aria-labelledby="trail-guide-title">
     <div class="guide-panel">

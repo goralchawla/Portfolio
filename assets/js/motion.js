@@ -17,13 +17,19 @@ if (hero) {
   const landscapes = [about, contact];
   const main = document.querySelector('#main');
   const trail = main.querySelector('.page-trail');
-  const road = trail.querySelector('.page-trail-road path');
+  const road = trail.querySelector('#page-road-path');
+  const pins = trail.querySelector('.trail-pins');
   const car = trail.querySelector('.page-trail-car');
   const stops = [...main.querySelectorAll('[data-trail-arrival]')].map(label => ({
     label,
     node: label.closest('section'),
     reached: label.querySelector('.trail-reached'),
   }));
+  const rail = document.querySelector('.journey-rail');
+  const checkpoints = [...rail.querySelectorAll('a')].map(link => ({
+    link, target: document.getElementById(link.hash.slice(1)),
+  }));
+  const narrowTrail = matchMedia('(max-width: 43rem)');
   let trailGeometry = '';
   const emberPeak = document.querySelector('#processlens');
   const canvas = document.querySelector('[data-weather]');
@@ -135,31 +141,51 @@ if (hero) {
     });
 
     const waypoints = [Math.max(0, heroBounds.height - 125), ...positions];
-    const center = matchMedia('(max-width: 43rem)').matches ? 13 : 28;
-    const sway = center < 20 ? 3 : 9;
-    const points = waypoints.map((y, index) => ({ x: center + (index % 2 ? sway : -sway), y }));
-    const geometry = points.map(({x, y}) => `${x},${y}`).join(' ');
+    const center = narrowTrail.matches ? 15 : 32;
+    const turnWidth = narrowTrail.matches ? 3.5 : 14;
+    const bends = (height) => Math.max(1, Math.round(height / 390));
+    const xAt = (leg, t) => center - Math.cos(t * Math.PI * (2 * bends(waypoints[leg + 1] - waypoints[leg]) - 1)) * turnWidth * (leg % 2 ? -1 : 1);
+    const geometry = [center, ...waypoints].join(',');
     if (geometry !== trailGeometry) {
       trailGeometry = geometry;
-      const [start, ...rest] = points;
-      road.setAttribute('d', `M ${start.x} ${start.y}` + rest.map((point, i) => {
-        const previous = points[i];
-        const middle = (previous.y + point.y) / 2;
-        return ` C ${previous.x} ${middle}, ${point.x} ${middle}, ${point.x} ${point.y}`;
-      }).join(''));
+      const segments = waypoints.slice(1).flatMap((end, leg) => {
+        const start = waypoints[leg];
+        const samples = bends(end - start) * 24;
+        return Array.from({ length: samples }, (_, index) => {
+          const t = (index + 1) / samples;
+          return `L ${xAt(leg, t).toFixed(2)} ${(start + (end - start) * t).toFixed(2)}`;
+        });
+      });
+      road.setAttribute('d', `M ${xAt(0, 0)} ${waypoints[0]} ${segments.join(' ')}`);
+      pins.replaceChildren(...positions.map((y, i) => {
+        const pin = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        pin.setAttribute('cx', xAt(i, 1));
+        pin.setAttribute('cy', y);
+        pin.setAttribute('r', 3.2);
+        return pin;
+      }));
     }
+    [...pins.children].forEach((pin, i) => pin.toggleAttribute('data-current', i === current));
 
-    const leg = Math.min(current + 1, points.length - 2);
-    const from = points[leg];
-    const to = points[leg + 1];
-    const fraction = clamp((arrivalLine - pageTop - from.y) / Math.max(1, to.y - from.y));
-    const travel = preferences.matches ? 0 : clamp((fraction - .10) / .80);
-    const blend = travel * travel * (3 - 2 * travel);
-    const position = atEnd || current === stops.length - 1 ? points.at(-1) : {
-      x: from.x + (to.x - from.x) * blend,
-      y: from.y + (to.y - from.y) * travel,
-    };
-    car.style.transform = `translate(${position.x}px, ${position.y}px) translate(-50%, -50%) rotate(90deg)`;
+    const leg = Math.min(current + 1, waypoints.length - 2);
+    const from = waypoints[leg];
+    const to = waypoints[leg + 1];
+    const fraction = clamp((arrivalLine - pageTop - from) / Math.max(1, to - from));
+    const travel = current === stops.length - 1 ? 1 : preferences.matches ? 0 : clamp((fraction - .08) / .84);
+    const angle = Math.atan2((to - from) * .002, xAt(leg, travel + .001) - xAt(leg, travel - .001));
+    car.style.transform = `translate(${xAt(leg, travel)}px, ${from + (to - from) * travel}px) translate(-50%, -50%) rotate(${angle}rad)`;
+    car.toggleAttribute('data-parked', travel === 0 || travel === 1);
+
+    const checkpointTops = checkpoints.map(({ target }) => target.getBoundingClientRect().top);
+    const index = atEnd ? checkpoints.length - 1 : Math.max(0, checkpointTops.findLastIndex(top => top <= arrivalLine));
+    const next = checkpointTops[index + 1];
+    const legProgress = next === undefined ? 0 : clamp((arrivalLine - checkpointTops[index]) / Math.max(1, next - checkpointTops[index]));
+    rail.style.setProperty('--journey-progress', `${100 * (index + legProgress) / (checkpoints.length - 1)}%`);
+    checkpoints.forEach(({ link }, i) => {
+      if (index === i) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    root.classList.toggle('show-journey', heroBounds.bottom <= innerHeight * .75);
     trail.hidden = false;
   }
 

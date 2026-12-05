@@ -1582,3 +1582,19 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   }
   .page-trail-car { width: 1.85rem; }
 }
+
+/* Layered road paint and a top-down vehicle share the same page coordinates. */
+.page-trail-road use { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trail-shoulder { stroke: #e2ac718c; stroke-width: 16; }
+.trail-surface { stroke: #192d3bef; stroke-width: 13; }
+.trail-centerline { stroke: #f3c680a6; stroke-width: 1.3; stroke-dasharray: 4 7; }
+.trail-pins circle { fill: #172a38; stroke: #ffc783; stroke-width: 1.5; }
+.trail-pins circle[data-current] { fill: #ffe0a3; }
+.page-trail-car { width: 2.9rem; filter: drop-shadow(0 1px 3px #090d12) drop-shadow(0 0 5px #f7bc6e66); }
+.page-trail-car[data-parked] { filter: drop-shadow(0 0 7px #ffd681bf); }
+html:has(.home) { scroll-padding-bottom: 4.75rem; }
+@media (max-width: 43rem) {
+  .trail-shoulder { stroke-width: 12; }
+  .trail-surface { stroke-width: 9; }
+  .page-trail-car { width: 2.15rem; }
+}
