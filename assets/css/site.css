@@ -1381,3 +1381,50 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   }
   .motion-running .about-profile .skills-list li:hover { transform: translateY(-.15rem); }
 }
+
+/* Individual expeditions use the same mountain plates as their homepage peaks. */
+.trek {
+  --trail: #a9dced;
+  --camp: #12232f;
+  --muted: #cad5dc;
+  --line: #8babb344;
+  background: var(--camp);
+  color: var(--cream);
+}
+.trek-ember { --trail: #ffc68d; --camp: #292124; --line: #d4a08345; }
+.trek .case-study, .trek .case-study-article { margin: 0; padding: 0; border: 0; max-width: none; }
+.trek .case-masthead {
+  min-height: 69svh;
+  gap: .65rem;
+  padding: 2rem max(var(--gutter), calc((100% - 72rem)/2)) clamp(2.8rem, 7vh, 5rem);
+}
+.trek .case-masthead::after { background: linear-gradient(0deg,var(--camp),transparent 85%), linear-gradient(90deg,#09131dd9,transparent 78%); }
+.trek .case-masthead h1 { font: 800 clamp(2.4rem,8vw,7rem)/.96 var(--headline); letter-spacing: -.065em; }
+.trek .case-masthead .back-link { justify-self: start; color: #fff; }
+.trek .case-masthead .eyebrow, .trek-stage { color: var(--trail); font: italic 1.25rem var(--display); }
+.trek .case-study-lead { max-width: 54ch; margin-top: .4rem; }
+.trek-layout { width: min(72rem,calc(100% - 2 * var(--gutter))); margin: auto; display: grid; grid-template-columns: minmax(10rem,1fr) minmax(0,3fr); gap: clamp(2rem,6vw,6rem); padding-block: 2rem 6rem; }
+.trek-route { position: sticky; top: calc(var(--header-height) + 2rem); align-self: start; }
+.trek-route strong { display: block; margin-bottom: 1rem; }
+.trek-route a { position: relative; display: block; margin-left: .35rem; padding: .45rem 0 .9rem 1.15rem; border-left: 1px dashed var(--line); text-decoration: none; font-size: .87rem; }
+.trek-route a::before { content: ""; position: absolute; top: .78rem; left: -.28rem; width: .5rem; height: .5rem; border-radius: 100%; border: 1px solid var(--trail); background: var(--camp); }
+.trek-route a[aria-current]::before { background: var(--trail); box-shadow: 0 0 .65rem var(--trail); }
+.trek-route a span { display: block; color: var(--trail); font-size: .76rem; }
+.trek-route a:hover, .next-peak:hover { text-decoration: underline; }
+.trek-stop { border-top: 1px solid var(--line); padding-block: clamp(1.5rem,4vw,3.5rem); }
+.trek-stop h2 { margin: .45rem 0 1.15rem; }
+.trek .flow-plate { border-radius: .7rem; }
+.trek code { color: var(--trail); background: #ffffff0c; }
+.trek .contribution-list li { padding-bottom: .8rem; }
+.trek .contribution-list a, .trek .case-study-actions .back-link, .next-peak { color: var(--trail); }
+.trek .case-study-actions .button { background: var(--trail); color: #17242e; }
+.next-peak { display: inline-block; margin-top: 2rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .trek .case-masthead img { animation: trek-arrival 2s ease-out both; }
+  @keyframes trek-arrival { from { transform: scale(1.08); } to { transform: scale(1); } }
+}
+@media (max-width: 43rem) {
+  .trek-layout { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .trek-route { position: static; }
+  .trek .case-masthead { min-height: 58svh; }
+}

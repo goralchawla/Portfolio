@@ -7,7 +7,7 @@
   <title>ProcessLens | Goral Chawla</title>
   <link rel="stylesheet" href="../../assets/css/site.css">
 </head>
-<body>
+<body class="trek trek-ember">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -19,17 +19,26 @@
       </nav>
     </div>
   </header>
-  <main class="wrap case-study" id="main" tabindex="-1">
-    <a class="back-link" href="../../#work">&larr; Back to Selected Work</a>
+  <main class="case-study" id="main" tabindex="-1">
     <article class="case-study-article">
       <div class="case-masthead">
         <img src="../../assets/img/peak-ember.jpg" alt="" width="1550" height="872" decoding="async">
-        <p class="eyebrow">Stop 02 · Contributor Case Study</p>
+        <a class="back-link" href="../../#work">← Selected work</a>
+        <p class="eyebrow">Ember Peak expedition</p>
         <h1>ProcessLens</h1>
         <p class="case-study-lead">As a contributor to the ProcessLens team project, I built the redesigned workspace shell, analytics views, a local procurement preview, and live dataset API integration across four merged pull requests.</p>
       </div>
 
-      <h2>Dataset-driven workspace flow</h2>
+      <div class="trek-layout">
+        <nav class="trek-route" aria-label="Ember Peak trekking route">
+          <strong>Ember Peak trail</strong>
+          <a href="#base-camp"><span>Base camp</span>Dataset-driven workspace flow</a>
+          <a href="#summit"><span>Summit</span>My contributions</a>
+        </nav>
+        <div class="trek-notes">
+      <section class="trek-stop" id="base-camp">
+        <p class="trek-stage">Base camp</p>
+        <h2>Dataset-driven workspace flow</h2>
       <figure class="flow-figure">
         <img
           class="flow-plate"
@@ -59,7 +68,10 @@
         <figcaption class="flow-caption">Workflow illustration: dataset selection feeding the ProcessLens Overview and case views.</figcaption>
       </figure>
 
-      <h2>My contributions</h2>
+      </section>
+      <section class="trek-stop" id="summit">
+        <p class="trek-stage">Summit</p>
+        <h2>My contributions</h2>
       <ul class="contribution-list">
         <li>
           <strong>Workspace UI &amp; frontend redesign</strong> — Built the responsive <code>WorkspaceShell</code> (sidebar, mobile focus-trapped drawer, and active-route highlighting), reusable typed UI primitives (<code>KpiCard</code>, <code>StatusLabel</code>, loading/empty/error states), and the shared <code>WorkspaceDatasetProvider</code>.
@@ -79,9 +91,13 @@
         </li>
       </ul>
 
+      </section>
       <div class="case-study-actions">
         <a class="button" href="https://github.com/Jainabhi90/processlens">View project on GitHub</a>
         <a class="back-link" href="../../#work">&larr; Back to Selected Work</a>
+      </div>
+      <a class="next-peak" href="../pseudo-connect/">Explore Glacier Peak · Pseudo Connect →</a>
+        </div>
       </div>
     </article>
   </main>
@@ -91,5 +107,6 @@
       <span>Travel-themed portfolio</span>
     </div>
   </footer>
+  <script type="module" src="../../assets/js/trek.js"></script>
 </body>
 </html>

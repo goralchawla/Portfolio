@@ -7,7 +7,7 @@
   <title>Pseudo Connect | Goral Chawla</title>
   <link rel="stylesheet" href="../../assets/css/site.css">
 </head>
-<body>
+<body class="trek trek-glacier">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -19,20 +19,33 @@
       </nav>
     </div>
   </header>
-  <main class="wrap case-study" id="main" tabindex="-1">
-    <a class="back-link" href="../../#work">&larr; Back to Selected Work</a>
+  <main class="case-study" id="main" tabindex="-1">
     <article class="case-study-article">
       <div class="case-masthead">
         <img src="../../assets/img/peak-glacier.jpg" alt="" width="1550" height="872" decoding="async">
-        <p class="eyebrow">Stop 01 · Project Overview</p>
+        <a class="back-link" href="../../#work">← Selected work</a>
+        <p class="eyebrow">Glacier Peak expedition</p>
         <h1>Pseudo Connect</h1>
         <p class="case-study-lead">A college Q&amp;A portal designed so students can ask academic doubts without fear of being judged.</p>
       </div>
 
-      <h2>The problem</h2>
+      <div class="trek-layout">
+        <nav class="trek-route" aria-label="Glacier Peak trekking route">
+          <strong>Glacier Peak trail</strong>
+          <a href="#base-camp"><span>Base camp</span>The problem</a>
+          <a href="#ridgeline"><span>Ridgeline</span>Question flow</a>
+          <a href="#summit"><span>Summit</span>Implementation notes</a>
+        </nav>
+        <div class="trek-notes">
+      <section class="trek-stop" id="base-camp">
+        <p class="trek-stage">Base camp</p>
+        <h2>The problem</h2>
       <p>In classroom portals where every question is tied to a student’s public name, students often hesitate to ask basic or uncertain questions in front of faculty and peers. Pseudo Connect separates classroom visibility from account accountability.</p>
 
-      <h2>Question flow</h2>
+      </section>
+      <section class="trek-stop" id="ridgeline">
+        <p class="trek-stage">Ridgeline</p>
+        <h2>Question flow</h2>
       <figure class="flow-figure">
         <img
           class="flow-plate"
@@ -62,12 +75,19 @@
         <figcaption class="flow-caption">Question flow: student sign-in, subject-scoped alias posting, and admin identity oversight.</figcaption>
       </figure>
 
-      <h2>Implementation notes</h2>
+      </section>
+      <section class="trek-stop" id="summit">
+        <p class="trek-stage">Summit</p>
+        <h2>Implementation notes</h2>
       <p>The repository runs as a Python web application (<code>app.py</code>) backed by a local SQLite database (<code>data/pseudo_connect.db</code>) with separate demo roles for students, subject faculty, and admins.</p>
 
+      </section>
       <div class="case-study-actions">
         <a class="button" href="https://github.com/goralchawla/pseudo-connect">View source on GitHub</a>
         <a class="back-link" href="../../#work">&larr; Back to Selected Work</a>
+      </div>
+      <a class="next-peak" href="../processlens/">Explore Ember Peak · ProcessLens →</a>
+        </div>
       </div>
     </article>
   </main>
@@ -77,5 +97,6 @@
       <span>Travel-themed portfolio</span>
     </div>
   </footer>
+  <script type="module" src="../../assets/js/trek.js"></script>
 </body>
 </html>
