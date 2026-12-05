@@ -141,45 +141,74 @@ if (hero) {
     });
 
     const waypoints = [Math.max(0, heroBounds.height - 125), ...positions];
-    const center = narrowTrail.matches ? 19 : 43;
-    const turnWidth = narrowTrail.matches ? 7 : 27;
-    const xAt = (leg, t) => {
-      const sweep = Math.sin(Math.PI * t) ** 2;
-      const bend = Math.sin(Math.PI * t * 2 + (leg % 2) * .8);
-      return center - turnWidth * sweep * (.58 + bend * .42);
-    };
-    const geometry = [center, ...waypoints].join(',');
+    const width = main.clientWidth;
+    const edge = narrowTrail.matches ? 17 : Math.max(30, (width - 1240) / 2);
+    const side = i => i % 2 ? edge : width - edge;
+    // Cross the landscape immediately before each chapter's content starts.
+    const bands = stops.map(({label, node}, i) => {
+      const panel = label.closest('.about-layout, .work-header, .peak-layout, .contact-closing');
+      const firstInk = panel.getBoundingClientRect().top - pageTop + parseFloat(getComputedStyle(panel).paddingTop);
+      const ceiling = Math.max(waypoints[i], node.getBoundingClientRect().top - pageTop);
+      const end = Math.min(positions[i] - 28, firstInk - 25);
+      return {end, start: Math.max(ceiling - 22, end - Math.min(230, width * .32))};
+    });
+    const geometry = [width, ...waypoints, ...bands.flatMap(b => [b.start, b.end])].map(Math.round).join(',');
     if (geometry !== trailGeometry) {
       trailGeometry = geometry;
-      const segments = waypoints.slice(1).flatMap((end, leg) => {
-        const start = waypoints[leg];
-        const samples = 48;
-        return Array.from({ length: samples }, (_, index) => {
-          const t = (index + 1) / samples;
-          return `L ${xAt(leg, t).toFixed(2)} ${(start + (end - start) * t).toFixed(2)}`;
-        });
-      });
-      road.setAttribute('d', `M ${xAt(0, 0)} ${waypoints[0]} ${segments.join(' ')}`);
+      let path = `M ${side(0)} ${waypoints[0]}`;
+      for (const [i, band] of bands.entries()) {
+        const x = side(i), dest = side(i + 1), dx = dest - x;
+        const start = clamp(band.start, waypoints[i], waypoints[i + 1] - 4);
+        const end = clamp(band.end, start + 2, waypoints[i + 1] - 1);
+        const mid = (start + end) / 2;
+        const rise = (end - start) * .48;
+        path += ` V ${start} C ${x} ${mid}, ${x + dx * .23} ${mid + rise}, ${x + dx * .50} ${mid}`;
+        path += ` S ${dest} ${start}, ${dest} ${end} V ${waypoints[i + 1]}`;
+        road.setAttribute('d', path);
+        stops[i].distance = road.getTotalLength();
+        stops[i].crossStart = start;
+        stops[i].crossEnd = end;
+      }
       pins.replaceChildren(...positions.map((y, i) => {
-        const pin = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-        pin.setAttribute('x', xAt(i, 1) - 10);
-        pin.setAttribute('y', y - 18);
-        pin.setAttribute('width', 20);
-        pin.setAttribute('height', 36);
-        pin.setAttribute('rx', 8);
+        const pin = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        pin.setAttribute('cx', side(i + 1));
+        pin.setAttribute('cy', y);
+        pin.setAttribute('r', narrowTrail.matches ? 7 : 10);
         return pin;
       }));
     }
     [...pins.children].forEach((pin, i) => pin.toggleAttribute('data-current', i === current));
-
-    const leg = Math.min(current + 1, waypoints.length - 2);
-    const from = waypoints[leg];
-    const to = waypoints[leg + 1];
-    const fraction = clamp((arrivalLine - pageTop - from) / Math.max(1, to - from));
-    const travel = current === stops.length - 1 ? 1 : preferences.matches ? 0 : clamp((fraction - .08) / .84);
-    const angle = Math.atan2((to - from) * .002, xAt(leg, travel + .001) - xAt(leg, travel - .001));
-    car.style.transform = `translate(${xAt(leg, travel)}px, ${from + (to - from) * travel}px) translate(-50%, -50%) rotate(${angle}rad)`;
-    car.toggleAttribute('data-parked', travel === 0 || travel === 1);
+    const leg = Math.min(current + 1, stops.length - 1);
+    const stop = stops[leg];
+    const from = waypoints[leg], to = waypoints[leg + 1];
+    const prior = leg ? stops[leg - 1].distance : 0;
+    const hold = Math.min(52, (to - from) * .09);
+    const fraction = clamp((arrivalLine - pageTop - from - hold) / Math.max(1, to - from - hold * 2));
+    const y = from + (to - from) * fraction;
+    const crossLength = stop.distance - prior - (stop.crossStart - from) - (to - stop.crossEnd);
+    // Start steering before the bend fills the screen. Long traverses then
+    // take enough wheel travel to read, even in a shallow chapter divider.
+    const leadIn = Math.min(125, (stop.crossStart - from) * .35);
+    const leadOut = Math.min(100, (to - stop.crossEnd) * .35);
+    const enter = stop.crossStart - leadIn, exit = stop.crossEnd + leadOut;
+    const turnDistance = prior + stop.crossStart - from;
+    let distance;
+    if (y < enter) {
+      distance = prior + (turnDistance - prior) * (y - from) / Math.max(1, enter - from);
+    } else if (y <= exit) {
+      const t = (y - enter) / Math.max(1, exit - enter);
+      distance = turnDistance + crossLength * t * t * (3 - 2 * t);
+    } else {
+      distance = stop.distance - (to - stop.crossEnd) * (to - y) / Math.max(1, to - exit);
+    }
+    if (atEnd || current === stops.length - 1) distance = stop.distance;
+    if (preferences.matches) distance = current < 0 ? 0 : stops[current].distance;
+    const point = road.getPointAtLength(distance);
+    const ahead = road.getPointAtLength(Math.min(stop.distance, distance + 2));
+    const behind = road.getPointAtLength(Math.max(0, distance - 2));
+    const angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x);
+    car.style.transform = `translate(${point.x}px, ${point.y}px) translate(-50%, -50%) rotate(${angle}rad)`;
+    car.toggleAttribute('data-parked', fraction === 0 || fraction === 1 || atEnd);
 
     const checkpointTops = checkpoints.map(({ target }) => target.getBoundingClientRect().top);
     const index = atEnd ? checkpoints.length - 1 : Math.max(0, checkpointTops.findLastIndex(top => top <= arrivalLine));
