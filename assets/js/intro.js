@@ -60,11 +60,11 @@ export function setupNameReveal(hero) {
 
   function setEnabled(allowMotion) {
     enabled = allowMotion;
-    replay.hidden = !allowMotion;
+    if (replay) replay.hidden = !allowMotion;
     if (!allowMotion) stop();
   }
 
-  replay.addEventListener('click', () => {
+  replay?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     play();
   });
