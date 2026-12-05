@@ -49,16 +49,14 @@ Run this from the `portfolio` folder and open [the local preview](http://localho
 python3 -m http.server 8000
 ```
 
+## Add a project or checkpoint
+
+1. Copy a case study into `projects/<slug>/index.html`. Keep its relative asset paths. Match each link in the case study’s `.trek-route` to a unique section ID to reuse the scroll tracking in `assets/js/trek.js`.
+2. Add a case-study link to Selected Work in `index.html`. For a full homepage peak, copy an existing `.peak` article and place it after the closing `.summit-sequence` div, inside `#work`. Give the new article its own ID and landscape. The shared Glacier–Ember transition belongs to the original pair.
+3. To include the peak in the expedition rail, add a link to `.journey-rail` in page order, with a short label, its matching hash, and optional `data-stop-title` and `data-stop-description`. The scroll tracking and drive briefing use the links as their source. The existing 3D beacons and passport stamps are curated separately.
+
+Edit the skills and profile links directly in `index.html`. Preview the homepage and new case study, then check the rail at a narrow mobile width when adding a checkpoint.
+
 ## GitHub
 
-The target is [goralchawla/Portfolio](https://github.com/goralchawla/Portfolio). These commands assume the GitHub repository is empty and this checkout has no remote.
-
-
-```sh
-git remote add origin https://github.com/goralchawla/Portfolio.git
-git add index.html assets projects README.md PRD.md
-git commit -m "Scaffold travel-themed portfolio"
-git push -u origin main
-```
-
-If the remote already has commits, use a clone of that repository and copy these starter files into it before committing. For GitHub Pages, publish the root of the branch that contains `index.html`.
+The source is [goralchawla/Portfolio](https://github.com/goralchawla/Portfolio). For GitHub Pages, publish the root of the branch that contains `index.html`.

@@ -745,8 +745,9 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
     linear-gradient(0deg, #07121bae, transparent 65%);
   content: "";
 }
-.motion-running .peak { background: transparent; }
-.motion-running .peak-landscape, .motion-running .peak::after { display: none; }
+.motion-running .summit-chapters > .peak { background: transparent; }
+.motion-running .summit-chapters > .peak > .peak-landscape,
+.motion-running .summit-chapters > .peak::after { display: none; }
 .peak-poster {
   margin: 0;
   padding: 0;

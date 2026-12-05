@@ -27,17 +27,15 @@ if (hero) {
   const briefingDetail = document.querySelector('[data-drive-detail]');
   const landscapes = [about, contact];
   const rail = document.querySelector('.journey-rail');
-  const routeStops = [
-    ['top', 'Base camp', 'Ride with me to Glacier Peak, then on to Ember Peak.'],
-    ['route', 'The climb', 'The blue beacon marks Glacier Peak, the first project stop.'],
-    ['pseudo-connect', 'Glacier Peak', 'Pseudo Connect lets students ask course questions under an alias.'],
-    ['processlens', 'Ember Peak', 'Four merged PRs on workspace UI, analytics, procurement, and live data.'],
-    ['about', 'The ridge', 'Visit About for my bio and the languages I use.'],
-    ['contact', 'The overlook', 'Find my LinkedIn, GitHub, and LeetCode in Contact.'],
-  ].map(([id, title, description]) => ({ node: document.getElementById(id), title, description }));
+  const routeStops = [...rail.querySelectorAll('a[href^="#"]')].flatMap(link => {
+    const node = document.getElementById(link.hash.slice(1));
+    const title = link.dataset.stopTitle || link.textContent.trim();
+    return node ? [{ node, link, title, description: link.dataset.stopDescription || '' }] : [];
+  });
+  const routeSegments = Math.max(1, routeStops.length - 1);
+  const emberPeak = document.querySelector('#processlens');
   const rideDuration = 11_000;
   const destinationLinks = [...map.querySelectorAll('.map-destinations a')];
-  const railLinks = [...rail.querySelectorAll('a')];
   const slider = document.querySelector('[data-route-slider]');
   const ride = document.querySelector('[data-ride]');
   const rideLabel = document.querySelector('[data-ride-label]');
@@ -100,7 +98,7 @@ if (hero) {
     }
     if (drive && driveVisible) drive(routeValue, routeValue === 0 || routeValue === 1);
 
-    const id = Math.min(5, Math.floor(routeValue * 5 + .001));
+    const id = Math.min(routeStops.length - 1, Math.floor(routeValue * routeSegments + .001));
     if (id !== briefingId) {
       briefingId = id;
       const { node, title, description } = routeStops[id];
@@ -161,9 +159,9 @@ if (hero) {
     guide.setLocation(routeStops[currentIndex].node.id);
     const next = positions[currentIndex + 1];
     const segmentProgress = next === undefined ? 0 : clamp((railLine - positions[currentIndex]) / Math.max(1, next - positions[currentIndex]));
-    const scrollProgress = clamp((currentIndex + segmentProgress) / (positions.length - 1));
+    const scrollProgress = clamp((currentIndex + segmentProgress) / routeSegments);
     rail.style.setProperty('--journey-progress', `${scrollProgress * 100}%`);
-    railLinks.forEach((link, i) => {
+    routeStops.forEach(({ link }, i) => {
       if (i === currentIndex) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
@@ -196,6 +194,7 @@ if (hero) {
       peak.style.setProperty('--poster-tilt', `${(position - .5) * -8}deg`);
       peak.style.setProperty('--poster-lift', `${(position - .5) * -72}px`);
       const poster = peak.querySelector('.peak-poster');
+      if (!poster) continue;
       const posterTop = poster.getBoundingClientRect().top;
       const reveal = clamp((window.innerHeight * 1.04 - posterTop) / (window.innerHeight * .35));
       // At most a small cropped edge is carried into the shot, so the project artwork stays usable.
@@ -211,7 +210,8 @@ if (hero) {
     const viewport = window.innerHeight;
     if (timeline.bottom <= 0 || timeline.top >= viewport) return;
 
-    const transitionTop = peaks[1].getBoundingClientRect().top;
+    if (!emberPeak) return;
+    const transitionTop = emberPeak.getBoundingClientRect().top;
     const blend = clamp((viewport * .83 - transitionTop) / (viewport * .67));
     const ease = blend * blend * (3 - 2 * blend);
     const progress = clamp(-timeline.top / Math.max(1, timeline.height - viewport));
