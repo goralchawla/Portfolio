@@ -24,20 +24,24 @@ if (hero) {
   const ascent = panorama.querySelector('[data-ascent]');
   const car = panorama.querySelector('[data-ascent-car]');
   const body = car.querySelector('[data-car-body]');
+  const shadow = car.querySelector('[data-car-shadow]');
   const length = ascent.getTotalLength();
 
   function drivePass(progress) {
     const distance = length * progress;
     const point = ascent.getPointAtLength(distance);
-    const before = ascent.getPointAtLength(Math.max(0, distance - 2.5));
-    const after = ascent.getPointAtLength(Math.min(length, distance + 2.5));
+    const before = ascent.getPointAtLength(Math.max(0, distance - 3.5));
+    const after = ascent.getPointAtLength(Math.min(length, distance + 3.5));
     const dx = after.x - before.x;
     const dy = after.y - before.y;
-    const heading = -dx / (Math.hypot(dx, dy) || 1);
-    const pitch = Math.atan2(-dy, Math.abs(dx)) * 180 / Math.PI;
+    // Undo the camera elevation's foreshortening before selecting the model view.
+    const yaw = Math.atan2(dy / .45, -dx);
+    const frames = 96;
+    const tile = (Math.round(yaw * frames / (2 * Math.PI)) + frames) % frames;
+    body.setAttribute('viewBox', `${(tile % 12) * 144} ${Math.floor(tile / 12) * 144} 144 144`);
+    shadow.setAttribute('transform', `rotate(${Math.atan2(dy, dx) * 180 / Math.PI})`);
     const depth = 1 - .71 * progress;
     car.setAttribute('transform', `translate(${point.x} ${point.y}) scale(${depth})`);
-    body.setAttribute('transform', `scale(${heading} 1) rotate(${clamp(pitch, -20, 20)})`);
 
     const w = panorama.clientWidth, h = panorama.clientHeight;
     const scale = Math.max(w / 600, h / 337) * (1.12 + .74 * progress);
@@ -197,7 +201,7 @@ if (hero) {
         driveProgress = targetProgress;
       } else {
         const elapsed = lastDriveFrame === undefined ? 16 : Math.min(now - lastDriveFrame, 48);
-        driveProgress += (targetProgress - driveProgress) * -Math.expm1(-elapsed / 90);
+        driveProgress += (targetProgress - driveProgress) * -Math.expm1(-elapsed / 110);
         if (Math.abs(targetProgress - driveProgress) < .00008) driveProgress = targetProgress;
       }
       drivePass(driveProgress);
