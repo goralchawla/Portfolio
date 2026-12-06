@@ -65,8 +65,18 @@ export function setupTrailGuide() {
 
   function setLocation(id) {
     if (id === locationId || !Object.hasOwn(dispatches, id)) return;
+    const wasOnRoute = locationId !== undefined;
     locationId = id;
     const dispatch = dispatches[id];
+    if (wasOnRoute) {
+      clearTimeout(toastTimer);
+      toast.textContent = '';
+      // Skip intermediate stops when a visitor quickly scrolls across chapters.
+      toastTimer = setTimeout(() => {
+        toast.textContent = `${dispatch.place} reached`;
+        toastTimer = setTimeout(() => { toast.textContent = ''; }, 2600);
+      }, 180);
+    }
     locationLabel.textContent = dispatch.place;
     message.textContent = dispatch.message;
     next.href = `#${dispatch.next[0]}`;
@@ -83,11 +93,6 @@ export function setupTrailGuide() {
       // Stamps continue to work without storage.
     }
 
-    toast.textContent = visited.size === stampIds.length
-      ? 'Both summit stamps collected'
-      : `${dispatches[id].place} stamped`;
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => { toast.textContent = ''; }, 2900);
   }
 
   triggers.forEach(trigger => {

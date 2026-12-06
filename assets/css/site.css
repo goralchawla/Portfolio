@@ -1051,14 +1051,14 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .guide-toast {
   position: fixed;
   z-index: 9;
-  right: max(.7rem, var(--gutter));
-  bottom: 4.65rem;
+  right: max(.8rem, env(safe-area-inset-right));
+  top: calc(var(--header-height) + .5rem + env(safe-area-inset-top));
   pointer-events: none;
   color: #fff0d8;
   font-size: .79rem;
   font-weight: 730;
 }
-.guide-toast:not(:empty) { border: 1px solid #f1c48a9e; background: #182b3bf5; padding: .58rem .85rem; }
+.guide-toast:not(:empty) { border-radius: .65rem; border: 1px solid #f1c48a9e; background: #182b3bf5; padding: .58rem .85rem; }
 .motion-running .guide-toast:not(:empty) { animation: radio-in .25s ease-out both; }
 
 @media (max-width: 40rem) {
@@ -1067,7 +1067,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .guide-poster::before { width: 4.9rem; outline-offset: 6px; }
   .guide-poster img { height: 6.4rem; }
   .guide-content { gap: .7rem; }
-  .guide-toast { bottom: 4.4rem; }
+
 }
 
 /* The page stays readable with motion off and during section arrivals. */

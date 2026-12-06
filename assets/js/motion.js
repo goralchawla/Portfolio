@@ -1,5 +1,5 @@
 import { setupNameReveal } from './intro.js?v=hero-controls';
-import { setupTrailGuide } from './guide.js?v=integrated-pass';
+import { setupTrailGuide } from './guide.js?v=arrival';
 
 const hero = document.querySelector('.hero');
 
@@ -29,11 +29,11 @@ if (hero) {
   function drivePass(progress) {
     const distance = length * progress;
     const point = ascent.getPointAtLength(distance);
-    const before = ascent.getPointAtLength(Math.max(0, distance - 1));
-    const after = ascent.getPointAtLength(Math.min(length, distance + 1));
+    const before = ascent.getPointAtLength(Math.max(0, distance - 2.5));
+    const after = ascent.getPointAtLength(Math.min(length, distance + 2.5));
     const dx = after.x - before.x;
     const dy = after.y - before.y;
-    const heading = dx > 0 ? -1 : 1;
+    const heading = -dx / (Math.hypot(dx, dy) || 1);
     const pitch = Math.atan2(-dy, Math.abs(dx)) * 180 / Math.PI;
     const depth = 1 - .71 * progress;
     car.setAttribute('transform', `translate(${point.x} ${point.y}) scale(${depth})`);
@@ -73,6 +73,10 @@ if (hero) {
   let scrolled = false;
   let snowClock = 0;
   let lastTick = 0;
+  let targetProgress = 0;
+  let driveProgress;
+  let lastDriveFrame;
+
   function drawWeather() {
     if (!ctx || !sceneWidth || !sceneHeight) return;
     ctx.clearRect(0, 0, sceneWidth, sceneHeight);
@@ -118,7 +122,7 @@ if (hero) {
     const segmentProgress = next === undefined ? 0 : clamp((railLine - positions[currentIndex]) / Math.max(1, next - positions[currentIndex]));
     const scrollProgress = clamp((currentIndex + segmentProgress) / routeSegments);
     rail.style.setProperty('--journey-progress', `${scrollProgress * 100}%`);
-    drivePass(preferences.matches ? .12 : clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight)));
+    targetProgress = preferences.matches ? .12 : clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight));
     routeStops.forEach(({ link }, i) => {
       if (i === currentIndex) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -182,9 +186,23 @@ if (hero) {
   function step(now) {
     frame = null;
     const bounds = hero.getBoundingClientRect();
+    const refreshDrive = scrolled;
     if (scrolled) {
       updateSections(bounds);
       scrolled = false;
+    }
+
+    if (refreshDrive || driveProgress !== targetProgress) {
+      if (driveProgress === undefined || preferences.matches) {
+        driveProgress = targetProgress;
+      } else {
+        const elapsed = lastDriveFrame === undefined ? 16 : Math.min(now - lastDriveFrame, 48);
+        driveProgress += (targetProgress - driveProgress) * -Math.expm1(-elapsed / 90);
+        if (Math.abs(targetProgress - driveProgress) < .00008) driveProgress = targetProgress;
+      }
+      drivePass(driveProgress);
+      lastDriveFrame = driveProgress === targetProgress ? undefined : now;
+      if (driveProgress !== targetProgress) schedule();
     }
 
     if (visible && !preferences.matches) {
