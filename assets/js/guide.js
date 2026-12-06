@@ -1,12 +1,7 @@
 const dispatches = {
   top: {
     place: 'Base camp',
-    message: 'Ready to hit the road? The drive leads to two mountain stops, each with a project to explore.',
-    next: ['route', 'Start the drive'],
-  },
-  route: {
-    place: 'The climb',
-    message: 'Scroll to steer through the mountain pass. Look for the blue beacon at Glacier Peak, our first project stop.',
+    message: 'Follow the road to Glacier Peak for Pseudo Connect, then Ember Peak for ProcessLens.',
     next: ['pseudo-connect', 'Go to Glacier Peak'],
   },
   'pseudo-connect': {

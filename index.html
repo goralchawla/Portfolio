@@ -6,7 +6,7 @@
   <meta name="description" content="Goral Chawla’s portfolio, featuring Pseudo Connect and contributions to ProcessLens.">
   <title>Goral Chawla | Portfolio</title>
   <link rel="stylesheet" href="./assets/css/site.css">
-  <script src="./assets/js/motion.js?v=alpine-road" type="module"></script>
+  <script src="./assets/js/motion.js?v=integrated-pass" type="module"></script>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="canonical" href="https://goralchawla.github.io/Portfolio/">
   <meta name="theme-color" content="#12232f">
@@ -114,81 +114,17 @@
           <p class="hero-lead">I build web tools for campus communities and contribute to a process analytics workspace.</p>
           <div class="hero-actions">
             <a class="button" href="#work">View projects <span aria-hidden="true">↘</span></a>
-            <a class="hero-work" href="#route">Drive the expedition</a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="expedition-map" id="route" aria-labelledby="map-title">
-      <div class="wrap drive-pin" data-drive-pin>
-        <div class="map-header">
-          <h2 id="map-title">Drive the expedition</h2>
-          <button type="button" data-ride hidden><span aria-hidden="true">▶</span> <span data-ride-label>Ride the route</span></button>
-        </div>
-        <div class="drive-layout">
-          <div class="drive-stage" data-drive-stage>
-            <div class="drive-preview" data-drive-preview aria-hidden="true"></div>
-            <div class="drive-stills" aria-hidden="true">
-              <img class="drive-glacier" src="./assets/img/peak-glacier.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
-              <img class="drive-ember" src="./assets/img/peak-ember.jpg" alt="" width="1550" height="872" loading="lazy" decoding="async">
-            </div>
-            <svg class="map-chart" viewBox="0 0 380 170" aria-hidden="true" focusable="false">
-              <defs>
-                <pattern id="map-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M24 0H0V24" fill="none" stroke="#d3e3ec" stroke-opacity=".12"/>
-                </pattern>
-              </defs>
-              <rect width="380" height="170" fill="url(#map-grid)"/>
-              <g class="map-contours">
-                <path d="M-24 133C16 77 26 93 64 57S131 8 169-16"/>
-                <path d="M-15 150C42 87 41 104 83 65S146 19 192-14"/>
-                <path d="M-8 165C51 117 67 116 109 76S171 20 205-5"/>
-                <path d="M11 183C60 142 115 124 158 73S194 22 232-12"/>
-                <path d="M59 187C117 152 161 144 203 97S237 30 280-8"/>
-                <path d="M111 185C158 160 208 148 231 100S266 34 315-4"/>
-                <path d="M154 185C217 160 257 137 271 96S307 39 350-4"/>
-                <path d="M210 180C257 156 294 143 309 111S355 57 390 42"/>
-                <path d="M262 184C306 153 333 155 352 116S375 88 394 77"/>
-              </g>
-              <path class="map-road" data-map-path pathLength="1"
-                d="M30 139C66 149 97 104 120 122S156 130 183 87S215 84 229 96S270 80 285 55S325 65 347 31"/>
-              <path class="map-progress" pathLength="1"
-                d="M30 139C66 149 97 104 120 122S156 130 183 87S215 84 229 96S270 80 285 55S325 65 347 31"/>
-              <circle class="map-dot" cx="30" cy="139" r="3"/>
-              <circle class="map-pin" cx="183" cy="87" r="6"/>
-              <circle class="map-pin" cx="347" cy="31" r="6"/>
-              <g data-map-car transform="translate(347 31)">
-                <use href="#expedition-car" x="-17" y="-16" width="34" height="15.3"/>
-              </g>
-            </svg>
-            <p class="drive-caption" data-drive-caption hidden><span data-drive-location>Base camp</span><span>Scroll or drag to drive</span></p>
-          </div>
-          <div class="drive-notes">
-            <div class="drive-brief-heading">
-              <p class="drive-kicker"><span class="scout-face" aria-hidden="true"></span> Trail guide <span data-drive-meter hidden>0%</span></p>
-              <button class="guide-trigger guide-trigger-radio" type="button" data-guide-open
-                aria-haspopup="dialog" aria-controls="trail-guide" hidden>Passport</button>
-            </div>
-            <h3 data-drive-title>Base camp</h3>
-            <p data-drive-detail>Ride with me to Glacier Peak, then on to Ember Peak.</p>
-            <label class="map-scrub" data-scrub-wrap hidden>
-              <span class="sr-only">Route progress</span>
-              <input type="range" min="0" max="100" value="0" data-route-slider>
-            </label>
-            <nav class="map-destinations" aria-label="Project destinations">
-              <a href="#pseudo-connect"><span>01</span> Pseudo Connect</a>
-              <a href="#processlens"><span>02</span> ProcessLens</a>
-            </nav>
+            <a class="hero-work" href="#about">About me</a>
           </div>
         </div>
       </div>
     </section>
     <section class="section-work" id="work" aria-labelledby="work-title">
-      <div class="wrap work-header">
+      <div class="wrap work-header" id="route">
         <h2 id="work-title" class="editorial-heading"><span>Selected work</span></h2>
-        <nav class="work-shortcuts" aria-label="Case studies">
-          <a href="./projects/pseudo-connect/">Pseudo Connect <span aria-hidden="true">↗</span></a>
-          <a href="./projects/processlens/">ProcessLens <span aria-hidden="true">↗</span></a>
+        <nav class="work-shortcuts" aria-label="Project stops">
+          <a href="#pseudo-connect"><small>Glacier Peak</small>Pseudo Connect <span aria-hidden="true">↓</span></a>
+          <a href="#processlens"><small>Ember Peak</small>ProcessLens <span aria-hidden="true">↓</span></a>
         </nav>
       </div>
       <div class="summit-sequence" data-summits>
@@ -319,18 +255,11 @@
   </main>
   <nav class="journey-rail" aria-label="Expedition checkpoints">
     <span class="journey-track" aria-hidden="true"><svg viewBox="0 0 80 36" focusable="false"><use href="#expedition-car"/></svg></span>
-    <a href="#top" data-stop-title="Base camp"
-      data-stop-description="Ride with me to Glacier Peak, then on to Ember Peak.">Start</a>
-    <a href="#route" data-stop-title="The climb"
-      data-stop-description="The blue beacon marks Glacier Peak, the first project stop.">Route</a>
-    <a href="#pseudo-connect" data-stop-title="Glacier Peak"
-      data-stop-description="Pseudo Connect lets students ask course questions under an alias.">Glacier</a>
-    <a href="#processlens" data-stop-title="Ember Peak"
-      data-stop-description="Four merged PRs on workspace UI, analytics, procurement, and live data.">Ember</a>
-    <a href="#about" data-stop-title="The ridge"
-      data-stop-description="Visit About for my bio and the languages I use.">About</a>
-    <a href="#contact" data-stop-title="The overlook"
-      data-stop-description="Find my LinkedIn, GitHub, and LeetCode in Contact.">Contact</a>
+    <a href="#top">Start</a>
+    <a href="#pseudo-connect">Glacier</a>
+    <a href="#processlens">Ember</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
   </nav>
   <dialog class="trail-guide" id="trail-guide" aria-labelledby="trail-guide-title">
     <div class="guide-panel">
@@ -348,9 +277,9 @@
         <div class="guide-content">
           <div class="guide-dispatch" aria-live="polite">
             <p class="guide-location" data-guide-location>Base camp</p>
-            <p data-guide-message>Ready to hit the road? The drive leads to two mountain stops, each with a project to explore.</p>
+            <p data-guide-message>Follow the road to Glacier Peak for Pseudo Connect, then Ember Peak for ProcessLens.</p>
           </div>
-          <a class="guide-next" href="#route" data-guide-next>Start the drive <span aria-hidden="true">↘</span></a>
+          <a class="guide-next" href="#pseudo-connect" data-guide-next>Go to Glacier Peak <span aria-hidden="true">↘</span></a>
           <div class="guide-passport">
             <div class="guide-passport-title">
               <h3>Trail passport</h3>

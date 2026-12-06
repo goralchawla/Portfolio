@@ -408,23 +408,30 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 2.4rem);
 }
 .work-header h2 { font-family: var(--headline); font-weight: 800; font-size: clamp(2.7rem, 7vw, 5.5rem); letter-spacing: -.065em; }
-.work-shortcuts { display: flex; flex-wrap: wrap; gap: .45rem; }
+.work-shortcuts {
+  display: flex;
+  gap: clamp(.85rem, 2vw, 2rem);
+  max-width: 100%;
+}
 .work-shortcuts a {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .15rem .65rem;
   align-items: center;
-  min-height: 2.75rem;
-  gap: .4rem;
-  padding: .45rem .8rem;
-  border: 1px solid #adc3d767;
-  border-radius: 999px;
-  background: #223646;
+  padding: .6rem 0;
+  border-top: 1px solid #c9ae824f;
   color: var(--cream);
   text-decoration: none;
-  font-size: .84rem;
-  font-weight: 700;
+  font-weight: 650;
+}
+.work-shortcuts small {
+  grid-column: 1 / -1;
+  font-size: .7rem;
+  letter-spacing: .08em;
+  color: var(--gold);
 }
 .work-shortcuts a span { color: var(--gold); }
-.work-shortcuts a:hover { border-color: var(--gold); text-decoration: underline; }
+.work-shortcuts a:is(:hover, :focus-visible) { border-color: var(--gold); text-decoration: underline; }
 .peak {
   position: relative;
   isolation: isolate;
@@ -648,6 +655,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .drive-caption { z-index: 2; max-width: none; }
 
 .journey-rail {
+  --rail-inset: calc(.5rem + (100% - 1rem) / (2 * var(--stop-count, 5)));
   display: flex;
   position: fixed;
   z-index: 8;
@@ -677,8 +685,8 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .journey-rail::before {
   content: "";
   position: absolute;
-  left: 8.4%;
-  right: 8.4%;
+  left: var(--rail-inset);
+  right: var(--rail-inset);
   top: .74rem;
   height: 2px;
   background: linear-gradient(90deg, var(--gold) var(--journey-progress, 0%), #536574 var(--journey-progress, 0%));
@@ -1544,8 +1552,8 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .motion-running .journey-track {
     display: block;
     position: absolute;
-    left: calc(.5rem + (100% - 1rem) / 12);
-    right: calc(.5rem + (100% - 1rem) / 12);
+    left: var(--rail-inset);
+    right: var(--rail-inset);
     top: 0;
     height: .76rem;
     pointer-events: none;
