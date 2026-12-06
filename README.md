@@ -1,6 +1,6 @@
 # Goral Chawla · Portfolio
 
-A travel-themed portfolio with a headlight-swept drive-in title, a continuous alpine road, and a scroll-driven summit sequence connecting the two featured projects. This starter uses HTML, CSS, and JavaScript. It opens as a static site and requires no build or npm install.
+A travel-themed portfolio with a headlight-swept title, a continuous alpine road, and a scroll-driven summit sequence connecting the two featured projects. This starter uses HTML, CSS, and JavaScript. It opens as a static site and requires no build or npm install.
 
 ## Architecture
 
@@ -28,7 +28,7 @@ portfolio/
 - **Scroll effects** live in `assets/js/motion.js`. The script tracks the car and active checkpoint as visitors scroll. All text and links are already in the HTML, so the site remains usable without JavaScript.
 - **Links** use relative paths so the same files work locally and beneath the GitHub Pages repository path.
 
-The homepage moves directly from the hero to Selected Work, About, and Contact. Project stops link to their case studies. On wide screens the car follows a painted road through the chapters. Smaller screens use the checkpoint bar. Reduced motion uses static navigation.
+The homepage moves directly from the hero to Selected Work, About, and Contact. Project stops link to their case studies. On desktop and mobile, a camera follows the car along the switchbacks in the alpine photograph as visitors scroll. The checkpoint bar links to the chapters. Reduced motion holds the camera and car still.
 
 ## Landscape artwork
 

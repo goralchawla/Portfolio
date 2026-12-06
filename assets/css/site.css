@@ -1532,39 +1532,52 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .trek-notes { padding-inline: 1rem; }
 }
 
-/* A single painted pass runs through the margins of the landscape chapters. */
-.home main { position: relative; }
-.alpine-road, .journey-track { display: none; }
-@media (min-width: 72rem) {
-  .motion-running .alpine-road {
-    display: block;
-    position: absolute;
-    inset-block: 0;
-    left: max(0px, calc((100% - var(--page-width)) / 4 - 30px));
-    width: 60px;
-    height: 100%;
-    z-index: 5;
-    pointer-events: none;
-  }
-  [data-road-vehicle] { filter: drop-shadow(1px 2px 2px #101c1da8); }
+
+/* The camera and vehicle share the photographed road's coordinate system. */
+.home main { position: relative; isolation: isolate; }
+.pass-view { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; pointer-events: none; z-index: -1; background: #13212a; }
+.pass-panorama { display: block; width: 100%; height: 100%; }
+.home .hero, .home .section-work { background: transparent; }
+.home .hero-scene { display: none; }
+.home .hero-weather { opacity: .44; }
+.home .work-header { color: var(--cream); }
+.home .section-work { position: relative; background: linear-gradient(90deg,#081621d9,transparent 78%); }
+.home .summit-screen { display: none; }
+.home .summit-sequence { display: block; }
+.home .peak { background: transparent; }
+.home .peak-landscape, .home .chapter-scene {
+  mask-image: linear-gradient(90deg,#000 0%,#000b 38%,transparent 73%);
 }
-@media (max-width: 71.999rem) {
-  .motion-running .journey-track {
-    display: block;
-    position: absolute;
-    left: var(--rail-inset);
-    right: var(--rail-inset);
-    top: 0;
-    height: .76rem;
-    pointer-events: none;
-    z-index: 1;
+.home .summit-chapters > .peak > .peak-landscape { display: block; }
+.home .peak-layout { align-self: end; }
+.home .chapter-about, .home .chapter-contact { background: transparent; }
+.home .chapter-contact .chapter-scene { mask-image: linear-gradient(270deg,#000,transparent 74%); }
+.home .peak-layout, .home .about-layout { align-items: center; }
+@media (min-width: 44rem) {
+  .home .peak-layout { grid-template-columns: minmax(0,32rem); align-content: center; gap: 1rem; }
+  .home .peak-ember :is(.peak-copy,.peak-poster) { grid-column: 1; grid-row: auto; }
+  .home .peak-poster { width: min(18rem,100%); }
+  .home .peak-poster img { max-height: 8rem; object-fit: contain; background: #152832; }
+  .home .about-layout { grid-template-columns: minmax(0,34rem) minmax(0,12rem); gap: 2rem; }
+  .home .about-portrait img { height: 15rem; }
+  .home .contact-closing { justify-self: start; }
+  .home .chapter-contact .chapter-scene { mask-image: linear-gradient(90deg,#000,transparent 73%); }
+}
+@media (max-width: 43rem) {
+  .home .peak, .home .chapter-about, .home .chapter-contact { padding-top: 35svh; }
+  .home .peak-layout { padding-top: 2.4rem; }
+  .home .peak, .home .chapter-about, .home .chapter-contact {
+    background: linear-gradient(0deg,#101d28 20%,#101d28dc 60%,transparent 79%);
   }
-  .journey-track svg {
-    position: absolute;
-    bottom: 0;
-    left: var(--journey-progress, 0%);
-    width: 2rem;
-    transform: translateX(-50%);
-    filter: drop-shadow(0 1px 1px #101921);
+  .home .peak-landscape, .home .chapter-scene, .home .chapter-contact .chapter-scene {
+    mask-image: linear-gradient(0deg,#000a 25%,transparent 78%);
+  }
+  .home .hero { min-height: max(100svh,39rem); }
+}
+
+.home .intro-track { visibility: hidden; }
+@media (max-width: 43rem) {
+  .home .chapter-about::after, .home .chapter-contact::after {
+    background: linear-gradient(0deg,#101d28eb 10%,#101d285e 62%,transparent 77%);
   }
 }

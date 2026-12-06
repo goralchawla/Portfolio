@@ -20,19 +20,32 @@ if (hero) {
     const node = document.getElementById(link.hash.slice(1));
     return node ? [{ node, link }] : [];
   });
-  const road = document.querySelector('.alpine-road');
-  const vehicle = road.querySelector('[data-road-vehicle]');
-  const bend = road.querySelector('#pass-bend');
-  // Index the repeating bend by vertical distance, so the tyres follow its centre.
-  const bendLength = bend.getTotalLength();
-  const bendSamples = Array.from({ length: 451 }, (_, i) => bend.getPointAtLength(bendLength * i / 450));
-  const roadCentres = Array.from({ length: 451 }, (_, y) => {
-    const next = bendSamples.findIndex(point => point.y >= y);
-    if (next < 1) return 30;
-    const a = bendSamples[next - 1], b = bendSamples[next];
-    return a.x + (b.x - a.x) * (y - a.y) / (b.y - a.y);
-  });
-  const wideRoad = matchMedia('(min-width: 72rem)');
+  const panorama = document.querySelector('.pass-panorama');
+  const ascent = panorama.querySelector('[data-ascent]');
+  const car = panorama.querySelector('[data-ascent-car]');
+  const body = car.querySelector('[data-car-body]');
+  const length = ascent.getTotalLength();
+
+  function drivePass(progress) {
+    const distance = length * progress;
+    const point = ascent.getPointAtLength(distance);
+    const before = ascent.getPointAtLength(Math.max(0, distance - 1));
+    const after = ascent.getPointAtLength(Math.min(length, distance + 1));
+    const dx = after.x - before.x;
+    const dy = after.y - before.y;
+    const heading = dx > 0 ? -1 : 1;
+    const pitch = Math.atan2(-dy, Math.abs(dx)) * 180 / Math.PI;
+    const depth = 1 - .71 * progress;
+    car.setAttribute('transform', `translate(${point.x} ${point.y}) scale(${depth})`);
+    body.setAttribute('transform', `scale(${heading} 1) rotate(${clamp(pitch, -20, 20)})`);
+
+    const w = panorama.clientWidth, h = panorama.clientHeight;
+    const scale = Math.max(w / 600, h / 337) * (1.12 + .74 * progress);
+    const cameraX = clamp(point.x - w / scale * (w < 680 ? .55 : .78), 0, 600 - w / scale);
+    const framing = w < 680 ? .74 - .40 * clamp(progress / .18) : .56;
+    const cameraY = clamp(point.y - h / scale * framing, 0, 337 - h / scale);
+    panorama.setAttribute('viewBox', `${cameraX} ${cameraY} ${w / scale} ${h / scale}`);
+  }
   const routeSegments = Math.max(1, routeStops.length - 1);
   rail.style.setProperty('--stop-count', routeStops.length);
   const emberPeak = document.querySelector('#processlens');
@@ -105,14 +118,7 @@ if (hero) {
     const segmentProgress = next === undefined ? 0 : clamp((railLine - positions[currentIndex]) / Math.max(1, next - positions[currentIndex]));
     const scrollProgress = clamp((currentIndex + segmentProgress) / routeSegments);
     rail.style.setProperty('--journey-progress', `${scrollProgress * 100}%`);
-    if (wideRoad.matches && !preferences.matches) {
-      const roadBounds = road.getBoundingClientRect();
-      const sightline = innerHeight * (.34 + .28 * scrollProgress);
-      const y = Math.round(clamp(sightline - roadBounds.top, 0, roadBounds.height - 20));
-      const sample = y % 450;
-      const slope = (roadCentres[(sample + 1) % 450] - roadCentres[(sample + 449) % 450]) / 2;
-      vehicle.setAttribute('transform', `translate(${roadCentres[sample]} ${y}) rotate(${-Math.atan(slope) * 180 / Math.PI})`);
-    }
+    drivePass(preferences.matches ? .12 : clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight)));
     routeStops.forEach(({ link }, i) => {
       if (i === currentIndex) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
