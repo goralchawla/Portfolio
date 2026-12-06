@@ -6,7 +6,7 @@
   <meta name="description" content="Goral Chawla’s portfolio, featuring Pseudo Connect and contributions to ProcessLens.">
   <title>Goral Chawla | Portfolio</title>
   <link rel="stylesheet" href="./assets/css/site.css">
-  <script src="./assets/js/motion.js?v=hero-controls" type="module"></script>
+  <script src="./assets/js/motion.js?v=alpine-road" type="module"></script>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="canonical" href="https://goralchawla.github.io/Portfolio/">
   <meta name="theme-color" content="#12232f">
@@ -52,6 +52,29 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
+    <svg class="alpine-road" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="pass-bend" d="M30 0 C30 66 45 86 45 150 S15 254 15 300 S30 415 30 450"/>
+        <pattern id="pass-road" width="60" height="450" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke-linecap="butt">
+            <use href="#pass-bend" stroke="#eee2c6" stroke-opacity=".42" stroke-width="24"/>
+            <use href="#pass-bend" stroke="#28352f" stroke-opacity=".90" stroke-width="22"/>
+            <use href="#pass-bend" stroke="#eeddbd" stroke-opacity=".78" stroke-width="1" stroke-dasharray="5 11"/>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="60" height="100%" fill="url(#pass-road)"/>
+      <g data-road-vehicle>
+        <g stroke="#26332e" stroke-width="1.2">
+          <path d="M-9-14 Q-9-19-5-20 H5 Q9-19 9-14 V14 Q9 19 5 20 H-5 Q-9 19-9 14Z" fill="#d7aa70"/>
+          <path d="M-7-10 Q0-13 7-10 L6-5 H-6Z M-7 9 L-5 4 H5 L7 9 Q0 13-7 9Z" fill="#344b50"/>
+          <rect x="-5.5" y="-5" width="11" height="9" rx="1.5" fill="#937248"/>
+          <path d="M-5-2H5 M-5 1H5"/>
+        </g>
+        <path d="M-8 15h4m8 0h4" stroke="#fff3c8" stroke-width="2"/>
+        <path d="M-8-16h3m10 0h3" stroke="#ad513b" stroke-width="2"/>
+      </g>
+    </svg>
     <section class="hero" id="top" aria-labelledby="name">
       <svg class="svg-defs" aria-hidden="true" focusable="false">
         <symbol id="expedition-car" viewBox="0 0 80 36">
@@ -295,6 +318,7 @@
     </section>
   </main>
   <nav class="journey-rail" aria-label="Expedition checkpoints">
+    <span class="journey-track" aria-hidden="true"><svg viewBox="0 0 80 36" focusable="false"><use href="#expedition-car"/></svg></span>
     <a href="#top" data-stop-title="Base camp"
       data-stop-description="Ride with me to Glacier Peak, then on to Ember Peak.">Start</a>
     <a href="#route" data-stop-title="The climb"

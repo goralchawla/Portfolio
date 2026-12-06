@@ -1523,3 +1523,40 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .trek-layout { padding-top: 22svh; gap: 2.25rem; }
   .trek-notes { padding-inline: 1rem; }
 }
+
+/* A single painted pass runs through the margins of the landscape chapters. */
+.home main { position: relative; }
+.alpine-road, .journey-track { display: none; }
+@media (min-width: 72rem) {
+  .motion-running .alpine-road {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    left: max(0px, calc((100% - var(--page-width)) / 4 - 30px));
+    width: 60px;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+  }
+  [data-road-vehicle] { filter: drop-shadow(1px 2px 2px #101c1da8); }
+}
+@media (max-width: 71.999rem) {
+  .motion-running .journey-track {
+    display: block;
+    position: absolute;
+    left: calc(.5rem + (100% - 1rem) / 12);
+    right: calc(.5rem + (100% - 1rem) / 12);
+    top: 0;
+    height: .76rem;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .journey-track svg {
+    position: absolute;
+    bottom: 0;
+    left: var(--journey-progress, 0%);
+    width: 2rem;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 1px 1px #101921);
+  }
+}

@@ -32,6 +32,19 @@ if (hero) {
     const title = link.dataset.stopTitle || link.textContent.trim();
     return node ? [{ node, link, title, description: link.dataset.stopDescription || '' }] : [];
   });
+  const road = document.querySelector('.alpine-road');
+  const vehicle = road.querySelector('[data-road-vehicle]');
+  const bend = road.querySelector('#pass-bend');
+  // Index the repeating bend by vertical distance, so the tyres follow its centre.
+  const bendLength = bend.getTotalLength();
+  const bendSamples = Array.from({ length: 451 }, (_, i) => bend.getPointAtLength(bendLength * i / 450));
+  const roadCentres = Array.from({ length: 451 }, (_, y) => {
+    const next = bendSamples.findIndex(point => point.y >= y);
+    if (next < 1) return 30;
+    const a = bendSamples[next - 1], b = bendSamples[next];
+    return a.x + (b.x - a.x) * (y - a.y) / (b.y - a.y);
+  });
+  const wideRoad = matchMedia('(min-width: 72rem)');
   const routeSegments = Math.max(1, routeStops.length - 1);
   const emberPeak = document.querySelector('#processlens');
   const rideDuration = 11_000;
@@ -142,6 +155,7 @@ if (hero) {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       if (!paused && !preferences.matches) drawWeather();
     }
+    scrolled = true;
     schedule();
   }
 
@@ -150,7 +164,7 @@ if (hero) {
     const focusLine = window.innerHeight * .44;
     header.classList.toggle('is-scrolled', bounds.bottom <= bar + 30);
     hero.classList.toggle('hero-outside', bounds.bottom <= 0);
-    root.classList.toggle('show-journey', bounds.bottom <= window.innerHeight * .72);
+    root.classList.add('show-journey');
 
     const railLine = bar + Math.min(window.innerHeight * .26, 142);
     const positions = routeStops.map(({ node }) => node.getBoundingClientRect().top);
@@ -161,6 +175,14 @@ if (hero) {
     const segmentProgress = next === undefined ? 0 : clamp((railLine - positions[currentIndex]) / Math.max(1, next - positions[currentIndex]));
     const scrollProgress = clamp((currentIndex + segmentProgress) / routeSegments);
     rail.style.setProperty('--journey-progress', `${scrollProgress * 100}%`);
+    if (wideRoad.matches && !paused && !preferences.matches) {
+      const roadBounds = road.getBoundingClientRect();
+      const sightline = innerHeight * (.34 + .28 * scrollProgress);
+      const y = Math.round(clamp(sightline - roadBounds.top, 0, roadBounds.height - 20));
+      const sample = y % 450;
+      const slope = (roadCentres[(sample + 1) % 450] - roadCentres[(sample + 449) % 450]) / 2;
+      vehicle.setAttribute('transform', `translate(${roadCentres[sample]} ${y}) rotate(${-Math.atan(slope) * 180 / Math.PI})`);
+    }
     routeStops.forEach(({ link }, i) => {
       if (i === currentIndex) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
