@@ -1537,21 +1537,44 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .home main { position: relative; isolation: isolate; }
 .pass-view { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; pointer-events: none; z-index: -1; background: #13212a; }
 .pass-panorama { display: block; width: 100%; height: 100%; }
-.home .hero, .home .section-work { background: transparent; }
+.home .hero { background: transparent; }
+.home .hero::after { mask-image: linear-gradient(#000 85%, transparent); }
 .home .hero-scene { display: none; }
 .home .hero-weather { opacity: .44; }
 .home .work-header { color: var(--cream); }
-.home .section-work { position: relative; background: linear-gradient(90deg,#081621d9,transparent 78%); }
+.home .section-work { position: relative; background: transparent; }
+.home .work-header { position: relative; isolation: isolate; }
+.home .work-header::before {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  background: linear-gradient(90deg, #081621e8, transparent 88%);
+  mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent);
+  content: "";
+}
 .home .summit-screen { display: none; }
 .home .summit-sequence { display: block; }
-.home .peak { background: transparent; }
-.home .peak-landscape, .home .chapter-scene {
-  mask-image: linear-gradient(90deg,#000 0%,#000b 38%,transparent 73%);
+.home .peak { background: transparent; border-top: 0; }
+.home .peak-scenery {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
-.home .summit-chapters > .peak > .peak-landscape { display: block; }
+.home :is(.peak-scenery, .chapter-scene) {
+  --scene-fade: linear-gradient(90deg, #000, #000b 38%, transparent 73%);
+  mask-image: var(--scene-fade), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+.home :is(.peak, .chapter-about, .chapter-contact)::after {
+  mask-image: linear-gradient(transparent, #000 22%, #000 82%, transparent);
+}
 .home .peak-layout { align-self: end; }
 .home .chapter-about, .home .chapter-contact { background: transparent; }
-.home .chapter-contact .chapter-scene { mask-image: linear-gradient(270deg,#000,transparent 74%); }
+
 .home .peak-layout, .home .about-layout { align-items: center; }
 @media (min-width: 44rem) {
   .home .peak-layout { grid-template-columns: minmax(0,32rem); align-content: center; gap: 1rem; }
@@ -1561,23 +1584,34 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .home .about-layout { grid-template-columns: minmax(0,34rem) minmax(0,12rem); gap: 2rem; }
   .home .about-portrait img { height: 15rem; }
   .home .contact-closing { justify-self: start; }
-  .home .chapter-contact .chapter-scene { mask-image: linear-gradient(90deg,#000,transparent 73%); }
 }
 @media (max-width: 43rem) {
   .home .peak, .home .chapter-about, .home .chapter-contact { padding-top: 35svh; }
   .home .peak-layout { padding-top: 2.4rem; }
   .home .peak, .home .chapter-about, .home .chapter-contact {
-    background: linear-gradient(0deg,#101d28 20%,#101d28dc 60%,transparent 79%);
+    background: transparent;
   }
-  .home .peak-landscape, .home .chapter-scene, .home .chapter-contact .chapter-scene {
-    mask-image: linear-gradient(0deg,#000a 25%,transparent 78%);
+  .home :is(.peak-scenery, .chapter-scene) {
+    --scene-fade: linear-gradient(0deg, #000a 25%, transparent 78%);
   }
   .home .hero { min-height: max(100svh,39rem); }
 }
 
 .home .intro-track { visibility: hidden; }
 @media (max-width: 43rem) {
-  .home .chapter-about::after, .home .chapter-contact::after {
-    background: linear-gradient(0deg,#101d28eb 10%,#101d285e 62%,transparent 77%);
+  .home :is(.peak, .chapter-about, .chapter-contact)::after {
+    display: block;
+    background: linear-gradient(0deg, transparent, #101d28f5 20%, #101d28dd 58%, transparent 81%);
+  }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+    animation-timing-function: ease-in-out;
   }
 }
