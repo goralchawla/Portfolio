@@ -60,3 +60,8 @@ Edit the skills and profile links directly in `index.html`. Preview the homepage
 ## GitHub
 
 The source is [goralchawla/Portfolio](https://github.com/goralchawla/Portfolio). For GitHub Pages, publish the root of the branch that contains `index.html`.
+
+
+
+## Live Link
+[portfolio/goralchawla](https://goralchawla-portfolio.vercel.app/)
