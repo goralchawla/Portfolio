@@ -219,7 +219,6 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   57% { opacity: 1; transform: translate3d(0,-.035em,0); text-shadow: 0 0 .22em #ffd39976; clip-path: inset(-15% -20%); }
   100% { opacity: 1; transform: none; text-shadow: none; clip-path: inset(-18% -20%); }
 }
-.hero-lead { max-width: 32ch; margin: 1.15rem 0 1.4rem; font-size: clamp(1rem, 2vw, 1.22rem); color: #fff7e9; }
 
 .button {
   display: inline-flex;
@@ -387,7 +386,6 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   .hero::after { background: linear-gradient(155deg, #071018d1, #0710182c 55%, #0710188f 77%), linear-gradient(0deg, #071018e0, transparent 43%); }
   .mist-high { top: 25%; width: 88%; }
   .mist-low { top: 52%; width: 95%; }
-  .hero-lead { max-width: 27ch; }
   .peak { min-height: min(51rem, 103svh); }
   .peak-layout { grid-template-columns: minmax(0, 1fr); padding-top: clamp(10rem, 42vw, 15rem); padding-bottom: 2rem; }
   .peak::after { background: linear-gradient(0deg, #08121afe 2%, #08121ad1 44%, transparent 87%); }
@@ -541,7 +539,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .motion-enabled .peak::before { animation: drift-mist 11s ease-in-out infinite alternate paused; }
 .motion-running .peak[data-in-view]::before { animation-play-state: running; }
 
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; }
+.hero-actions { margin-top: clamp(1.15rem, 3vh, 1.9rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; }
 .hero-work { padding-block: .55rem; color: var(--cream); font-size: .9rem; font-weight: 700; }
 .drive-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(15rem, 1.08fr); align-items: center; gap: clamp(1rem, 4vw, 3.6rem); margin-top: clamp(1.2rem, 4vw, 2.4rem); }
 .drive-notes {
@@ -1664,7 +1662,6 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (width < 44rem) {
   .home .peak h3 { font-size: clamp(2rem, 10.25vw, 4.25rem); }
-  .home .hero-lead { max-width: 31ch; }
   .home .work-shortcuts { gap: .8rem; font-size: clamp(.84rem, 4vw, 1rem); }
   .home .work-header { padding-block: 2.25rem .8rem; }
   .home .section-contact { padding-top: clamp(5.25rem, 35svh - 7rem, 11rem); }
@@ -1703,7 +1700,6 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (width < 44rem) and (height < 41rem) {
   .hero-content { padding-top: calc(var(--header-height) + 1.75rem); }
   .hero-role { margin-bottom: .95rem; }
-  .hero-lead { margin-block: .9rem 1rem; }
   .home .peak h3 { margin-block: .55rem .7rem; }
   .home .peak-actions { margin-top: .6rem; }
   .home .peak-description { font-size: .95rem; }
