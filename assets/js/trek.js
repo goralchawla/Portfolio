@@ -43,3 +43,58 @@ const arrivals = new IntersectionObserver(entries => {
   }
 }, { threshold: .12 });
 document.querySelectorAll('.trek-stage, .flow-step, .contribution-list li').forEach(item => arrivals.observe(item));
+
+// With no script, each screenshot remains an ordinary link to its full-size image.
+const preview = document.querySelector('.preview');
+if (preview) {
+  const frames = [...preview.querySelectorAll('[data-view]')];
+  const options = preview.querySelector('.preview-options');
+  const viewer = document.querySelector('.image-viewer');
+  const buttons = frames.map((frame, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = frame.dataset.view;
+    button.addEventListener('click', () => select(index));
+    options.append(button);
+    return button;
+  });
+
+  function select(index) {
+    frames.forEach((frame, i) => {
+      frame.hidden = index !== i;
+      buttons[i].setAttribute('aria-pressed', String(i === index));
+    });
+  }
+  select(0);
+  options.hidden = buttons.length < 2;
+  // The static layout stacks the images. Recalculate after the preview collapses.
+  scheduleUpdate();
+  new ResizeObserver(scheduleUpdate).observe(masthead);
+
+  if (viewer?.showModal) {
+    const zoom = viewer.querySelector('[data-zoom]');
+    const scroll = viewer.querySelector('.viewer-scroll');
+    function magnify(active) {
+      zoom.setAttribute('aria-pressed', String(active));
+      zoom.textContent = active ? 'Fit image' : 'Zoom in';
+      scroll.classList.toggle('magnified', active);
+      scroll.scrollTo(0, 0);
+    }
+    zoom.addEventListener('click', () => magnify(!scroll.classList.contains('magnified')));
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+    for (const frame of frames) {
+      const link = frame.querySelector('a');
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        viewer.querySelector('#viewer-label').textContent = frame.dataset.view;
+        scroll.replaceChildren(link.querySelector('img').cloneNode());
+        viewer.showModal();
+        magnify(false);
+      });
+    }
+  }
+}

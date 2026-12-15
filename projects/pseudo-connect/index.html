@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pseudo Connect, a college Q&amp;A portal featured in Goral Chawla’s portfolio.">
+  <meta name="description" content="Goral Chawla’s Flask and SQLite campus Q&amp;A portal. See how a single question looks to a student, teacher and moderator.">
   <title>Pseudo Connect | Goral Chawla</title>
   <link rel="preload" href="../../assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/site.css?v=summit-notes">
@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#12232f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pseudo Connect | Goral Chawla">
-  <meta property="og:description" content="Pseudo Connect, a college Q&amp;A portal featured in Goral Chawla’s portfolio.">
+  <meta property="og:description" content="Goral Chawla’s Flask and SQLite campus Q&amp;A portal. See how a single question looks to a student, teacher and moderator.">
   <meta property="og:url" content="https://goralchawla-portfolio.vercel.app/projects/pseudo-connect/">
   <meta property="og:image" content="https://goralchawla-portfolio.vercel.app/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -36,10 +36,42 @@
     <article class="case-study-article">
       <div class="case-masthead">
         <img src="../../assets/img/peak-glacier.jpg" alt="" width="1550" height="872" decoding="async">
-        <a class="back-link" href="../../#work">← Selected work</a>
-        <p class="eyebrow">Glacier Peak expedition</p>
-        <h1>Pseudo Connect</h1>
-        <p class="case-study-lead">Students can ask teachers a question under an alias. Administrators can still identify the account for moderation.</p>
+        <div class="case-intro">
+          <a class="back-link" href="../../#work">← Selected work</a>
+          <p class="eyebrow">Glacier Peak</p>
+          <h1>Pseudo Connect</h1>
+          <p class="case-study-lead">I built a campus Q&amp;A portal where students can ask a teacher a question under an alias. Administrators can still trace a post if it needs review.</p>
+          <p class="case-role">Full-stack development · Flask · SQLite</p>
+          <div class="case-links">
+            <a href="#summit">My commits <span aria-hidden="true">↓</span></a>
+            <a href="https://github.com/goralchawla/pseudo-connect">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <section class="preview" id="preview" aria-labelledby="preview-title">
+          <h2 id="preview-title" class="sr-only">Pseudo Connect screenshots</h2>
+          <div class="preview-options" role="group" aria-label="Choose a screenshot" hidden></div>
+          <figure class="preview-frame" data-view="Student">
+            <a href="./images/student.webp" aria-label="Enlarge student screenshot">
+              <img src="./images/student.webp" width="1440" height="900" alt="Four subjects and a Java question posted under the alias Maple Drift." decoding="async">
+              <span aria-hidden="true">⤢</span>
+            </a>
+            <figcaption>Demo account · The student chooses a subject and can post under an alias.</figcaption>
+          </figure>
+          <figure class="preview-frame" data-view="Teacher">
+            <a href="./images/teacher.webp" aria-label="Enlarge teacher screenshot">
+              <img src="./images/teacher.webp" width="1440" height="900" alt="A Java teacher sees Maple Drift above the same ArrayList question and can reply." decoding="async">
+              <span aria-hidden="true">⤢</span>
+            </a>
+            <figcaption>Demo account · The teacher sees Maple Drift in place of the student’s name.</figcaption>
+          </figure>
+          <figure class="preview-frame" data-view="Admin">
+            <a href="./images/admin.webp" aria-label="Enlarge admin screenshot">
+              <img src="./images/admin.webp" width="1440" height="900" alt="A moderator can match the alias to a sample student and hide or clear the post." decoding="async">
+              <span aria-hidden="true">⤢</span>
+            </a>
+            <figcaption>Demo account · The moderator can check the author and hide an abusive post.</figcaption>
+          </figure>
+        </section>
       </div>
 
       <div class="trek-panorama" aria-hidden="true">
@@ -49,69 +81,71 @@
       <div class="trek-layout">
         <nav class="trek-route" aria-label="Glacier Peak trekking route">
           <strong>Glacier Peak trail</strong>
-          <a href="#base-camp"><span>Base camp</span>The problem</a>
-          <a href="#ridgeline"><span>Ridgeline</span>Question flow</a>
-          <a href="#summit"><span>Summit</span>Implementation notes</a>
+          <a href="#base-camp"><span>Base camp</span>Who can see the name?</a>
+          <a href="#ridgeline"><span>Ridgeline</span>One question, three views</a>
+          <a href="#summit"><span>Summit</span>What I built</a>
         </nav>
         <div class="trek-notes">
-      <section class="trek-stop" id="base-camp">
-        <p class="trek-stage">Base camp</p>
-        <h2>The problem</h2>
-      <p>Attaching a name to every question can make it harder to speak up in class. Pseudo Connect uses a college email for sign-in and shows teachers an alias alongside each question.</p>
-
-      </section>
-      <section class="trek-stop" id="ridgeline">
-        <p class="trek-stage">Ridgeline</p>
-        <h2>Question flow</h2>
-      <figure class="flow-figure">
-        <img
-          class="flow-plate"
-          src="./cover.svg"
-          alt="Illustration of Pseudo Connect student sign-in, subject selection, alias posting, and admin moderation."
-          width="640"
-          height="400"
-          decoding="async"
-        >
-        <ol class="flow-diagram">
-          <li class="flow-step">
-            <span class="flow-badge">01 · Sign in</span>
-            <strong>College email access</strong>
-            <p>Students sign in with a registered <code>@college.edu</code> account.</p>
-          </li>
-          <li class="flow-step">
-            <span class="flow-badge">02 · Ask</span>
-            <strong>Subject &amp; alias</strong>
-            <p>Students choose a subject (Java, Web Dev, Maths, or Physics) and post under an alias visible to teachers.</p>
-          </li>
-          <li class="flow-step">
-            <span class="flow-badge">03 · Moderate</span>
-            <strong>Admin oversight</strong>
-            <p>Admins can view the real identity behind an alias so misuse or foul language can be handled.</p>
-          </li>
-        </ol>
-        <figcaption class="flow-caption">The subject determines which teachers see the question. Teachers see an alias, while administrators can look up the student behind it.</figcaption>
-      </figure>
-
-      </section>
-      <section class="trek-stop" id="summit">
-        <p class="trek-stage">Summit</p>
-        <h2>Implementation notes</h2>
-      <p>The repository runs as a Python web application (<code>app.py</code>) backed by a local SQLite database (<code>data/pseudo_connect.db</code>) with separate demo roles for students, subject faculty, and admins.</p>
-
-      </section>
-      <div class="case-study-actions">
-        <a class="button" href="https://github.com/goralchawla/pseudo-connect">View source on GitHub</a>
-        <a class="back-link" href="../../#work">&larr; Back to Selected Work</a>
-      </div>
-      <a class="next-peak" href="../processlens/">Explore Ember Peak · ProcessLens →</a>
+          <section class="trek-stop" id="base-camp">
+            <p class="trek-stage">Base camp</p>
+            <h2>Who can see the name?</h2>
+            <p>A student might be comfortable asking about a Java collection but hesitate to attach their name to the question. I made the alias optional for each post, so the student controls what their teacher sees.</p>
+            <p>The account still matters. I linked each question to its author in SQLite and built separate views for students, teachers and administrators.</p>
+          </section>
+          <section class="trek-stop" id="ridgeline">
+            <p class="trek-stage">Ridgeline</p>
+            <h2>One question, three views</h2>
+            <ol class="flow-diagram">
+              <li class="flow-step">
+                <strong>01 · Ask</strong>
+                <p>The student selects Java and asks why an ArrayList grows. In the demo, their alias is Maple Drift.</p>
+              </li>
+              <li class="flow-step">
+                <strong>02 · Reply</strong>
+                <p>The question lands in the Java inbox. The teacher can reply, and a follow-up reopens the same thread.</p>
+              </li>
+              <li class="flow-step">
+                <strong>03 · Moderate</strong>
+                <p>An admin can see both the account and alias. Hiding the post removes it from the teacher’s inbox.</p>
+              </li>
+            </ol>
+            <a class="field-link" href="#preview">Compare the three screens ↑</a>
+          </section>
+          <section class="trek-stop" id="summit">
+            <p class="trek-stage">Summit</p>
+            <h2>What I built</h2>
+            <ul class="contribution-list">
+              <li>
+                <a href="https://github.com/goralchawla/pseudo-connect/commit/a558240500c1e24b739c0716bbd38fe99a031ab9">Portal and database <span aria-hidden="true">↗</span></a>
+                <p>I wrote the Flask routes, designed the SQLite tables and built the question, reply and moderation screens.</p>
+              </li>
+              <li>
+                <a href="https://github.com/goralchawla/pseudo-connect/commit/772a5a6474030b34f1311eaaf8b0001396617250">Interface redesign <span aria-hidden="true">↗</span></a>
+                <p>I restyled the subject picker, inbox and thread views so each role has a distinct place to work.</p>
+              </li>
+            </ul>
+          </section>
+          <div class="case-study-actions">
+            <a class="button" href="https://github.com/goralchawla/pseudo-connect">View source on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="back-link" href="../../#work">← Selected work</a>
+          </div>
+          <a class="next-peak" href="../processlens/">Next project · ProcessLens <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
   </main>
+  <dialog class="image-viewer" aria-labelledby="viewer-label">
+    <div class="viewer-bar">
+      <strong id="viewer-label">Screenshot</strong>
+      <button type="button" data-zoom aria-pressed="false">Zoom in</button>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="viewer-scroll" tabindex="0" aria-label="Screenshot detail"></div>
+  </dialog>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>Goral Chawla</span>
-      <span>Travel-themed portfolio</span>
+      <a href="../../">Goral Chawla</a>
+      <a href="../../#contact">Contact me ↗</a>
     </div>
   </footer>
   <script type="module" src="../../assets/js/trek.js?v=summit-notes"></script>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Goral Chawla’s ProcessLens contributions, including workspace UI, analytics views, local procurement preview, and live dataset integration.">
+  <meta name="description" content="Four merged pull requests by Goral Chawla on the ProcessLens analytics workspace, including a procurement preview and live dataset selection.">
   <title>ProcessLens | Goral Chawla</title>
   <link rel="preload" href="../../assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/site.css?v=summit-notes">
@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#12232f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ProcessLens | Goral Chawla">
-  <meta property="og:description" content="Goral Chawla’s ProcessLens contributions, including workspace UI, analytics views, local procurement preview, and live dataset integration.">
+  <meta property="og:description" content="Four merged pull requests by Goral Chawla on the ProcessLens analytics workspace, including a procurement preview and live dataset selection.">
   <meta property="og:url" content="https://goralchawla-portfolio.vercel.app/projects/processlens/">
   <meta property="og:image" content="https://goralchawla-portfolio.vercel.app/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -36,10 +36,42 @@
     <article class="case-study-article">
       <div class="case-masthead">
         <img src="../../assets/img/peak-ember.jpg" alt="" width="1550" height="872" decoding="async">
-        <a class="back-link" href="../../#work">← Selected work</a>
-        <p class="eyebrow">Ember Peak expedition</p>
-        <h1>ProcessLens</h1>
-        <p class="case-study-lead">I redesigned the analytics workspace and connected its views to live datasets. My four merged pull requests also cover onboarding and a procurement preview.</p>
+        <div class="case-intro">
+          <a class="back-link" href="../../#work">← Selected work</a>
+          <p class="eyebrow">Ember Peak</p>
+          <h1>ProcessLens</h1>
+          <p class="case-study-lead">I redesigned the analytics workspace and connected its screens to live datasets. Switching workbooks now clears the previous case while keeping the new selection across refreshes.</p>
+          <p class="case-role">Frontend contributor · Next.js · TypeScript</p>
+          <div class="case-links">
+            <a href="#summit">4 merged PRs <span aria-hidden="true">↓</span></a>
+            <a href="https://github.com/Jainabhi90/processlens">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <section class="preview" id="preview" aria-labelledby="preview-title">
+          <h2 id="preview-title" class="sr-only">ProcessLens screenshots</h2>
+          <div class="preview-options" role="group" aria-label="Choose a screenshot" hidden></div>
+          <figure class="preview-frame" data-view="Overview">
+            <a href="./images/procurement.webp" aria-label="Enlarge overview screenshot">
+              <img src="./images/procurement.webp" width="1440" height="956" alt="Procurement dashboard with cycle times and payment bottlenecks for 125 sample cases." decoding="async">
+              <span aria-hidden="true">⤢</span>
+            </a>
+            <figcaption>Sample workbook · The procurement preview shows 119 completed cases and 6 still open.</figcaption>
+          </figure>
+          <figure class="preview-frame" data-view="Before switch">
+            <a href="./images/case-detail.webp" aria-label="Enlarge before switch screenshot">
+              <img src="./images/case-detail.webp" width="1440" height="956" alt="Case C001 timeline with seven activities, wait times and the observed process path." decoding="async">
+              <span aria-hidden="true">⤢</span>
+            </a>
+            <figcaption>Sample workbook · Procurement case C001 took 712 minutes. Budget review had the longest wait.</figcaption>
+          </figure>
+          <figure class="preview-frame" data-view="After switch">
+            <a href="./images/case-incidents.webp" aria-label="Enlarge after switch screenshot">
+              <img src="./images/case-incidents.webp" width="1440" height="956" alt="The IT incidents ledger shows a different C001 with an elapsed time of 1,814 minutes." decoding="async">
+              <span aria-hidden="true">⤢</span>
+            </a>
+            <figcaption>Sample workbook · Switching to IT opens its case list. Its C001 took 1,814 minutes.</figcaption>
+          </figure>
+        </section>
       </div>
 
       <div class="trek-panorama" aria-hidden="true">
@@ -49,79 +81,67 @@
       <div class="trek-layout">
         <nav class="trek-route" aria-label="Ember Peak trekking route">
           <strong>Ember Peak trail</strong>
-          <a href="#base-camp"><span>Base camp</span>How a dataset moves through the workspace</a>
-          <a href="#summit"><span>Summit</span>My contributions</a>
+          <a href="#base-camp"><span>Base camp</span>Keeping views in sync</a>
+          <a href="#ridgeline"><span>Ridgeline</span>From overview to one case</a>
+          <a href="#summit"><span>Summit</span>Four merged pull requests</a>
         </nav>
         <div class="trek-notes">
-      <section class="trek-stop" id="base-camp">
-        <p class="trek-stage">Base camp</p>
-        <h2>How a dataset moves through the workspace</h2>
-      <figure class="flow-figure">
-        <img
-          class="flow-plate"
-          src="./cover.svg"
-          alt="Workflow illustration showing the ProcessLens DatasetSelector feeding the Overview KPIs and Cases views."
-          width="640"
-          height="400"
-          decoding="async"
-        >
-        <ol class="flow-diagram">
-          <li class="flow-step">
-            <span class="flow-badge">01 · Select</span>
-            <strong>Live dataset selector</strong>
-            <p><code>DatasetSelector</code> fetches available datasets from <code>GET /api/v1/datasets</code> and persists valid selections in <code>sessionStorage</code>.</p>
-          </li>
-          <li class="flow-step">
-            <span class="flow-badge">02 · Sync</span>
-            <strong>Shared workspace state</strong>
-            <p><code>WorkspaceDatasetProvider</code> tracks loading, empty, error, and ready states and clears stale case state when switching datasets.</p>
-          </li>
-          <li class="flow-step">
-            <span class="flow-badge">03 · Explore</span>
-            <strong>Overview &amp; case views</strong>
-            <p>The active dataset drives the Overview summary and the Cases, Case Detail, Compliance, and Benchmark views.</p>
-          </li>
-        </ol>
-        <figcaption class="flow-caption">Changing datasets clears the previous case selection so the next view opens with the right data.</figcaption>
-      </figure>
-
-      </section>
-      <section class="trek-stop" id="summit">
-        <p class="trek-stage">Summit</p>
-        <h2>My contributions</h2>
-      <ul class="contribution-list">
-        <li>
-          <strong>Workspace UI &amp; frontend redesign</strong> — Built the responsive <code>WorkspaceShell</code> (sidebar, mobile focus-trapped drawer, and active-route highlighting), reusable typed UI primitives (<code>KpiCard</code>, <code>StatusLabel</code>, loading/empty/error states), and the shared <code>WorkspaceDatasetProvider</code>.
-          <a href="https://github.com/Jainabhi90/processlens/pull/12">PR #12</a>
-        </li>
-        <li>
-          <strong>Analytics views &amp; onboarding</strong> — Redesigned the workspace shell and header <code>DatasetSelector</code>, added an onboarding <code>ActionPanel</code> for workbook import, and updated Overview, Imports, Cases, Case Detail, Compliance, and Benchmark views with shared panels.
-          <a href="https://github.com/Jainabhi90/processlens/pull/15">PR #15</a>
-        </li>
-        <li>
-          <strong>Local procurement preview</strong> — Refreshed workspace navigation and Overview styling and added an opt-in procurement preview rendered from local aggregate data while preserving keyboard navigation and responsive layouts.
-          <a href="https://github.com/Jainabhi90/processlens/pull/19">PR #19</a>
-        </li>
-        <li>
-          <strong>Live dataset API integration</strong> — Connected <code>WorkspaceDatasetProvider</code> and <code>DatasetSelector</code> to <code>GET /api/v1/datasets</code>, handling loading, empty, error, and ready states and keeping overview and case routes synchronized with the selected dataset.
-          <a href="https://github.com/Jainabhi90/processlens/pull/30">PR #30</a>
-        </li>
-      </ul>
-
-      </section>
-      <div class="case-study-actions">
-        <a class="button" href="https://github.com/Jainabhi90/processlens">View project on GitHub</a>
-        <a class="back-link" href="../../#work">&larr; Back to Selected Work</a>
-      </div>
-      <a class="next-peak" href="../pseudo-connect/">Explore Glacier Peak · Pseudo Connect →</a>
+          <section class="trek-stop" id="base-camp">
+            <p class="trek-stage">Base camp</p>
+            <h2>Keeping views in sync</h2>
+            <p>Two sample workbooks both have a case called C001. In procurement it took 712 minutes. In IT it took 1,814. Keeping the same case open after a switch would silently change what the analyst was looking at.</p>
+            <p>I moved the selection into shared workspace state. The selector loads available datasets from <code>GET /api/v1/datasets</code>, remembers a valid selection for the session and returns the analyst to the new case list when the workbook changes.</p>
+          </section>
+          <section class="trek-stop" id="ridgeline">
+            <p class="trek-stage">Ridgeline</p>
+            <h2>From overview to one case</h2>
+            <p>The demo workbook contains 125 sample procurement cases. In the preview, payment approval has the longest median wait. In one particular case, C001, the longest wait is budget review.</p>
+            <p>The overview helps an analyst choose where to look. The case timeline lets them check whether that pattern holds for an individual request.</p>
+            <a class="field-link" href="#preview">Explore the sample screens ↑</a>
+          </section>
+          <section class="trek-stop" id="summit">
+            <p class="trek-stage">Summit</p>
+            <h2>Four merged pull requests</h2>
+            <ul class="contribution-list">
+              <li>
+                <a href="https://github.com/Jainabhi90/processlens/pull/12">PR #12 · Workspace layout <span aria-hidden="true">↗</span></a>
+                <p>I built a responsive sidebar, a keyboard-accessible mobile drawer and reusable components for metrics and loading states.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Jainabhi90/processlens/pull/15">PR #15 · Analytics and onboarding <span aria-hidden="true">↗</span></a>
+                <p>I added a workbook import prompt and brought the overview, cases, compliance and benchmark screens into the same layout.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Jainabhi90/processlens/pull/19">PR #19 · Procurement preview <span aria-hidden="true">↗</span></a>
+                <p>I built a local preview so people can explore case outcomes, cycle times and bottlenecks using a sample workbook.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Jainabhi90/processlens/pull/30">PR #30 · Live datasets <span aria-hidden="true">↗</span></a>
+                <p>I connected the selector to the API, cleared stale case details on dataset changes and added exports for filtered results.</p>
+              </li>
+            </ul>
+          </section>
+          <div class="case-study-actions">
+            <a class="button" href="https://github.com/Jainabhi90/processlens">View source on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="back-link" href="../../#work">← Selected work</a>
+          </div>
+          <a class="next-peak" href="../pseudo-connect/">Next project · Pseudo Connect <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
   </main>
+  <dialog class="image-viewer" aria-labelledby="viewer-label">
+    <div class="viewer-bar">
+      <strong id="viewer-label">Screenshot</strong>
+      <button type="button" data-zoom aria-pressed="false">Zoom in</button>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="viewer-scroll" tabindex="0" aria-label="Screenshot detail"></div>
+  </dialog>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>Goral Chawla</span>
-      <span>Travel-themed portfolio</span>
+      <a href="../../">Goral Chawla</a>
+      <a href="../../#contact">Contact me ↗</a>
     </div>
   </footer>
   <script type="module" src="../../assets/js/trek.js?v=summit-notes"></script>
