@@ -26,7 +26,12 @@ if (hero) {
   const body = car.querySelector('[data-car-body]');
   const shadow = car.querySelector('[data-car-shadow]');
   const length = ascent.getTotalLength();
-  const climbAngle = 12 * Math.PI / 180;
+  // Project the road and its landscape together, keeping the SUV at its own aspect ratio.
+  const terrain = panorama.querySelector('[data-pass-terrain]');
+  const riseScale = 1.32;
+  const terrainHeight = terrain.height.baseVal.value * riseScale;
+  terrain.setAttribute('transform', `scale(1 ${riseScale})`);
+  const climbAngle = 20 * Math.PI / 180;
 
   // Average orientation along the road, so a tight bend changes the steering
   // gradually while the wheels stay on the original path in either direction.
@@ -36,10 +41,11 @@ if (hero) {
     const before = ascent.getPointAtLength(Math.max(0, distance - 2));
     const after = ascent.getPointAtLength(Math.min(length, distance + 2));
     const dx = after.x - before.x;
-    const rise = Math.max(0, before.y - after.y);
+    const rise = Math.max(0, before.y - after.y) * riseScale;
     const slope = Math.atan2(rise, Math.abs(dx));
+    // Let the nose settle into each switchback as the car turns away from the camera.
     const grade = slope / climbAngle;
-    const pitch = -Math.cos(slope) * Math.sign(dx) * slope / (1 + grade ** 6) ** (1 / 6);
+    const pitch = -Math.cos(slope) * Math.sign(dx) * slope / (1 + grade ** 8) ** (1 / 8);
     const forward = dx * Math.cos(pitch) - rise * Math.sin(pitch);
     const receding = -rise * Math.cos(pitch) - dx * Math.sin(pitch);
     // Keep the heading on the uphill half-circle across both sides of a turn.
@@ -49,6 +55,7 @@ if (hero) {
 
   function drivePass(progress) {
     const point = ascent.getPointAtLength(length * progress);
+    const roadY = point.y * riseScale;
     const center = progress * sampleCount;
     const radius = 18;
     let pitch = 0;
@@ -67,14 +74,18 @@ if (hero) {
     const tile = (Math.round(yaw * frames / (2 * Math.PI)) + frames) % frames;
     body.setAttribute('viewBox', `${(tile % 12) * 144} ${Math.floor(tile / 12) * 144} 144 144`);
     shadow.setAttribute('transform', `rotate(${Math.atan2(.45 * Math.sin(yaw), -Math.cos(yaw)) * 180 / Math.PI})`);
-    const depth = 1 - .71 * progress;
-    car.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${pitch * 180 / Math.PI}) scale(${depth})`);
+    const depth = 1.08 - .75 * progress;
+    car.setAttribute('transform', `translate(${point.x} ${roadY}) rotate(${pitch * 180 / Math.PI}) scale(${depth})`);
 
     const w = panorama.clientWidth, h = panorama.clientHeight;
-    const scale = Math.max(w / 600, h / 337) * (1.12 + .74 * progress);
+    // Leave room for the sunset before tracking in toward the first bend.
+    const zoom = w < 680 ? 1.12 + .74 * progress : 1.01 + .85 * progress;
+    const scale = Math.max(w / 600, h / 337) * zoom;
     const cameraX = clamp(point.x - w / scale * (w < 680 ? .55 : .78), 0, 600 - w / scale);
-    const framing = w < 680 ? .74 - .40 * clamp(progress / .18) : .56;
-    const cameraY = clamp(point.y - h / scale * framing, 0, 337 - h / scale);
+    const entry = clamp(progress / .22);
+    const easedEntry = entry * entry * (3 - 2 * entry);
+    const framing = w < 680 ? .74 - .40 * easedEntry : .86 - .30 * easedEntry;
+    const cameraY = clamp(roadY - h / scale * framing, 0, terrainHeight - h / scale);
     panorama.setAttribute('viewBox', `${cameraX} ${cameraY} ${w / scale} ${h / scale}`);
   }
   const routeSegments = Math.max(1, routeStops.length - 1);
