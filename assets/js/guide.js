@@ -6,22 +6,22 @@ const dispatches = {
   },
   'pseudo-connect': {
     place: 'Glacier Peak',
-    message: 'At the first stop, Pseudo Connect lets students ask course questions under an alias. Ember Peak is up next.',
+    message: 'Compare one Java question across the student, teacher and admin screens in Pseudo Connect.',
     next: ['processlens', 'Go to Ember Peak'],
   },
   processlens: {
     place: 'Ember Peak',
-    message: 'Look for the four merged pull requests in the ProcessLens case study. They trace the workspace redesign and live data integration.',
+    message: 'Compare two workbooks in ProcessLens, then explore my four merged pull requests.',
     next: ['contact', 'Go to the overlook'],
   },
   about: {
     place: 'The ridge',
-    message: 'Read about my work and the tools I use, then head to Glacier Peak for the first project.',
+    message: 'See the tools I use, then head to Glacier Peak for my campus Q&A project.',
     next: ['pseudo-connect', 'Go to Glacier Peak'],
   },
   contact: {
     place: 'The overlook',
-    message: 'You made it to the overlook. Stay in touch on LinkedIn, or see what I’m working on through GitHub and LeetCode.',
+    message: 'Message me on LinkedIn or visit my GitHub and LeetCode profiles.',
     next: ['top', 'Return to base camp'],
   },
 };
