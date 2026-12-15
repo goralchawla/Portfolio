@@ -1564,6 +1564,13 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   overflow: hidden;
   pointer-events: none;
 }
+/* Keep the mask inside the section and overscan only the moving image. */
+.home [data-landscape] .chapter-scene { inset-block: 0; }
+.home [data-landscape] .chapter-scene img {
+  position: absolute;
+  inset-block: -54px;
+  height: calc(100% + 108px);
+}
 .home :is(.peak-scenery, .chapter-scene) {
   --scene-fade: linear-gradient(90deg, #000, #000b 38%, transparent 73%);
   mask-image: var(--scene-fade), linear-gradient(transparent, #000 18%, #000 82%, transparent);

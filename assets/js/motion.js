@@ -1,5 +1,5 @@
 import { setupNameReveal } from './intro.js?v=hero-controls';
-import { setupTrailGuide } from './guide.js?v=arrival';
+import { setupTrailGuide } from './guide.js?v=field-journal';
 
 const hero = document.querySelector('.hero');
 
@@ -141,7 +141,7 @@ if (hero) {
       }
     }
 
-    const active = [work, about, contact].filter((section) => section.getBoundingClientRect().top < bar + focusLine).at(-1);
+    const active = [about, work, contact].filter((section) => section.getBoundingClientRect().top < bar + focusLine).at(-1);
     for (const link of nav) {
       if (active && link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

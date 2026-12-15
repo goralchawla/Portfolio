@@ -1,8 +1,8 @@
 const dispatches = {
   top: {
     place: 'Base camp',
-    message: 'Follow the road to Glacier Peak for Pseudo Connect, then Ember Peak for ProcessLens.',
-    next: ['pseudo-connect', 'Go to Glacier Peak'],
+    message: 'Start at the Field Journal, then explore the two project peaks.',
+    next: ['about', 'Visit the Field Journal'],
   },
   'pseudo-connect': {
     place: 'Glacier Peak',
@@ -12,12 +12,12 @@ const dispatches = {
   processlens: {
     place: 'Ember Peak',
     message: 'Look for the four merged pull requests in the ProcessLens case study. They trace the workspace redesign and live data integration.',
-    next: ['about', 'Meet the developer'],
+    next: ['contact', 'Go to the overlook'],
   },
   about: {
     place: 'The ridge',
-    message: 'This is where you can see the tools behind the journey. The overlook has links to my code and profiles.',
-    next: ['contact', 'Go to the overlook'],
+    message: 'Read about my work and the tools I use, then head to Glacier Peak for the first project.',
+    next: ['pseudo-connect', 'Go to Glacier Peak'],
   },
   contact: {
     place: 'The overlook',
