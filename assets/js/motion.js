@@ -26,6 +26,7 @@ if (hero) {
   const body = car.querySelector('[data-car-body]');
   const shadow = car.querySelector('[data-car-shadow]');
   const length = ascent.getTotalLength();
+  const climbAngle = 12 * Math.PI / 180;
 
   function drivePass(progress) {
     const distance = length * progress;
@@ -34,14 +35,20 @@ if (hero) {
     const after = ascent.getPointAtLength(Math.min(length, distance + 3.5));
     const dx = after.x - before.x;
     const dy = after.y - before.y;
-    // Undo the camera elevation's foreshortening before selecting the model view.
-    const yaw = Math.atan2(dy / .45, -dx);
+    // Split the photographed slope into uphill pitch and the turn seen from above.
+    // Ease the pitch through zero when the SUV points away at a hairpin.
+    const direction = -dx / (Math.hypot(dx, dy) || 1);
+    const slope = Math.atan2(Math.max(0, -dy), Math.abs(dx));
+    const pitch = direction * Math.min(climbAngle, slope);
+    const forward = dx * Math.cos(pitch) + dy * Math.sin(pitch);
+    const receding = dy * Math.cos(pitch) - dx * Math.sin(pitch);
+    const yaw = Math.atan2(receding / .45, -forward);
     const frames = 96;
     const tile = (Math.round(yaw * frames / (2 * Math.PI)) + frames) % frames;
     body.setAttribute('viewBox', `${(tile % 12) * 144} ${Math.floor(tile / 12) * 144} 144 144`);
-    shadow.setAttribute('transform', `rotate(${Math.atan2(dy, dx) * 180 / Math.PI})`);
+    shadow.setAttribute('transform', `rotate(${Math.atan2(receding, forward) * 180 / Math.PI})`);
     const depth = 1 - .71 * progress;
-    car.setAttribute('transform', `translate(${point.x} ${point.y}) scale(${depth})`);
+    car.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${pitch * 180 / Math.PI}) scale(${depth})`);
 
     const w = panorama.clientWidth, h = panorama.clientHeight;
     const scale = Math.max(w / 600, h / 337) * (1.12 + .74 * progress);
