@@ -28,25 +28,45 @@ if (hero) {
   const length = ascent.getTotalLength();
   const climbAngle = 12 * Math.PI / 180;
 
-  function drivePass(progress) {
-    const distance = length * progress;
-    const point = ascent.getPointAtLength(distance);
-    const before = ascent.getPointAtLength(Math.max(0, distance - 3.5));
-    const after = ascent.getPointAtLength(Math.min(length, distance + 3.5));
+  // Average orientation along the road, so a tight bend changes the steering
+  // gradually while the wheels stay on the original path in either direction.
+  const sampleCount = Math.ceil(length * 2);
+  const poses = Array.from({ length: sampleCount + 1 }, (_, i) => {
+    const distance = length * i / sampleCount;
+    const before = ascent.getPointAtLength(Math.max(0, distance - 2));
+    const after = ascent.getPointAtLength(Math.min(length, distance + 2));
     const dx = after.x - before.x;
-    const dy = after.y - before.y;
-    // Split the photographed slope into uphill pitch and the turn seen from above.
-    // Ease the pitch through zero when the SUV points away at a hairpin.
-    const direction = -dx / (Math.hypot(dx, dy) || 1);
-    const slope = Math.atan2(Math.max(0, -dy), Math.abs(dx));
-    const pitch = direction * Math.min(climbAngle, slope);
-    const forward = dx * Math.cos(pitch) + dy * Math.sin(pitch);
-    const receding = dy * Math.cos(pitch) - dx * Math.sin(pitch);
-    const yaw = Math.atan2(receding / .45, -forward);
+    const rise = Math.max(0, before.y - after.y);
+    const slope = Math.atan2(rise, Math.abs(dx));
+    const grade = slope / climbAngle;
+    const pitch = -Math.cos(slope) * Math.sign(dx) * slope / (1 + grade ** 6) ** (1 / 6);
+    const forward = dx * Math.cos(pitch) - rise * Math.sin(pitch);
+    const receding = -rise * Math.cos(pitch) - dx * Math.sin(pitch);
+    // Keep the heading on the uphill half-circle across both sides of a turn.
+    const yaw = Math.atan2(Math.min(0, receding) / .45, -forward);
+    return { pitch, yaw };
+  });
+
+  function drivePass(progress) {
+    const point = ascent.getPointAtLength(length * progress);
+    const center = progress * sampleCount;
+    const radius = 18;
+    let pitch = 0;
+    let yaw = 0;
+    let total = 0;
+    for (let i = Math.ceil(center - radius); i <= center + radius; i++) {
+      const pose = poses[clamp(i, 0, sampleCount)];
+      const weight = 1 + Math.cos(Math.PI * (i - center) / radius);
+      pitch += pose.pitch * weight;
+      yaw += pose.yaw * weight;
+      total += weight;
+    }
+    pitch /= total;
+    yaw /= total;
     const frames = 96;
     const tile = (Math.round(yaw * frames / (2 * Math.PI)) + frames) % frames;
     body.setAttribute('viewBox', `${(tile % 12) * 144} ${Math.floor(tile / 12) * 144} 144 144`);
-    shadow.setAttribute('transform', `rotate(${Math.atan2(receding, forward) * 180 / Math.PI})`);
+    shadow.setAttribute('transform', `rotate(${Math.atan2(.45 * Math.sin(yaw), -Math.cos(yaw)) * 180 / Math.PI})`);
     const depth = 1 - .71 * progress;
     car.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${pitch * 180 / Math.PI}) scale(${depth})`);
 
