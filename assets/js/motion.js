@@ -54,7 +54,7 @@ if (hero) {
   });
 
   // A short cosine window keeps the steering continuous through tight turns.
-  const radius = 17;
+  const radius = 20;
   const poses = points.map((point, index) => {
     let pitch = 0, yaw = 0;
     for (let offset = 1 - radius; offset < radius; offset++) {
@@ -68,13 +68,20 @@ if (hero) {
   // Give hairpins more scroll distance so the SUV slows into the bend.
   for (let i = 1; i <= samples; i++) {
     const a = poses[i - 1], b = poses[i];
-    b.time = a.time + Math.hypot(b.x - a.x, b.y - a.y, 5 * (b.yaw - a.yaw));
+    // Budget separately for steering and pitch. Otherwise the nose can snap
+    // across the apex even when forward travel is already slow.
+    const steer = 9 * (b.yaw - a.yaw);
+    const tilt = 28 * (b.pitch - a.pitch);
+    b.time = a.time + Math.hypot(b.x - a.x, b.y - a.y, steer, tilt);
   }
   const narrow = matchMedia('(width < 44rem)');
   const light = car.querySelector('[data-light]');
   const mix = (a, b, amount) => a + (b - a) * amount;
   const ease = value => value * value * (3 - 2 * value);
   let lastTile = -1;
+  let shownPitch;
+  let aligning = false;
+  const maxPitchStep = 8 * Math.PI / 180;
 
   function drivePass(progress) {
     const time = progress * poses[samples].time;
@@ -88,6 +95,11 @@ if (hero) {
     const amount = (time - a.time) / (b.time - a.time);
     const x = mix(a.x, b.x, amount), y = mix(a.y, b.y, amount);
     const pitch = mix(a.pitch, b.pitch, amount), yaw = mix(a.yaw, b.yaw, amount);
+    // Limit a single visible jump after a dropped frame or a fast trackpad flick.
+    // Keep the wheel contact point on the road as the body settles.
+    if (shownPitch === undefined || preferences.matches) shownPitch = pitch;
+    shownPitch = clamp(pitch, shownPitch - maxPitchStep, shownPitch + maxPitchStep);
+    aligning = shownPitch !== pitch;
     const frames = 96;
     const tile = (Math.round(yaw * frames / (2 * Math.PI)) + frames) % frames;
     if (lastTile !== tile) {
@@ -99,7 +111,7 @@ if (hero) {
     shadow.setAttribute('transform', `rotate(${heading * 180 / Math.PI}) scale(${foreshortening} 1)`);
     light.setAttribute('opacity', .35 + .65 * foreshortening);
     const depth = 1.08 - .71 * (start + amount) / samples;
-    car.setAttribute('transform', `translate(${x} ${y}) rotate(${pitch * 180 / Math.PI}) scale(${depth})`);
+    car.setAttribute('transform', `translate(${x} ${y}) rotate(${shownPitch * 180 / Math.PI}) scale(${depth})`);
 
     const w = panorama.clientWidth, h = panorama.clientHeight;
     if (!w || !h) return;
@@ -231,7 +243,7 @@ if (hero) {
       scrolled = false;
     }
 
-    if (refreshDrive || driveProgress !== targetProgress) {
+    if (refreshDrive || aligning || driveProgress !== targetProgress) {
       if (driveProgress === undefined || preferences.matches) {
         driveProgress = targetProgress;
         driveVelocity = 0;
@@ -251,7 +263,7 @@ if (hero) {
       }
       drivePass(driveProgress);
       lastDriveFrame = driveProgress === targetProgress ? undefined : now;
-      if (driveProgress !== targetProgress) schedule();
+      if (aligning || driveProgress !== targetProgress) schedule();
     }
 
     if (visible && !preferences.matches) {
