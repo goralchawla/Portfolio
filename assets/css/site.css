@@ -944,12 +944,17 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   right: max(.8rem, env(safe-area-inset-right));
   top: calc(var(--header-height) + .5rem + env(safe-area-inset-top));
   pointer-events: none;
+  opacity: 0;
   color: #fff0d8;
   font-size: .79rem;
   font-weight: 730;
 }
 .guide-toast:not(:empty) { border-radius: .65rem; border: 1px solid #f1c48a9e; background: #182b3bf5; padding: .58rem .85rem; }
-.motion-running .guide-toast:not(:empty) { animation: radio-in .25s ease-out both; }
+.guide-toast[data-visible] { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .guide-toast { transform: translateY(-4px); transition: opacity .2s ease, transform .2s ease; }
+  .guide-toast[data-visible] { transform: none; transition-duration: .16s; }
+}
 
 @media (max-width: 40rem) {
   .guide-panel-body { grid-template-columns: minmax(0, 1fr); }

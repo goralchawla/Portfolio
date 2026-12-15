@@ -43,7 +43,7 @@ export function setupTrailGuide() {
   let locationId;
   let opener;
   let toastTimer;
-  let toastScrollY;
+  let clearTimer;
   let pendingDestination;
 
   try {
@@ -64,29 +64,30 @@ export function setupTrailGuide() {
     tally.textContent = `${visited.size} of ${stampIds.length} stamped`;
   }
 
+  function hideArrival() {
+    toast.removeAttribute('data-visible');
+    clearTimer = setTimeout(() => { toast.textContent = ''; }, 210);
+  }
+
+  function queueArrival(place) {
+    // Let the last stop win during a fast scroll. Small scrolls within the
+    // same section should neither dismiss nor prolong the reading time.
+    clearTimeout(toastTimer);
+    clearTimeout(clearTimer);
+    if (toast.textContent) hideArrival();
+    toastTimer = setTimeout(() => {
+      toast.textContent = `${place} reached`;
+      toast.setAttribute('data-visible', '');
+      toastTimer = setTimeout(hideArrival, 1550);
+    }, 260);
+  }
+
   function setLocation(id) {
-    if (id === locationId) {
-      // Clear the arrival message once the visitor scrolls on to read the section.
-      if (toast.textContent && Math.abs(window.scrollY - toastScrollY) > 48) {
-        clearTimeout(toastTimer);
-        toast.textContent = '';
-      }
-      return;
-    }
-    if (!Object.hasOwn(dispatches, id)) return;
+    if (id === locationId || !Object.hasOwn(dispatches, id)) return;
     const wasOnRoute = locationId !== undefined;
     locationId = id;
     const dispatch = dispatches[id];
-    if (wasOnRoute) {
-      clearTimeout(toastTimer);
-      toast.textContent = '';
-      // Skip intermediate stops when a visitor quickly scrolls across chapters.
-      toastTimer = setTimeout(() => {
-        toastScrollY = window.scrollY;
-        toast.textContent = `${dispatch.place} reached`;
-        toastTimer = setTimeout(() => { toast.textContent = ''; }, 2600);
-      }, 180);
-    }
+    if (wasOnRoute) queueArrival(dispatch.place);
     locationLabel.textContent = dispatch.place;
     message.textContent = dispatch.message;
     next.href = `#${dispatch.next[0]}`;
