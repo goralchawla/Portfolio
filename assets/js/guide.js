@@ -43,6 +43,7 @@ export function setupTrailGuide() {
   let locationId;
   let opener;
   let toastTimer;
+  let toastScrollY;
   let pendingDestination;
 
   try {
@@ -64,7 +65,15 @@ export function setupTrailGuide() {
   }
 
   function setLocation(id) {
-    if (id === locationId || !Object.hasOwn(dispatches, id)) return;
+    if (id === locationId) {
+      // Clear the arrival message once the visitor scrolls on to read the section.
+      if (toast.textContent && Math.abs(window.scrollY - toastScrollY) > 48) {
+        clearTimeout(toastTimer);
+        toast.textContent = '';
+      }
+      return;
+    }
+    if (!Object.hasOwn(dispatches, id)) return;
     const wasOnRoute = locationId !== undefined;
     locationId = id;
     const dispatch = dispatches[id];
@@ -73,6 +82,7 @@ export function setupTrailGuide() {
       toast.textContent = '';
       // Skip intermediate stops when a visitor quickly scrolls across chapters.
       toastTimer = setTimeout(() => {
+        toastScrollY = window.scrollY;
         toast.textContent = `${dispatch.place} reached`;
         toastTimer = setTimeout(() => { toast.textContent = ''; }, 2600);
       }, 180);

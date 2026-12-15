@@ -19,7 +19,7 @@
   --gold: #ffc783;
   --body: Onest, system-ui, sans-serif;
   --display: Georgia, serif;
-  --headline: "Avenir Next", "Arial", system-ui, sans-serif;
+  --headline: Onest, system-ui, sans-serif;
   --gutter: clamp(1rem, 5vw, 5rem);
   --header-height: 4.25rem;
   --page-width: 76rem;
@@ -201,7 +201,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   line-height: .83;
   font-weight: 800;
   font-size: clamp(5rem, 11vw, 10.3rem);
-  letter-spacing: -.071em;
+  letter-spacing: -.055em;
 }
 .name-line { display: block; white-space: nowrap; }
 .hero h1 em {
@@ -209,7 +209,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   font-weight: 400;
   font-size: .91em;
   line-height: 1;
-  letter-spacing: -.08em;
+  letter-spacing: -.06em;
   color: #ffce95;
   padding-inline: .02em .12em;
 }
@@ -391,7 +391,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   flex-wrap: wrap;
   padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 2.4rem);
 }
-.work-header h2 { font-family: var(--headline); font-weight: 800; font-size: clamp(2.7rem, 7vw, 5.5rem); letter-spacing: -.065em; }
+.work-header h2 { font-family: var(--headline); font-weight: 800; font-size: clamp(2.7rem, 7vw, 5.5rem); letter-spacing: -.045em; }
 .work-shortcuts {
   display: flex;
   gap: clamp(.85rem, 2vw, 2rem);
@@ -440,7 +440,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .peak-label { display: flex; align-items: center; gap: .45rem .7rem; flex-wrap: wrap; font-size: .85rem; font-weight: 700; }
 .peak-label > span:first-child { color: var(--gold); font-variant-numeric: tabular-nums; }
 .peak-type { color: #d4e0e7; font-weight: 600; border-left: 1px solid #f1f6ff55; padding-left: .7rem; }
-.peak h3 { font: 800 clamp(3.4rem, 7.4vw, 7.5rem) / .92 var(--headline); letter-spacing: -.064em; margin-block: 1rem 1.15rem; }
+.peak h3 { font: 800 clamp(3.4rem, 7.4vw, 7.5rem) / .92 var(--headline); letter-spacing: -.045em; margin-block: 1rem 1.15rem; }
 .peak-description { color: #f3eee7; max-width: 39ch; }
 .peak-detail { margin: 1.35rem 0 .2rem; padding: 0; list-style: none; color: #e3edf1; }
 .peak-detail li { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .35rem; font-size: .88rem; }
@@ -741,6 +741,10 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .motion-running .summit-chapters > .peak > .peak-landscape,
 .motion-running .summit-chapters > .peak::after { display: none; }
 .peak-poster {
+  display: block;
+  text-decoration: none;
+  border-radius: .7rem;
+  overflow: hidden;
   margin: 0;
   padding: 0;
   border: 1px solid #eef4f587;
@@ -748,7 +752,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   box-shadow: 0 28px 70px #050c15a8;
   transform: perspective(1000px) translate3d(0, var(--poster-lift, 0px), 0) rotateY(var(--poster-tilt, 0deg));
 }
-.peak-poster figcaption {
+.poster-caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -759,8 +763,9 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   font-size: .75rem;
   font-weight: 680;
 }
-.peak-poster figcaption span:last-child { color: #bfcbd4; font-weight: 550; }
-.peak-poster img { clip-path: inset(0 0 var(--poster-clip, 0%) 0); }
+.poster-caption span:last-child { color: #bfcbd4; font-weight: 550; }
+.peak-poster:is(:hover, :focus-visible) { border-color: var(--gold); }
+.peak-poster:is(:hover, :focus-visible) .poster-caption span:last-child { color: var(--gold); }
 .peak-detail li { margin-bottom: .52rem; }
 .peak-link { text-decoration-thickness: 1px; }
 
@@ -1147,7 +1152,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   font-style: normal;
   font-size: clamp(2.5rem, 5vw, 4.4rem);
   font-weight: 800;
-  letter-spacing: -.065em;
+  letter-spacing: -.045em;
   text-wrap: initial;
 }
 .overlook-intro h2 em {
@@ -1205,8 +1210,6 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 .contact-links a:is(:hover, :focus-visible) { background-color: #61503f; }
 .contact-links a:focus-visible { outline-offset: -4px; }
 @media (max-width: 43rem) {
-  .section-about { padding-top: 7rem; }
-  .section-contact { padding-top: clamp(8rem, 30svh, 15rem); }
   .about-portrait { width: min(84%, 18rem); }
   .chapter-about::after {
     background: linear-gradient(180deg, #101f29b8, #101d25e6 55%, #101d28);
@@ -1336,7 +1339,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 }
 
 .about-profile .skills-list {
-  gap: .5rem;
+  gap: .4rem;
 }
 .about-profile .skills-list li {
   flex: 0 0 auto;
@@ -1344,7 +1347,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   align-items: center;
   gap: .4rem;
   min-height: 2.5rem;
-  padding: .35rem .75rem;
+  padding: .35rem .625rem;
   border-color: #d6e9e83d;
   border-radius: .45rem;
   background-color: #bdded217;
@@ -1391,7 +1394,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   padding: calc(var(--header-height) + 2rem) max(var(--gutter), calc((100% - 72rem)/2)) clamp(2.8rem, 7vh, 5rem);
 }
 .trek .case-masthead::after { background: linear-gradient(0deg,var(--camp),transparent 85%), linear-gradient(90deg,#09131dd9,transparent 78%); }
-.trek .case-masthead h1 { font: 800 clamp(2.4rem,8vw,7rem)/.96 var(--headline); letter-spacing: -.065em; }
+.trek .case-masthead h1 { font: 750 clamp(2.3rem,8vw,7rem)/1.04 var(--headline); letter-spacing: -.05em; }
 .trek .case-masthead .back-link { justify-self: start; color: #fff; }
 .trek .case-masthead .eyebrow, .trek-stage { color: var(--trail); font: italic 1.25rem var(--display); }
 .trek .case-study-lead { max-width: 54ch; margin-top: .4rem; }
@@ -1488,7 +1491,8 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   position: absolute;
   inset: 0;
   content: "";
-  background: linear-gradient(90deg, #08131b8c, transparent 38%),
+  background: linear-gradient(var(--camp), transparent 18%),
+    linear-gradient(90deg, #08131b8c, transparent 38%),
     linear-gradient(0deg, #09131cb3, transparent 60%);
 }
 .trek-layout { position: relative; padding-top: clamp(5rem, 18vh, 12rem); }
@@ -1569,26 +1573,63 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 @media (min-width: 44rem) {
   .home .peak-layout { grid-template-columns: minmax(0,32rem); align-content: center; gap: 1rem; }
   .home .peak-ember :is(.peak-copy,.peak-poster) { grid-column: 1; grid-row: auto; }
-  .home .peak-poster { width: min(18rem,100%); }
-  .home .peak-poster img { max-height: 8rem; object-fit: contain; background: #152832; }
+  .home .peak-poster { width: min(25rem,100%); }
   .home .about-layout { grid-template-columns: minmax(0,34rem) minmax(0,12rem); gap: 2rem; }
   .home .about-portrait img { height: 15rem; }
   .home .contact-closing { justify-self: start; }
 }
-@media (max-width: 43rem) {
-  .home .peak, .home .chapter-about, .home .chapter-contact { padding-top: 35svh; }
+@media (width < 44rem) {
+  .home .peak { padding-top: 32svh; }
+  .home .section-about, .home .section-contact { padding-bottom: 5rem; }
+  .home .work-header h2 { font-size: clamp(2rem, 10.5vw, 4rem); }
   .home .peak-layout { padding-top: 2.4rem; }
-  .home .peak, .home .chapter-about, .home .chapter-contact {
-    background: transparent;
-  }
   .home :is(.peak-scenery, .chapter-scene) {
     --scene-fade: linear-gradient(0deg, #000a 25%, transparent 78%);
   }
   .home .hero { min-height: max(100svh,39rem); }
 }
 
-.home .intro-track { visibility: hidden; }
-@media (max-width: 43rem) {
+.home .intro-track { display: none; }
+.home .work-shortcuts {
+  border-radius: .8rem;
+  background: #091826bd;
+  padding-inline: clamp(.55rem, 1.4vw, 1rem);
+}
+.home .work-shortcuts a { border: 0; }
+.home .work-shortcuts a:hover { color: var(--gold); }
+.home .peak-copy, .home .about-profile, .home .overlook-intro {
+  position: relative;
+  isolation: isolate;
+}
+.home :is(.peak-copy, .about-profile, .overlook-intro)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -3rem -12% -3rem -22%;
+  background: radial-gradient(ellipse at 40% 50%, #061320ac 10%, #06132080 50%, transparent 73%);
+}
+@media (min-width: 44rem) {
+  .home .summit-chapters > .peak::after {
+    display: block;
+    background: linear-gradient(90deg, #06131fb5, transparent 68%);
+  }
+}
+@media (width < 44rem) {
+  .home .hero::after {
+    background: linear-gradient(110deg, #071018d9, #07101842 74%, transparent);
+  }
+  .home .peak h3 { font-size: clamp(2.4rem, 12vw, 4.5rem); }
+  .home .hero-lead { max-width: 29ch; }
+  .home .work-shortcuts { gap: .8rem; font-size: clamp(.84rem, 4vw, 1rem); }
+  .home .work-header { padding-block: 2rem 1.4rem; }
+  .home .section-contact { padding-top: clamp(5.25rem, 35svh - 7rem, 11rem); }
+  .contact-links { margin-top: .65rem; gap: .55rem; padding-top: .35rem; }
+  .contact-links a { min-height: 4rem; padding-block: .45rem; }
+  .contact-note { margin-block: .6rem .8rem; }
+  .home .about-story h2 { font-size: clamp(2.7rem, 12vw, 4.5rem); }
+  .home .section-about { padding-top: clamp(10rem, 36svh, 23rem); }
+  .home .work-shortcuts a { column-gap: .25rem; }
   .home :is(.peak, .chapter-about, .chapter-contact)::after {
     display: block;
     background: linear-gradient(0deg, transparent, #101d28f5 20%, #101d28dd 58%, transparent 81%);

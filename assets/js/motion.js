@@ -1,5 +1,5 @@
-import { setupNameReveal } from './intro.js?v=hero-controls';
-import { setupTrailGuide } from './guide.js?v=field-journal';
+import { setupNameReveal } from './intro.js?v=glass-route';
+import { setupTrailGuide } from './guide.js?v=glass-route';
 
 const hero = document.querySelector('.hero');
 
@@ -84,7 +84,7 @@ if (hero) {
     const cameraX = clamp(point.x - w / scale * (w < 680 ? .55 : .78), 0, 600 - w / scale);
     const entry = clamp(progress / .22);
     const easedEntry = entry * entry * (3 - 2 * entry);
-    const framing = w < 680 ? .74 - .40 * easedEntry : .86 - .30 * easedEntry;
+    const framing = w < 680 ? .74 - .35 * easedEntry : .86 - .30 * easedEntry;
     const cameraY = clamp(roadY - h / scale * framing, 0, terrainHeight - h / scale);
     panorama.setAttribute('viewBox', `${cameraX} ${cameraY} ${w / scale} ${h / scale}`);
   }
@@ -199,13 +199,7 @@ if (hero) {
       peak.style.setProperty('--peak-offset', `${(position - .5) * 96}px`);
       peak.style.setProperty('--peak-scale', (1.035 + .105 * position).toFixed(3));
       peak.style.setProperty('--poster-tilt', `${(position - .5) * -8}deg`);
-      peak.style.setProperty('--poster-lift', `${(position - .5) * -72}px`);
-      const poster = peak.querySelector('.peak-poster');
-      if (!poster) continue;
-      const posterTop = poster.getBoundingClientRect().top;
-      const reveal = clamp((window.innerHeight * 1.04 - posterTop) / (window.innerHeight * .35));
-      // At most a small cropped edge is carried into the shot, so the project artwork stays usable.
-      peak.style.setProperty('--poster-clip', `${(1 - reveal) * 21}%`);
+      peak.style.setProperty('--poster-lift', `${(position - .5) * -24}px`);
     }
   }
 

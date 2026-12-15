@@ -50,12 +50,12 @@ export function setupNameReveal(hero) {
     for (const { glyph, line } of glyphs) {
       const bounds = glyph.getBoundingClientRect();
       const ratio = Math.min(1, Math.max(0, (bounds.left + bounds.width / 2 - track.left) / track.width));
-      glyph.style.setProperty('--glyph-delay', `${Math.round(110 + ratio * 1300 + line * 105)}ms`);
+      glyph.style.setProperty('--glyph-delay', `${Math.round(45 + ratio * 610 + line * 80)}ms`);
     }
 
     // Measuring the elements after removing the class gives replays a fresh animation timeline.
     hero.classList.add('is-opening');
-    timer = window.setTimeout(stop, 2240);
+    timer = window.setTimeout(stop, 1370);
   }
 
   function setEnabled(allowMotion) {
