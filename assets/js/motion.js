@@ -32,59 +32,88 @@ if (hero) {
   terrain.setAttribute('transform', `scale(1 ${riseScale})`);
   const climbAngle = 20 * Math.PI / 180;
 
-  // Average orientation along the road, so a tight bend changes the steering
-  // gradually while the wheels stay on the original path in either direction.
-  const sampleCount = Math.ceil(length * 2);
-  const poses = Array.from({ length: sampleCount + 1 }, (_, i) => {
-    const distance = length * i / sampleCount;
-    const before = ascent.getPointAtLength(Math.max(0, distance - 2));
-    const after = ascent.getPointAtLength(Math.min(length, distance + 2));
-    const dx = after.x - before.x;
-    const rise = Math.max(0, before.y - after.y) * riseScale;
-    const slope = Math.atan2(rise, Math.abs(dx));
-    // Let the nose settle into each switchback as the car turns away from the camera.
-    const grade = slope / climbAngle;
-    const pitch = -Math.cos(slope) * Math.sign(dx) * slope / (1 + grade ** 8) ** (1 / 8);
-    const forward = dx * Math.cos(pitch) - rise * Math.sin(pitch);
-    const receding = -rise * Math.cos(pitch) - dx * Math.sin(pitch);
-    // Keep the heading on the uphill half-circle across both sides of a turn.
-    const yaw = Math.atan2(Math.min(0, receding) / .45, -forward);
-    return { pitch, yaw };
+  const clamp = (n, min = 0, max = 1) => Math.min(max, Math.max(min, n));
+
+  // Sample once. The car, camera and light use the same distance along the road.
+  const samples = Math.ceil(length * 2);
+  const points = Array.from({ length: samples + 1 }, (_, i) => {
+    const point = ascent.getPointAtLength(length * i / samples);
+    return { x: point.x, y: point.y * riseScale };
+  });
+  const headings = points.map((_, index) => {
+    const a = points[Math.max(0, index - 3)];
+    const b = points[Math.min(samples, index + 3)];
+    const dx = b.x - a.x;
+    const up = Math.max(0, a.y - b.y);
+    const slope = Math.atan2(up, Math.abs(dx));
+    const pitch = -Math.cos(slope) * Math.sign(dx) * slope / (1 + (slope / climbAngle) ** 8) ** (1 / 8);
+    // Remove the grade before choosing which side of the vehicle faces the camera.
+    const forward = dx * Math.cos(pitch) - up * Math.sin(pitch);
+    const receding = -up * Math.cos(pitch) - dx * Math.sin(pitch);
+    return { pitch, yaw: Math.atan2(Math.min(-1e-6, receding) / .45, -forward) };
   });
 
-  function drivePass(progress) {
-    const point = ascent.getPointAtLength(length * progress);
-    const roadY = point.y * riseScale;
-    const center = progress * sampleCount;
-    const radius = 18;
-    let pitch = 0;
-    let yaw = 0;
-    let total = 0;
-    for (let i = Math.ceil(center - radius); i <= center + radius; i++) {
-      const pose = poses[clamp(i, 0, sampleCount)];
-      const weight = 1 + Math.cos(Math.PI * (i - center) / radius);
-      pitch += pose.pitch * weight;
-      yaw += pose.yaw * weight;
-      total += weight;
+  // A short cosine window keeps the steering continuous through tight turns.
+  const radius = 17;
+  const poses = points.map((point, index) => {
+    let pitch = 0, yaw = 0;
+    for (let offset = 1 - radius; offset < radius; offset++) {
+      const angle = headings[clamp(index + offset, 0, samples)];
+      const weight = (1 + Math.cos(Math.PI * offset / radius)) / (2 * radius);
+      pitch += angle.pitch * weight;
+      yaw += angle.yaw * weight;
     }
-    pitch /= total;
-    yaw /= total;
+    return { ...point, pitch, yaw, time: 0 };
+  });
+  // Give hairpins more scroll distance so the SUV slows into the bend.
+  for (let i = 1; i <= samples; i++) {
+    const a = poses[i - 1], b = poses[i];
+    b.time = a.time + Math.hypot(b.x - a.x, b.y - a.y, 5 * (b.yaw - a.yaw));
+  }
+  const narrow = matchMedia('(width < 44rem)');
+  const light = car.querySelector('[data-light]');
+  const mix = (a, b, amount) => a + (b - a) * amount;
+  const ease = value => value * value * (3 - 2 * value);
+  let lastTile = -1;
+
+  function drivePass(progress) {
+    const time = progress * poses[samples].time;
+    let start = 0, end = samples;
+    while (end - start > 1) {
+      const mid = (start + end) >> 1;
+      if (poses[mid].time <= time) start = mid;
+      else end = mid;
+    }
+    const a = poses[start], b = poses[end];
+    const amount = (time - a.time) / (b.time - a.time);
+    const x = mix(a.x, b.x, amount), y = mix(a.y, b.y, amount);
+    const pitch = mix(a.pitch, b.pitch, amount), yaw = mix(a.yaw, b.yaw, amount);
     const frames = 96;
     const tile = (Math.round(yaw * frames / (2 * Math.PI)) + frames) % frames;
-    body.setAttribute('viewBox', `${(tile % 12) * 144} ${Math.floor(tile / 12) * 144} 144 144`);
-    shadow.setAttribute('transform', `rotate(${Math.atan2(.45 * Math.sin(yaw), -Math.cos(yaw)) * 180 / Math.PI})`);
-    const depth = 1.08 - .75 * progress;
-    car.setAttribute('transform', `translate(${point.x} ${roadY}) rotate(${pitch * 180 / Math.PI}) scale(${depth})`);
+    if (lastTile !== tile) {
+      body.setAttribute('viewBox', `${(tile % 12) * 144} ${Math.floor(tile / 12) * 144} 144 144`);
+      lastTile = tile;
+    }
+    const heading = Math.atan2(.45 * Math.sin(yaw), -Math.cos(yaw));
+    const foreshortening = Math.hypot(Math.cos(yaw), .52 * Math.sin(yaw));
+    shadow.setAttribute('transform', `rotate(${heading * 180 / Math.PI}) scale(${foreshortening} 1)`);
+    light.setAttribute('opacity', .35 + .65 * foreshortening);
+    const depth = 1.08 - .71 * (start + amount) / samples;
+    car.setAttribute('transform', `translate(${x} ${y}) rotate(${pitch * 180 / Math.PI}) scale(${depth})`);
 
     const w = panorama.clientWidth, h = panorama.clientHeight;
-    // Leave room for the sunset before tracking in toward the first bend.
-    const zoom = w < 680 ? 1.12 + .74 * progress : 1.01 + .85 * progress;
+    if (!w || !h) return;
+    const entry = ease(clamp(progress / .22));
+    const finish = ease(clamp((progress - .73) / .14));
+    const zoom = narrow.matches ? 1.12 + .74 * progress : 1.01 + .85 * progress;
     const scale = Math.max(w / 600, h / 337) * zoom;
-    const cameraX = clamp(point.x - w / scale * (w < 680 ? .55 : .78), 0, 600 - w / scale);
-    const entry = clamp(progress / .22);
-    const easedEntry = entry * entry * (3 - 2 * entry);
-    const framing = w < 680 ? .74 - .35 * easedEntry : .86 - .30 * easedEntry;
-    const cameraY = clamp(roadY - h / scale * framing, 0, terrainHeight - h / scale);
+    const cameraX = clamp(x - w / scale * (narrow.matches ? .55 : .78), 0, 600 - w / scale);
+    // On phones keep the car between the work shortcuts and the first heading.
+    const roadLine = clamp(.39 * h, 244, .44 * h) / h;
+    const framing = narrow.matches
+      ? mix(mix(.74, roadLine, entry), h < 640 ? .225 : .255, finish)
+      : .86 - .30 * entry;
+    const cameraY = clamp(y - h / scale * framing, 0, terrainHeight - h / scale);
     panorama.setAttribute('viewBox', `${cameraX} ${cameraY} ${w / scale} ${h / scale}`);
   }
   const routeSegments = Math.max(1, routeStops.length - 1);
@@ -92,7 +121,6 @@ if (hero) {
   const canvas = document.querySelector('[data-weather]');
   const ctx = canvas.getContext('2d');
   const preferences = matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = (n, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 
   const snow = Array.from({ length: 36 }, (_, i) => ({
     x: Math.random(),
@@ -112,6 +140,7 @@ if (hero) {
   let targetProgress = 0;
   let driveProgress;
   let lastDriveFrame;
+  let driveVelocity = 0;
 
   function drawWeather() {
     if (!ctx || !sceneWidth || !sceneHeight) return;
@@ -157,7 +186,8 @@ if (hero) {
     const currentIndex = atEnd ? positions.length - 1 : Math.max(0, positions.findLastIndex(top => top <= railLine));
     guide.setLocation(routeStops[currentIndex].node.id);
     const next = positions[currentIndex + 1];
-    const segmentProgress = next === undefined ? 0 : clamp((railLine - positions[currentIndex]) / Math.max(1, next - positions[currentIndex]));
+    const progressLine = currentIndex === 0 ? 0 : bar + 16;
+    const segmentProgress = next === undefined ? 0 : clamp((progressLine - positions[currentIndex]) / Math.max(1, next - positions[currentIndex]));
     const scrollProgress = clamp((currentIndex + segmentProgress) / routeSegments);
     rail.style.setProperty('--journey-progress', `${scrollProgress * 100}%`);
     targetProgress = preferences.matches ? .12 : clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight));
@@ -204,10 +234,20 @@ if (hero) {
     if (refreshDrive || driveProgress !== targetProgress) {
       if (driveProgress === undefined || preferences.matches) {
         driveProgress = targetProgress;
+        driveVelocity = 0;
       } else {
         const elapsed = lastDriveFrame === undefined ? 16 : Math.min(now - lastDriveFrame, 48);
-        driveProgress += (targetProgress - driveProgress) * -Math.expm1(-elapsed / 110);
-        if (Math.abs(targetProgress - driveProgress) < .00008) driveProgress = targetProgress;
+        // Critically damped follow, using elapsed time instead of frame count.
+        const delta = driveProgress - targetProgress;
+        const omega = 1 / 66;
+        const decay = Math.exp(-elapsed * omega);
+        const velocity = driveVelocity + omega * delta;
+        driveProgress = clamp(targetProgress + (delta + velocity * elapsed) * decay);
+        driveVelocity = (driveVelocity - omega * velocity * elapsed) * decay;
+        if (Math.abs(targetProgress - driveProgress) < .00008) {
+          driveProgress = targetProgress;
+          driveVelocity = 0;
+        }
       }
       drivePass(driveProgress);
       lastDriveFrame = driveProgress === targetProgress ? undefined : now;
@@ -271,7 +311,9 @@ if (hero) {
   watchHero.observe(hero);
   peaks.forEach((peak) => arrivals.observe(peak));
   document.querySelectorAll('.editorial-heading, .about-portrait, [data-landscape]').forEach((element) => arrivals.observe(element));
-  new ResizeObserver(resizeWeather).observe(hero);
+  const layoutObserver = new ResizeObserver(resizeWeather);
+  layoutObserver.observe(hero);
+  layoutObserver.observe(panorama);
   syncPreference();
 
   if (!preferences.matches && scrollY < 30) {

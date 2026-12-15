@@ -57,9 +57,53 @@
     <div class="pass-view" aria-hidden="true">
       <svg class="pass-panorama" viewBox="0 0 600 337" preserveAspectRatio="xMaxYMid slice" focusable="false">
         <image data-pass-terrain width="600" height="337" href="./assets/img/alpine-expedition.jpg" preserveAspectRatio="none"/>
-        <path data-ascent fill="none" d="M574 244 C550 233 528 224 501 218 S441 204 451 194 Q468 183 428 175 T415 164 Q454 155 421 147 T379 137 Q368 134 386 130"/>
-        <g data-ascent-car transform="translate(574 244)">
-          <ellipse data-car-shadow cy="-.4" rx="7.8" ry="2.4" fill="#1b1917" opacity=".28"/>
+        <!-- Smooth survey of the road centre in alpine-expedition.jpg, in the 600 × 337 viewBox. -->
+        <path data-ascent fill="none" d="M572.67 243.52
+          C568.56 241.74 564.35 240.15 560.33 238.20
+          C556.50 236.33 552.82 234.12 549.00 232.21
+          C545.34 230.38 541.55 228.81 537.67 227.55
+          C532.34 225.82 526.83 224.68 521.33 223.56
+          C514.88 222.24 508.43 220.94 502.00 219.57
+          C496.20 218.33 490.42 217.02 484.67 215.57
+          C479.96 214.39 475.28 213.10 470.67 211.58
+          C466.45 210.19 462.30 208.60 458.33 206.59
+          C455.99 205.40 453.71 204.07 452.00 201.93
+          C451.13 200.84 450.40 199.54 450.33 198.27
+          C450.24 196.55 451.37 194.90 452.67 193.28
+          C454.10 191.49 455.74 189.74 455.67 187.96
+          C455.59 186.10 453.64 184.21 451.67 182.97
+          C449.06 181.34 446.42 180.86 443.67 180.31
+          C437.97 179.17 431.84 177.75 426.67 176.32
+          C422.50 175.17 418.95 174.01 413.00 172.99
+          C409.47 172.39 405.09 171.84 405.33 169.66
+          C405.43 168.85 406.17 167.80 407.00 167.00
+          C409.45 164.63 412.63 164.39 415.67 163.68
+          C419.91 162.67 423.87 160.74 428.00 159.68
+          C430.39 159.07 432.84 158.75 435.00 157.02
+          C436.04 156.19 437.02 155.04 437.00 154.03
+          C436.98 152.64 435.08 151.54 433.33 150.70
+          C429.64 148.94 426.60 148.38 423.33 147.71
+          C415.63 146.12 406.68 143.91 399.33 142.38
+          C394.04 141.29 389.59 140.55 382.00 138.73
+          C378.36 137.85 374.00 136.73 374.33 135.07
+          C374.56 133.94 376.92 132.58 379.00 131.74
+          C382.35 130.39 385.00 130.41 388.00 129.74"/>
+        <defs>
+          <radialGradient id="tyre-shadow">
+            <stop stop-color="#060b0e" stop-opacity=".87"/>
+            <stop offset=".52" stop-color="#0b1015" stop-opacity=".52"/>
+            <stop offset="1" stop-color="#0b1015" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="headlight">
+            <stop stop-color="#fff1ac" stop-opacity=".68"/>
+            <stop offset="1" stop-color="#ffe8a5" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g data-ascent-car transform="translate(572.67 243.52) rotate(17)">
+          <g data-car-shadow>
+            <ellipse rx="12.7" ry="4.4" fill="url(#tyre-shadow)"/>
+            <ellipse data-light cx="14.5" cy="-.15" rx="9.5" ry="2.45" fill="url(#headlight)"/>
+          </g>
           <svg data-car-body x="-17" y="-21.3" width="34" height="34" viewBox="0 0 144 144" overflow="hidden">
             <image href="./assets/img/alpine-suv.webp" width="1728" height="1152"/>
           </svg>
