@@ -150,13 +150,15 @@ if (hero) {
 
   function updateSections(bounds) {
     const bar = header.offsetHeight;
-    const focusLine = window.innerHeight * .44;
-    header.classList.toggle('is-scrolled', bounds.bottom <= bar + 30);
     hero.classList.toggle('hero-outside', bounds.bottom <= 0);
     root.classList.add('show-journey');
 
     const railLine = bar + Math.min(window.innerHeight * .26, 142);
-    const positions = routeStops.map(({ node }) => node.getBoundingClientRect().top);
+    // The work heading and its shortcuts introduce the first project stop.
+    const positions = routeStops.map(({ node }) => {
+      const start = node === peaks[0] ? work : node;
+      return start.getBoundingClientRect().top;
+    });
     const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 20;
     const currentIndex = atEnd ? positions.length - 1 : Math.max(0, positions.findLastIndex(top => top <= railLine));
     guide.setLocation(routeStops[currentIndex].node.id);
@@ -179,7 +181,8 @@ if (hero) {
       }
     }
 
-    const active = [about, work, contact].filter((section) => section.getBoundingClientRect().top < bar + focusLine).at(-1);
+    const currentStop = routeStops[currentIndex].node;
+    const active = currentStop.closest('section');
     for (const link of nav) {
       if (active && link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
