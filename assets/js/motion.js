@@ -1,4 +1,4 @@
-import { setupNameReveal } from './intro.js?v=glass-route';
+import { setupNameReveal } from './intro.js?v=summit-notes';
 import { setupTrailGuide } from './guide.js?v=glass-route';
 
 const hero = document.querySelector('.hero');
@@ -12,7 +12,6 @@ if (hero) {
   const about = document.querySelector('#about');
   const contact = document.querySelector('#contact');
   const peaks = [...document.querySelectorAll('[data-peak]')];
-  const summits = document.querySelector('[data-summits]');
   const nav = [...header.querySelectorAll('.site-nav a')];
   const landscapes = [about, contact];
   const rail = document.querySelector('.journey-rail');
@@ -90,7 +89,6 @@ if (hero) {
   }
   const routeSegments = Math.max(1, routeStops.length - 1);
   rail.style.setProperty('--stop-count', routeStops.length);
-  const emberPeak = document.querySelector('#processlens');
   const canvas = document.querySelector('[data-weather]');
   const ctx = canvas.getContext('2d');
   const preferences = matchMedia('(prefers-reduced-motion: reduce)');
@@ -108,12 +106,8 @@ if (hero) {
   let sceneHeight = 0;
   let frame = null;
   let visible = true;
-  let pointerX = 0;
-  let pointerY = 0;
-  let cameraX = 0;
-  let cameraY = 0;
-  let scrolled = false;
   let snowClock = 0;
+  let scrolled = true;
   let lastTick = 0;
   let targetProgress = 0;
   let driveProgress;
@@ -188,10 +182,6 @@ if (hero) {
       else link.removeAttribute('aria-current');
     }
 
-    if (!preferences.matches) {
-      updateSummitShot();
-    }
-
     for (const peak of peaks) {
       const box = peak.getBoundingClientRect();
       if (preferences.matches || box.bottom < 0 || box.top > window.innerHeight) continue;
@@ -203,31 +193,11 @@ if (hero) {
     }
   }
 
-  function updateSummitShot() {
-    if (!summits || !emberPeak) return;
-    const timeline = summits.getBoundingClientRect();
-    const viewport = window.innerHeight;
-    if (timeline.bottom <= 0 || timeline.top >= viewport) return;
-
-    const transitionTop = emberPeak.getBoundingClientRect().top;
-    const blend = clamp((viewport * .83 - transitionTop) / (viewport * .67));
-    const ease = blend * blend * (3 - 2 * blend);
-    const progress = clamp(-timeline.top / Math.max(1, timeline.height - viewport));
-    const distance = clamp((viewport - timeline.top) / viewport);
-    summits.style.setProperty('--summit-mix', ease.toFixed(3));
-    summits.style.setProperty('--glacier-scale', (1.06 + .25 * progress).toFixed(3));
-    summits.style.setProperty('--ember-scale', (1.25 - .16 * ease + .06 * progress).toFixed(3));
-    summits.style.setProperty('--glacier-x', `${progress * -34}px`);
-    summits.style.setProperty('--ember-x', `${(1 - ease) * 32}px`);
-    summits.style.setProperty('--shot-y', `${(distance - .5) * -25}px`);
-  }
-
   function step(now) {
     frame = null;
-    const bounds = hero.getBoundingClientRect();
     const refreshDrive = scrolled;
     if (scrolled) {
-      updateSections(bounds);
+      updateSections(hero.getBoundingClientRect());
       scrolled = false;
     }
 
@@ -245,16 +215,7 @@ if (hero) {
     }
 
     if (visible && !preferences.matches) {
-      const exit = clamp(-bounds.top, 0, bounds.height);
-      if (visible) {
-        cameraX += (pointerX - cameraX) * .08;
-        cameraY += (pointerY - cameraY) * .08;
-        hero.style.setProperty('--camera-x', `${cameraX.toFixed(2)}px`);
-        hero.style.setProperty('--camera-y', `${(cameraY + exit * .14).toFixed(2)}px`);
-        hero.style.setProperty('--exit-zoom', (1 + .22 * exit / bounds.height).toFixed(3));
-      }
-
-      if (visible && (!lastTick || now - lastTick > 31)) {
+      if (!lastTick || now - lastTick > 31) {
         if (lastTick) snowClock += Math.min(.07, (now - lastTick) / 1000);
         drawWeather();
         lastTick = now;
@@ -278,7 +239,7 @@ if (hero) {
     if (reduced) {
       hero.removeAttribute('style');
       peaks.forEach((peak) => peak.removeAttribute('style'));
-      summits?.removeAttribute('style');
+      landscapes.forEach(chapter => chapter.style.removeProperty('--landscape-shift'));
       if (ctx) ctx.clearRect(0, 0, sceneWidth, sceneHeight);
     }
     scrolled = true;
@@ -302,12 +263,6 @@ if (hero) {
 
   preferences.addEventListener('change', syncPreference);
 
-  hero.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    pointerX = (event.clientX / window.innerWidth - .5) * -31;
-    pointerY = (event.clientY / window.innerHeight - .5) * -20;
-  });
-  hero.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; });
   document.addEventListener('visibilitychange', () => {
     schedule();
   });

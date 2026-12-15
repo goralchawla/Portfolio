@@ -1,8 +1,6 @@
 export function setupNameReveal(hero) {
   const title = hero.querySelector('.hero-title');
   const heading = hero.querySelector('#name');
-  const car = hero.querySelector('.intro-car');
-  const replay = hero.querySelector('[data-intro-replay]');
   const rows = [...heading.querySelectorAll('.name-line')];
   const name = rows.map(row => row.textContent.trim()).join(' ');
   const glyphs = [];
@@ -44,29 +42,20 @@ export function setupNameReveal(hero) {
     stop();
 
     const track = title.getBoundingClientRect();
-    const run = Math.max(0, track.width - car.getBoundingClientRect().width);
-    title.style.setProperty('--intro-run', `${run}px`);
-
     for (const { glyph, line } of glyphs) {
       const bounds = glyph.getBoundingClientRect();
       const ratio = Math.min(1, Math.max(0, (bounds.left + bounds.width / 2 - track.left) / track.width));
       glyph.style.setProperty('--glyph-delay', `${Math.round(45 + ratio * 610 + line * 80)}ms`);
     }
 
-    // Measuring the elements after removing the class gives replays a fresh animation timeline.
     hero.classList.add('is-opening');
     timer = window.setTimeout(stop, 1370);
   }
 
   function setEnabled(allowMotion) {
     enabled = allowMotion;
-    if (replay) replay.hidden = !allowMotion;
     if (!allowMotion) stop();
   }
 
-  replay?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    play();
-  });
   return { play, setEnabled };
 }
