@@ -72,5 +72,3 @@ The source is [goralchawla/Portfolio](https://github.com/goralchawla/Portfolio).
 
 
 
-## Live Link
-[portfolio/goralchawla](https://goralchawla-portfolio.vercel.app/)
