@@ -21,7 +21,7 @@ Take inspiration from Hiroto Sato's navigation built around a visual object, Jad
 ## Page structure
 
 1. **Home hero.** Show **Goral Chawla** and **View projects**. Draft positioning: “I build web projects and contribute to collaborative software.” A layered sky and terrain scene frames the intro. The main navigation shows **Work**, **About**, and **Contact**.
-2. **Selected work.** Launch with **Pseudo Connect** and **ProcessLens** as the two stops on the route. Each project has a name, cover, one sentence on what it does, my role, and a case-study link.
+2. **Selected work.** Feature **Pseudo Connect**, **ProcessLens**, and **FirstPing** as project stops on the route. Each project has a name, cover, one sentence on what it does, a technology summary, and a case-study link.
 3. **Project detail.** Give each featured project a shareable URL. Lead with the problem, my contribution, and the result. Include screenshots, one or two decisions worth explaining, and relevant demo or source links. Describe outcomes in plain language when measured results are unavailable.
 4. **About.** Short bio and an editable skills list seeded with Python, Java, JavaScript, HTML, CSS, and C++. Use a timeline only when the supplied milestones form a clear story. Add a résumé link once a public version is available.
 5. **Contact.** Show one clear contact action and approved professional links. Use an approved email link or profile as the launch contact method.
@@ -35,6 +35,10 @@ A college Q&A portal where students can ask subject-specific questions under an 
 ### ProcessLens
 
 **Role** · Contributor. Goral authored four merged PRs covering the workspace and frontend redesign, analytics views, a local procurement preview, and integration with live dataset APIs. The case study can show the redesigned workspace, then walk through how the selected dataset drives the overview and case views. Link to the PRs as evidence of Goral’s contribution. [Workspace UI #12](https://github.com/Jainabhi90/processlens/pull/12) · [Analytics views #15](https://github.com/Jainabhi90/processlens/pull/15) · [Procurement preview #19](https://github.com/Jainabhi90/processlens/pull/19) · [Live dataset integration #30](https://github.com/Jainabhi90/processlens/pull/30)
+
+### FirstPing
+
+A career discovery app that brings supported Greenhouse and Lever openings in India into a searchable feed, with saved jobs, company follows, optional CV-based suggestions, matching alerts, and application tracking. Its hosted preview is access-protected; the portfolio uses an explicitly labelled illustrated product concept instead of presenting a mock as a live screenshot. [Repository](https://github.com/goralchawla/firstping)
 
 ## Motion and interactions
 

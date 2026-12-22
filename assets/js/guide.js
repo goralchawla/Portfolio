@@ -1,7 +1,7 @@
 const dispatches = {
   top: {
     place: 'Base camp',
-    message: 'Start at the Field Journal, then explore the two project peaks.',
+    message: 'Start at the Field Journal, then explore three project stops along the mountain road.',
     next: ['about', 'Visit the Field Journal'],
   },
   'pseudo-connect': {
@@ -12,6 +12,11 @@ const dispatches = {
   processlens: {
     place: 'Ember Peak',
     message: 'Compare two workbooks in ProcessLens, then explore my four merged pull requests.',
+    next: ['firstping', 'Continue to Pine Pass'],
+  },
+  firstping: {
+    place: 'Pine Pass',
+    message: 'FirstPing brings supported Greenhouse and Lever openings in India into one searchable feed, with tools to save and track roles.',
     next: ['contact', 'Go to the overlook'],
   },
   about: {

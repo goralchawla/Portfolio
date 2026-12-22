@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore frontend developer Goral Chawla’s campus Q&amp;A portal and analytics work through app screenshots, code and case studies.">
+  <meta name="description" content="Explore Goral Chawla’s campus Q&amp;A, analytics, and early-career job discovery projects through screenshots and case studies.">
   <title>Goral Chawla | Portfolio</title>
   <link rel="preload" href="./assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/css/site.css?v=hero-title">
+  <link rel="stylesheet" href="./assets/css/site.css?v=firstping">
   <link rel="preload" href="./assets/img/alpine-expedition.jpg" as="image" fetchpriority="high">
   <script src="./assets/js/motion.js?v=arrival" type="module"></script>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#12232f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Goral Chawla | Portfolio">
-  <meta property="og:description" content="Explore frontend developer Goral Chawla’s campus Q&amp;A portal and analytics work through app screenshots, code and case studies.">
+  <meta property="og:description" content="Explore Goral Chawla’s campus Q&amp;A, analytics, and early-career job discovery projects through screenshots and case studies.">
   <meta property="og:url" content="https://goralchawla-portfolio.vercel.app/">
   <meta property="og:image" content="https://goralchawla-portfolio.vercel.app/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -154,7 +154,7 @@
             <div class="about-story">
               <h2 id="about-title" class="editorial-heading"><span>Field journal</span></h2>
               <p class="about-bio">I’m Goral. I work on web interfaces and the APIs behind them.</p>
-              <p>I built role-based views for <a href="./projects/pseudo-connect/">Pseudo Connect</a> and a dataset switcher for <a href="./projects/processlens/">ProcessLens</a>.</p>
+              <p>I built role-based views for <a href="./projects/pseudo-connect/">Pseudo Connect</a>, a dataset switcher for <a href="./projects/processlens/">ProcessLens</a>, and <a href="./projects/firstping/">FirstPing</a>, a job discovery project.</p>
             </div>
             <div class="skills-block">
               <h3 class="skills-heading">Tools &amp; languages</h3>
@@ -182,6 +182,7 @@
         <nav class="work-shortcuts" aria-label="Project stops">
           <a href="#pseudo-connect"><small>Glacier Peak</small>Pseudo Connect <span aria-hidden="true">↓</span></a>
           <a href="#processlens"><small>Ember Peak</small>ProcessLens <span aria-hidden="true">↓</span></a>
+          <a href="#firstping"><small>Pine Pass</small>FirstPing <span aria-hidden="true">↓</span></a>
         </nav>
       </div>
       <div class="summit-sequence" data-summits>
@@ -223,6 +224,26 @@
               <a class="peak-poster" href="./projects/processlens/#preview" aria-label="Procurement dashboard, explore views in ProcessLens">
                 <span class="poster-caption"><span>Procurement dashboard</span><span>Explore views ↗</span></span>
                 <img src="./projects/processlens/images/procurement.webp" alt="ProcessLens procurement dashboard with cycle times from a sample workbook" width="1440" height="956" loading="lazy" decoding="async">
+              </a>
+            </div>
+          </article>
+          <article class="peak peak-pine" id="firstping" data-peak>
+            <div class="peak-scenery" aria-hidden="true">
+              <img class="peak-landscape" src="./assets/img/journal-valley.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+            </div>
+            <div class="wrap peak-layout">
+              <div class="peak-copy">
+                <p class="peak-label"><span>03</span> Pine Pass <span class="peak-type">Next.js · TypeScript</span></p>
+                <h3>FirstPing</h3>
+                <p class="peak-description">FirstPing brings supported Greenhouse and Lever openings in India into one searchable feed for early-career candidates.</p>
+                <div class="peak-actions">
+                  <a class="peak-link" href="./projects/firstping/" aria-label="Read case study for FirstPing">Read case study <span aria-hidden="true">↗</span></a>
+                  <span class="peak-detail"><a href="https://github.com/goralchawla/firstping">View source</a></span>
+                </div>
+              </div>
+              <a class="peak-poster" href="./projects/firstping/#preview" aria-label="Illustrated preview of FirstPing job search and application tracking">
+                <span class="poster-caption"><span>Job discovery</span><span>Explore the flow ↗</span></span>
+                <img src="./projects/firstping/cover.svg" alt="Illustrated FirstPing job discovery and application tracking concept preview" width="640" height="400" loading="lazy" decoding="async">
               </a>
             </div>
           </article>
@@ -269,6 +290,7 @@
     <a href="#about">About</a>
     <a href="#pseudo-connect" aria-label="Glacier, Pseudo Connect" data-project="Pseudo Connect">Glacier</a>
     <a href="#processlens" aria-label="Ember, ProcessLens" data-project="ProcessLens">Ember</a>
+    <a href="#firstping" aria-label="Pine Pass, FirstPing" data-project="FirstPing">Pine</a>
     <a href="#contact">Contact</a>
   </nav>
   <dialog class="trail-guide" id="trail-guide" aria-labelledby="trail-guide-title">
@@ -287,13 +309,13 @@
         <div class="guide-content">
           <div class="guide-dispatch" aria-live="polite">
             <p class="guide-location" data-guide-location>Base camp</p>
-            <p data-guide-message>Start at the Field Journal, then explore the two project peaks.</p>
+            <p data-guide-message>Start at the Field Journal, then explore the three project peaks.</p>
           </div>
           <a class="guide-next" href="#about" data-guide-next>Visit the Field Journal <span aria-hidden="true">↘</span></a>
           <div class="guide-passport">
             <div class="guide-passport-title">
               <h3>Trail passport</h3>
-              <span data-guide-tally>0 of 2 stamped</span>
+              <span data-guide-tally>0 of 3 stamped</span>
             </div>
             <ol class="guide-stops">
               <li data-guide-stamp="pseudo-connect">
@@ -307,6 +329,13 @@
                 <a href="#processlens">
                   <span class="passport-seal ember-seal" aria-hidden="true">02</span>
                   <span><strong>Ember Peak</strong><small>ProcessLens</small></span>
+                  <span class="passport-state">Visit</span>
+                </a>
+              </li>
+              <li data-guide-stamp="firstping">
+                <a href="#firstping">
+                  <span class="passport-seal pine-seal" aria-hidden="true">03</span>
+                  <span><strong>Pine Pass</strong><small>FirstPing</small></span>
                   <span class="passport-state">Visit</span>
                 </a>
               </li>

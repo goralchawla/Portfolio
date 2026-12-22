@@ -1,5 +1,5 @@
 import { setupNameReveal } from './intro.js?v=summit-notes';
-import { setupTrailGuide } from './guide.js?v=arrival';
+import { setupTrailGuide } from './guide.js?v=firstping';
 
 const hero = document.querySelector('.hero');
 

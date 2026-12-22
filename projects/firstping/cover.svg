@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-labelledby="title desc">
+<title id="title">FirstPing job discovery and application tracker concept</title>
+<desc id="desc">An illustrated job-search dashboard with early-career filters, an example matching role and a short application tracker.</desc>
+<defs>
+  <linearGradient id="paper" x2=".9" y2="1"><stop stop-color="#f8f2e8"/><stop offset="1" stop-color="#e8ddc9"/></linearGradient>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f7d8a6"/><stop offset="1" stop-color="#f2ad78"/></linearGradient>
+  <clipPath id="panel"><rect x="29" y="39" width="582" height="325" rx="18"/></clipPath>
+</defs>
+<rect width="640" height="400" rx="20" fill="url(#paper)"/>
+<g clip-path="url(#panel)">
+  <rect x="29" y="39" width="582" height="325" fill="#fbf9f3"/>
+  <rect x="29" y="39" width="582" height="61" fill="#e8ede4"/>
+  <circle cx="57" cy="68" r="16" fill="#2b5b55"/>
+  <path d="M48 69h17M56 59l9 10-9 8" fill="none" stroke="#f8d29a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="82" y="68" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193c3a">FirstPing</text>
+  <text x="82" y="85" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.5" fill="#63776b">CAREER DISCOVERY</text>
+  <rect x="484" y="55" width="99" height="27" rx="13.5" fill="#2b5b55"/>
+  <text x="533" y="72.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff9ee">MY APPLICATIONS</text>
+  <rect x="29" y="100" width="582" height="98" fill="url(#sky)"/>
+  <circle cx="519" cy="136" r="22" fill="#fff1bf"/>
+  <path d="M30 177l93-49 54 25 58-53 64 57 46-42 66 42 62-34 110 61v15H30Z" fill="#748b7b"/>
+  <path d="M30 185l104-36 56 24 84-41 60 42 71-30 66 31 64-25 116 32v16H30Z" fill="#335d5a"/>
+  <path d="M31 192c94-16 130 11 204-2s106-12 160-4 121-16 215 5v7H31Z" fill="#f6f0e3" opacity=".8"/>
+  <text x="53" y="127" font-family="Georgia,serif" font-size="21" font-style="italic" fill="#193b3a">Your next opportunity,</text>
+  <text x="53" y="151" font-family="Georgia,serif" font-size="21" font-style="italic" fill="#193b3a">before the crowd.</text>
+  <rect x="48" y="211" width="545" height="35" rx="9" fill="#fffdf7" stroke="#d7ddcf"/>
+  <circle cx="66" cy="228" r="5" fill="none" stroke="#708379" stroke-width="1.5"/>
+  <path d="M70 232l4 4" stroke="#708379" stroke-width="1.5"/>
+  <text x="84" y="232" font-family="Arial,sans-serif" font-size="10" fill="#66736d">Role, company or skill</text>
+  <rect x="436" y="217" width="94" height="23" rx="6" fill="#e9efe9"/>
+  <text x="483" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="600" fill="#315c54">Early career</text>
+  <rect x="536" y="217" width="46" height="23" rx="6" fill="#2b5b55"/>
+  <text x="559" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff9ee">Search</text>
+  <text x="50" y="264" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4" fill="#547067">MATCHING OPENINGS</text>
+  <rect x="48" y="274" width="355" height="72" rx="9" fill="#fffdf8" stroke="#e4ded1"/>
+  <circle cx="68" cy="295" r="9" fill="#e8ede4"/>
+  <path d="M64 297v-5l4-3 4 3v5Z" fill="#587467"/>
+  <text x="86" y="295" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#273b37">Frontend internship</text>
+  <text x="86" y="311" font-family="Arial,sans-serif" font-size="8.5" fill="#708078">Example role · India · Hybrid</text>
+  <rect x="86" y="320" width="69" height="16" rx="8" fill="#e7f0e9"/>
+  <text x="120.5" y="331" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" fill="#397668">Match reviewed</text>
+  <path d="M376 287l10 10-10 10-10-10Z" fill="#f4e7ca"/>
+  <path d="M371 297h10M376 292v10" stroke="#a76d43" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="386" y="301" font-family="Arial,sans-serif" font-size="8" fill="#846a51">Save</text>
+  <rect x="416" y="274" width="177" height="72" rx="9" fill="#edf0e9"/>
+  <text x="431" y="293" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1" fill="#567167">TRACK YOUR SEARCH</text>
+  <path d="M435 318h136" stroke="#b8c3b7" stroke-width="2"/>
+  <circle cx="440" cy="318" r="5" fill="#2b5b55"/>
+  <circle cx="486" cy="318" r="5" fill="#d79859"/>
+  <circle cx="532" cy="318" r="5" fill="#d8ddd1"/>
+  <text x="431" y="337" font-family="Arial,sans-serif" font-size="7.4" fill="#62766c">Saved</text>
+  <text x="478" y="337" font-family="Arial,sans-serif" font-size="7.4" fill="#62766c">Applied</text>
+  <text x="522" y="337" font-family="Arial,sans-serif" font-size="7.4" fill="#62766c">Next step</text>
+</g>
+<rect x="29" y="39" width="582" height="325" rx="18" fill="none" stroke="#fdfbf4" stroke-width="2"/>
+</svg>

@@ -1,6 +1,6 @@
 # Goral Chawla · Portfolio
 
-A travel-themed portfolio with a staggered title reveal, a continuous alpine road, and a scroll-driven summit sequence connecting the two featured projects. The site uses HTML, CSS, and JavaScript. It opens as a static site and requires no build or npm install.
+A travel-themed portfolio with a staggered title reveal, a continuous alpine road, and a scroll-driven summit sequence connecting three featured projects. The site uses HTML, CSS, and JavaScript. It opens as a static site and requires no build or npm install.
 
 ## Architecture
 
@@ -9,7 +9,8 @@ portfolio/
 ├── index.html                         Homepage, project cards, skills, contact
 ├── projects/
 │   ├── pseudo-connect/index.html       Pseudo Connect case study
-│   └── processlens/index.html          ProcessLens case study and PR links
+│   ├── processlens/index.html          ProcessLens case study and PR links
+│   └── firstping/index.html            FirstPing case study and product concept
 ├── assets/
 │   ├── img/                            Hero and project landscape assets
 │   ├── css/site.css                    Shared colors, spacing, responsive layout
@@ -28,14 +29,15 @@ portfolio/
 - **Scroll effects** live in `assets/js/motion.js`. The script tracks the car and active checkpoint as visitors scroll. All text and links are already in the HTML, so the site remains usable without JavaScript.
 - **Links** use relative paths so the same files work locally and beneath the GitHub Pages repository path.
 
-The homepage follows the hero, Field Journal, Selected Work and Contact in that order. Project stops link to their case studies. On desktop and mobile, a camera follows the car along the switchbacks in the alpine photograph as visitors scroll. The checkpoint bar links to the chapters. Reduced motion holds the camera and car still.
+The homepage follows the hero, Field Journal, Selected Work and Contact in that order. The Glacier, Ember and Pine project stops link to their case studies. On desktop and mobile, a camera follows the car along the switchbacks in the alpine photograph as visitors scroll. The checkpoint bar links to the chapters. Reduced motion holds the camera and car still.
 
 ## Reproducing the project previews
 
-The gallery uses actual app screenshots from local demos. Numerical values, names and accounts in these captures are sample data. They do not measure adoption or business impact.
+Pseudo Connect and ProcessLens use actual app screenshots from local demos. FirstPing uses an illustrated product concept, not an app screenshot. Sample names and values in the screenshots are demo data, not measures of adoption or business impact.
 
 - [Pseudo Connect at 7dc6375](https://github.com/goralchawla/pseudo-connect/tree/7dc63758735d8837e6642af7c5090e292e62f7e0) uses its built-in demo accounts. Open the same Java question as the student, teacher and administrator. The generated alias can vary between runs.
 - [ProcessLens at PR 30](https://github.com/Jainabhi90/processlens/tree/7f14a6ab52b3c346fe43e6a9147730a38ab90dd7) uses the public synthetic procurement and IT incident workbooks in the project’s fixtures. Capture the procurement preview, open procurement case C001, then change the workbook to IT incidents. Check that the app returns to the new ledger and remembers that workbook after a refresh.
+- [FirstPing](https://github.com/goralchawla/firstping) has an illustrated concept preview in the case study instead of a screenshot of its access-protected hosted app.
 
 For a new screen, add a WebP file to the project’s `images/` directory and a matching `.preview-frame` figure. Its `data-view` label becomes the view selector. The image link remains available when scripting is disabled.
 

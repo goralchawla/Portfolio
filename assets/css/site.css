@@ -929,9 +929,11 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
 }
 .glacier-seal { color: #b7e6fc; }
 .ember-seal { color: #ffd29c; }
+.pine-seal { color: #d0e5b2; }
 .passport-state { color: #d4e5ed; font-size: .69rem; }
 [data-collected] .passport-seal { border-style: solid; color: #142635; background: #b7e6fc; }
 [data-collected] .ember-seal { background: #ffd29c; }
+[data-collected] .pine-seal { background: #d0e5b2; }
 [data-collected] .passport-state { color: var(--gold); }
 .motion-running .trail-guide[open] [data-collected] .passport-seal { animation: passport-stamp .4s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes passport-stamp { from { transform: scale(1.45) rotate(-24deg); opacity: .38; } to { transform: none; opacity: 1; } }
@@ -1291,6 +1293,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   color: var(--cream);
 }
 .trek-ember { --trail: #ffc68d; --camp: #292124; --line: #d4a08345; }
+.trek-pine { --trail: #d0e5b2; --camp: #1d2b27; --line: #b6c99b55; }
 .trek .case-study, .trek .case-study-article { margin: 0; padding: 0; border: 0; max-width: none; }
 .trek .case-masthead {
   min-height: 76svh;
@@ -1410,6 +1413,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   box-shadow: 0 14px 40px #07121c4a;
 }
 .trek-ember :is(.trek-route,.trek-notes) { background: linear-gradient(130deg, #302731e8, #211e24ef); }
+.trek-pine :is(.trek-route,.trek-notes) { background: linear-gradient(130deg, #273a34e8, #1a2925ef); }
 .trek-route { padding: 1.25rem; }
 .trek-notes { padding: clamp(1.1rem, 3vw, 2.5rem); }
 .trek-stop:first-child { padding-top: 0; border-top: none; }
@@ -1460,6 +1464,7 @@ h3 { font-size: clamp(2.25rem, 5vw, 4.2rem); }
   min-width: 0;
 }
 .trek-ember .preview { background: linear-gradient(160deg, #3a313be8, #201f27f5); }
+.trek-pine .preview { background: linear-gradient(160deg, #263a35e8, #14231ff5); }
 .preview-options { display: flex; gap: .25rem; padding: .35rem; }
 .preview-options button, .viewer-bar button {
   min-height: 2.75rem;
